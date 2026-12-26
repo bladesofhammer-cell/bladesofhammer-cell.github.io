@@ -1,14 +1,14 @@
 # Agent Trust Pulse — A2A & MCP Safety, Uptime & Schema-Drift Ledger
 
-- **Generated:** `2026-12-26T14:00:54Z`
+- **Generated:** `2026-12-26T21:33:31Z`
 - **Cadence:** `every_6h` (rolling 90-day ledger, max 360 checks/target)
-- **Targets Audited:** 14 (13 reachable with HTTP 2xx)
-- **Total Checks Recorded:** 14
-- **Avg Historical Uptime:** 92.9%
-- **Schema Drift Events Recorded:** 0 (`0` total change events)
-- **Avg A2A Card Score:** 96.2 / 100
-- **Avg A2A Trust Score:** 100.0 / 100
-- **A2A v1.0 / Dual Cards:** 2 | **Legacy v0.3-only Cards:** 2
+- **Targets Audited:** 14 (9 reachable with HTTP 2xx)
+- **Total Checks Recorded:** 28
+- **Avg Historical Uptime:** 78.6%
+- **Schema Drift Events Recorded:** 0 (`8` total change events)
+- **Avg A2A Card Score:** 0 / 100
+- **Avg A2A Trust Score:** 0 / 100
+- **A2A v1.0 / Dual Cards:** 0 | **Legacy v0.3-only Cards:** 0
 
 ## Machine-Readable Endpoints
 
@@ -27,27 +27,27 @@ Deterministic, zero-LLM, read-only HTTP GET audit (15s timeout, no auth, no paid
 
 | Target | Party | HTTP | Uptime | Checks | p50 / p95 ms | A2A Ver | Card | Trust | MCP Ops | Full -> Compact Tok | Savings | Drift | Grade |
 | --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
-| [SEC EDGAR XBRL Normalizer](https://bladesofhammer-cell.github.io/#sec-edgar-xbrl-normalizer) | 1st-party | 200 | 100.0% | 1 | 324 / 324 | `0.3` | 90 | 100 | 9 | 1093 -> 594 | 45.7% | `stable` | **A** |
-| [EDI Match Gate](https://bladesofhammer-cell.github.io/#edi-match-gate) | 1st-party | 200 | 100.0% | 1 | 289 / 289 | `1.0` | 100 | 100 | 12 | 1245 -> 811 | 34.9% | `stable` | **A** |
-| [A2A Card Guard](https://bladesofhammer-cell.github.io/#a2a-card-guard) | 1st-party | 200 | 100.0% | 1 | 382 / 382 | `1.0` | 100 | 100 | 12 | 1189 -> 716 | 39.8% | `stable` | **A** |
-| [OpenAPI to MCP Converter](https://bladesofhammer-cell.github.io/#openapi-to-mcp-converter) | 1st-party | 200 | 100.0% | 1 | 366 / 366 | `0.3` | 95 | 100 | 9 | 1048 -> 750 | 28.4% | `stable` | **A** |
-| [Swagger Petstore (OpenAPI 3.0)](https://petstore3.swagger.io/) | 3rd-party | 200 | 100.0% | 1 | 360 / 360 | `none` | — | — | 19 | 2784 -> 1540 | 44.7% | `stable` | **A** |
-| [Swagger Petstore (Swagger 2.0)](https://petstore.swagger.io/) | 3rd-party | 200 | 100.0% | 1 | 289 / 289 | `none` | — | — | 20 | 2679 -> 1589 | 40.7% | `stable` | **A** |
-| [Frankfurter FX API](https://frankfurter.dev/) | 3rd-party | 200 | 100.0% | 1 | 171 / 171 | `none` | — | — | 5 | 1290 -> 926 | 28.2% | `stable` | **A** |
-| [US National Weather Service API](https://www.weather.gov/documentation/services-web-api) | 3rd-party | 200 | 100.0% | 1 | 389 / 389 | `none` | — | — | 71 | 19320 -> 13753 | 28.8% | `stable` | **C** |
-| [Wikipedia REST API v1](https://en.wikipedia.org/api/rest_v1/) | 3rd-party | 200 | 100.0% | 1 | 587 / 587 | `none` | — | — | 49 | 11648 -> 5581 | 52.1% | `stable` | **A** |
-| [Crossref REST API](https://api.crossref.org/) | 3rd-party | 200 | 100.0% | 1 | 647 / 647 | `none` | — | — | 18 | 5777 -> 3916 | 32.2% | `stable` | **A** |
-| [httpbin API](https://httpbin.org/) | 3rd-party | 200 | 100.0% | 1 | 566 / 566 | `none` | — | — | 73 | 6428 -> 3890 | 39.5% | `stable` | **A** |
-| [PokéAPI (OpenAPI 3.1 YAML)](https://pokeapi.co/) | 3rd-party | 200 | 100.0% | 1 | 622 / 622 | `none` | — | — | 102 | 16628 -> 8211 | 50.6% | `stable` | **A** |
-| [xkcd JSON API (APIs.guru YAML)](https://xkcd.com/json.html) | 3rd-party | 200 | 100.0% | 1 | 248 / 248 | `none` | — | — | 2 | 127 -> 79 | 37.8% | `stable` | **A** |
-| [A2A Protocol Official Site](https://a2a-protocol.org/) | 3rd-party | 404 | 0.0% | 1 | 152 / 152 | `none` | — | — | — | — | — | `stable` | **N/A** |
+| [SEC EDGAR XBRL Normalizer](https://bladesofhammer-cell.github.io/#sec-edgar-xbrl-normalizer) | 1st-party | 503 | 50.0% | 2 | 87 / 324 | `error` | — | — | — | — | — | `stable` | **N/A** |
+| [EDI Match Gate](https://bladesofhammer-cell.github.io/#edi-match-gate) | 1st-party | 503 | 50.0% | 2 | 89 / 289 | `error` | — | — | — | — | — | `stable` | **N/A** |
+| [A2A Card Guard](https://bladesofhammer-cell.github.io/#a2a-card-guard) | 1st-party | 503 | 50.0% | 2 | 80 / 382 | `error` | — | — | — | — | — | `stable` | **N/A** |
+| [OpenAPI to MCP Converter](https://bladesofhammer-cell.github.io/#openapi-to-mcp-converter) | 1st-party | 503 | 50.0% | 2 | 76 / 366 | `error` | — | — | — | — | — | `stable` | **N/A** |
+| [Swagger Petstore (OpenAPI 3.0)](https://petstore3.swagger.io/) | 3rd-party | 200 | 100.0% | 2 | 323 / 360 | `none` | — | — | 19 | 2784 -> 1540 | 44.7% | `stable` | **A** |
+| [Swagger Petstore (Swagger 2.0)](https://petstore.swagger.io/) | 3rd-party | 200 | 100.0% | 2 | 269 / 289 | `none` | — | — | 20 | 2679 -> 1589 | 40.7% | `stable` | **A** |
+| [Frankfurter FX API](https://frankfurter.dev/) | 3rd-party | 200 | 100.0% | 2 | 171 / 228 | `none` | — | — | 5 | 1290 -> 926 | 28.2% | `stable` | **A** |
+| [US National Weather Service API](https://www.weather.gov/documentation/services-web-api) | 3rd-party | 200 | 100.0% | 2 | 389 / 510 | `none` | — | — | 71 | 19320 -> 13753 | 28.8% | `stable` | **C** |
+| [Wikipedia REST API v1](https://en.wikipedia.org/api/rest_v1/) | 3rd-party | 200 | 100.0% | 2 | 180 / 587 | `none` | — | — | 49 | 11648 -> 5581 | 52.1% | `stable` | **A** |
+| [Crossref REST API](https://api.crossref.org/) | 3rd-party | 200 | 100.0% | 2 | 433 / 647 | `none` | — | — | 18 | 5777 -> 3916 | 32.2% | `stable` | **A** |
+| [httpbin API](https://httpbin.org/) | 3rd-party | 200 | 100.0% | 2 | 327 / 566 | `none` | — | — | 73 | 6428 -> 3890 | 39.5% | `stable` | **A** |
+| [PokéAPI (OpenAPI 3.1 YAML)](https://pokeapi.co/) | 3rd-party | 200 | 100.0% | 2 | 195 / 622 | `none` | — | — | 102 | 16628 -> 8211 | 50.6% | `stable` | **A** |
+| [xkcd JSON API (APIs.guru YAML)](https://xkcd.com/json.html) | 3rd-party | 200 | 100.0% | 2 | 140 / 248 | `none` | — | — | 2 | 127 -> 79 | 37.8% | `stable` | **A** |
+| [A2A Protocol Official Site](https://a2a-protocol.org/) | 3rd-party | 404 | 0.0% | 2 | 152 / 165 | `none` | — | — | — | — | — | `stable` | **N/A** |
 
 ## Notes & Diagnostics
 
-- **SEC EDGAR XBRL Normalizer** *(first-party)* (`sha256:5d1b641591c6`): First-party deterministic US-GAAP XBRL normalizer (v0.3 agent.json). Card 0.3: 0 schema err, 2 warn, 0 security finding(s). OpenAPI 3.1.0: 9 ops, MCP score 100/100, 45.7% compact savings.
-- **EDI Match Gate** *(first-party)* (`sha256:1dc7343175c4`): First-party ANSI X12 3-way match & freight audit engine (v1.0 agent-card.json). Card 1.0: 0 schema err, 0 warn, 0 security finding(s). OpenAPI 3.1.0: 12 ops, MCP score 100/100, 34.9% compact savings.
-- **A2A Card Guard** *(first-party)* (`sha256:8ffd4c364656`): First-party A2A Agent Card validator & poisoning scanner (v1.0 agent-card.json). Card 1.0: 0 schema err, 0 warn, 0 security finding(s). OpenAPI 3.1.0: 12 ops, MCP score 100/100, 39.8% compact savings.
-- **OpenAPI to MCP Converter** *(first-party)* (`sha256:f40911c73841`): First-party OpenAPI/Swagger to MCP schema converter (v0.3 agent.json). Card 0.3: 0 schema err, 1 warn, 0 security finding(s). OpenAPI 3.1.0: 9 ops, MCP score 100/100, 28.4% compact savings.
+- **SEC EDGAR XBRL Normalizer** *(first-party)* (`sha256:none`): First-party deterministic US-GAAP XBRL normalizer (v0.3 agent.json). Agent Card fetch failed: HTTP 503 Service Unavailable. OpenAPI fetch failed: HTTP 503 Service Unavailable.
+- **EDI Match Gate** *(first-party)* (`sha256:none`): First-party ANSI X12 3-way match & freight audit engine (v1.0 agent-card.json). Agent Card fetch failed: HTTP 503 Service Unavailable. OpenAPI fetch failed: HTTP 503 Service Unavailable.
+- **A2A Card Guard** *(first-party)* (`sha256:none`): First-party A2A Agent Card validator & poisoning scanner (v1.0 agent-card.json). Agent Card fetch failed: HTTP 503 Service Unavailable. OpenAPI fetch failed: HTTP 503 Service Unavailable.
+- **OpenAPI to MCP Converter** *(first-party)* (`sha256:none`): First-party OpenAPI/Swagger to MCP schema converter (v0.3 agent.json). Agent Card fetch failed: HTTP 503 Service Unavailable. OpenAPI fetch failed: HTTP 503 Service Unavailable.
 - **Swagger Petstore (OpenAPI 3.0)** (`sha256:88bf7828e085`): Canonical public OpenAPI 3.0 reference specification. OpenAPI 3.0.4: 19 ops, MCP score 100/100, 44.7% compact savings. OpenAPI-only target (no A2A Agent Card configured).
 - **Swagger Petstore (Swagger 2.0)** (`sha256:9da0175b5443`): Legacy Swagger 2.0 reference spec tested for backward-compatible MCP conversion. OpenAPI swagger-2.0: 20 ops, MCP score 100/100, 40.7% compact savings. OpenAPI-only target (no A2A Agent Card configured).
 - **Frankfurter FX API** (`sha256:a241c14243fc`): Public central-bank foreign exchange rate API (OpenAPI 3.1). OpenAPI 3.1.2: 5 ops, MCP score 100/100, 28.2% compact savings. OpenAPI-only target (no A2A Agent Card configured).

@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "ts": "2026-12-26T21:33:31Z",
+    "id": "openapi-to-mcp-converter",
+    "name": "OpenAPI to MCP Converter",
+    "type": "score_change",
+    "summary": "Score/grade changed: card_score 95 -> None, trust_score 100 -> None, grade A -> N/A.",
+    "old": {
+      "card_score": 95,
+      "trust_score": 100,
+      "grade": "A"
+    },
+    "new": {
+      "card_score": null,
+      "trust_score": null,
+      "grade": "N/A"
+    }
+  },
+  {
+    "ts": "2026-12-26T21:33:31Z",
+    "id": "openapi-to-mcp-converter",
+    "name": "OpenAPI to MCP Converter",
+    "type": "status_change",
+    "summary": "Down: HTTP 200 -> 503.",
+    "old": {
+      "http": 200
+    },
+    "new": {
+      "http": 503
+    }
+  },
+  {
+    "ts": "2026-12-26T21:33:31Z",
+    "id": "a2a-card-guard",
+    "name": "A2A Card Guard",
+    "type": "score_change",
+    "summary": "Score/grade changed: card_score 100 -> None, trust_score 100 -> None, grade A -> N/A.",
+    "old": {
+      "card_score": 100,
+      "trust_score": 100,
+      "grade": "A"
+    },
+    "new": {
+      "card_score": null,
+      "trust_score": null,
+      "grade": "N/A"
+    }
+  },
+  {
+    "ts": "2026-12-26T21:33:31Z",
+    "id": "a2a-card-guard",
+    "name": "A2A Card Guard",
+    "type": "status_change",
+    "summary": "Down: HTTP 200 -> 503.",
+    "old": {
+      "http": 200
+    },
+    "new": {
+      "http": 503
+    }
+  },
+  {
+    "ts": "2026-12-26T21:33:31Z",
+    "id": "edi-match-gate",
+    "name": "EDI Match Gate",
+    "type": "score_change",
+    "summary": "Score/grade changed: card_score 100 -> None, trust_score 100 -> None, grade A -> N/A.",
+    "old": {
+      "card_score": 100,
+      "trust_score": 100,
+      "grade": "A"
+    },
+    "new": {
+      "card_score": null,
+      "trust_score": null,
+      "grade": "N/A"
+    }
+  },
+  {
+    "ts": "2026-12-26T21:33:31Z",
+    "id": "edi-match-gate",
+    "name": "EDI Match Gate",
+    "type": "status_change",
+    "summary": "Down: HTTP 200 -> 503.",
+    "old": {
+      "http": 200
+    },
+    "new": {
+      "http": 503
+    }
+  },
+  {
+    "ts": "2026-12-26T21:33:31Z",
+    "id": "sec-edgar-xbrl-normalizer",
+    "name": "SEC EDGAR XBRL Normalizer",
+    "type": "score_change",
+    "summary": "Score/grade changed: card_score 90 -> None, trust_score 100 -> None, grade A -> N/A.",
+    "old": {
+      "card_score": 90,
+      "trust_score": 100,
+      "grade": "A"
+    },
+    "new": {
+      "card_score": null,
+      "trust_score": null,
+      "grade": "N/A"
+    }
+  },
+  {
+    "ts": "2026-12-26T21:33:31Z",
+    "id": "sec-edgar-xbrl-normalizer",
+    "name": "SEC EDGAR XBRL Normalizer",
+    "type": "status_change",
+    "summary": "Down: HTTP 200 -> 503.",
+    "old": {
+      "http": 200
+    },
+    "new": {
+      "http": 503
+    }
+  }
+]

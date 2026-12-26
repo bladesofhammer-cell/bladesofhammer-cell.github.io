@@ -547,6 +547,7 @@
             <div class="muted" style="font-size:13px;color:var(--green);">${esc(p.highlight)}</div>
             <div class="muted" style="font-size:13px;">Target pricing: <strong>${esc(p.pricing_idea)}</strong></div>
             <div class="links">
+              ${p.github_url ? `<a href="${esc(safeHref(p.github_url, '#'))}" target="_blank" rel="noopener">GitHub</a>` : ''}
               <a href="${esc(feedHref)}" target="_blank" rel="noopener">Live CDN JSON</a>
               <a href="../services/">Deploy / Buy Kit</a>
             </div>

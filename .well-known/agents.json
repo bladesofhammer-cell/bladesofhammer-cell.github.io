@@ -20,7 +20,15 @@
       "github_url": "https://github.com/bladesofhammer-cell/sec-edgar-xbrl-normalizer",
       "rapidapi_url": "https://rapidapi.com/bladesofhammercell/api/sec-edgar-xbrl-normalizer",
       "glama_url": "https://glama.ai/mcp/servers/bladesofhammer-cell/sec-edgar-xbrl-normalizer",
-      "tags": ["sec-edgar", "xbrl", "financials", "10-k", "mcp", "a2a", "x402"]
+      "tags": [
+        "sec-edgar",
+        "xbrl",
+        "financials",
+        "10-k",
+        "mcp",
+        "a2a",
+        "x402"
+      ]
     },
     {
       "id": "edi-match-gate",
@@ -35,7 +43,16 @@
       "github_url": "https://github.com/bladesofhammer-cell/edi-match-gate",
       "rapidapi_url": "https://rapidapi.com/bladesofhammercell/api/edi-match-gate",
       "glama_url": "https://glama.ai/mcp/servers/bladesofhammer-cell/edi-match-gate",
-      "tags": ["edi", "x12", "logistics", "freight", "supply-chain", "mcp", "a2a", "x402"]
+      "tags": [
+        "edi",
+        "x12",
+        "logistics",
+        "freight",
+        "supply-chain",
+        "mcp",
+        "a2a",
+        "x402"
+      ]
     },
     {
       "id": "a2a-card-guard",
@@ -50,7 +67,15 @@
       "github_url": "https://github.com/bladesofhammer-cell/a2a-card-guard",
       "rapidapi_url": "https://rapidapi.com/bladesofhammercell/api/a2a-card-guard",
       "glama_url": "https://glama.ai/mcp/servers/bladesofhammer-cell/a2a-card-guard",
-      "tags": ["a2a", "agent-card", "security", "unicode", "prompt-injection", "mcp", "x402"]
+      "tags": [
+        "a2a",
+        "agent-card",
+        "security",
+        "unicode",
+        "prompt-injection",
+        "mcp",
+        "x402"
+      ]
     },
     {
       "id": "openapi-to-mcp-converter",
@@ -65,7 +90,15 @@
       "github_url": "https://github.com/bladesofhammer-cell/openapi-to-mcp-converter",
       "rapidapi_url": "https://rapidapi.com/bladesofhammercell/api/openapi-to-mcp-converter",
       "glama_url": "https://glama.ai/mcp/servers/bladesofhammer-cell/openapi-to-mcp-converter",
-      "tags": ["openapi", "swagger", "mcp", "json-schema", "token-optimization", "a2a", "x402"]
+      "tags": [
+        "openapi",
+        "swagger",
+        "mcp",
+        "json-schema",
+        "token-optimization",
+        "a2a",
+        "x402"
+      ]
     },
     {
       "id": "edgar-snapshot-feed",
@@ -78,7 +111,15 @@
       "ticker_url_template": "https://bladesofhammer-cell.github.io/edgar/data/{SYMBOL}.json",
       "llms_txt_url": "https://bladesofhammer-cell.github.io/llms.txt",
       "github_url": "https://github.com/bladesofhammer-cell/bladesofhammer-cell.github.io",
-      "tags": ["sec-edgar", "xbrl", "financial-data", "restatements", "cash-flow", "cdn-json", "zero-cold-start"]
+      "tags": [
+        "sec-edgar",
+        "xbrl",
+        "financial-data",
+        "restatements",
+        "cash-flow",
+        "cdn-json",
+        "zero-cold-start"
+      ]
     },
     {
       "id": "agent-trust-pulse",
@@ -92,7 +133,16 @@
       "history_url_template": "https://bladesofhammer-cell.github.io/benchmark/history/{ID}.json",
       "llms_txt_url": "https://bladesofhammer-cell.github.io/llms.txt",
       "github_url": "https://github.com/bladesofhammer-cell/bladesofhammer-cell.github.io",
-      "tags": ["a2a", "mcp", "uptime", "schema-drift", "reputation", "benchmark", "cdn-json", "zero-cold-start"]
+      "tags": [
+        "a2a",
+        "mcp",
+        "uptime",
+        "schema-drift",
+        "reputation",
+        "benchmark",
+        "cdn-json",
+        "zero-cold-start"
+      ]
     }
   ],
   "catalog_tools": [
@@ -105,7 +155,8 @@
       "description": "US post-de minimis Entry Type 11 classifier, Invoice/Packing-List/BOL reconciler, ISO 6346 container check-digit, and Incoterms 2020 valuation gate.",
       "feed_url": "https://bladesofhammer-cell.github.io/feeds/customs-entry-preflight.json",
       "tests": "22/22",
-      "security": "0 issues"
+      "security": "0 issues",
+      "github_url": "https://github.com/bladesofhammer-cell/customs-entry-preflight"
     },
     {
       "num": 6,
@@ -116,7 +167,8 @@
       "description": "SEC Form 4 XML normalizer separating open-market P/S trades from comp grants (A/M/F), Rule 10b5-1 detection, and live AAPL/NVDA snapshot.",
       "feed_url": "https://bladesofhammer-cell.github.io/feeds/insider-form4-feed.json",
       "tests": "13/13",
-      "security": "0 issues"
+      "security": "0 issues",
+      "github_url": "https://github.com/bladesofhammer-cell/insider-form4-feed"
     },
     {
       "num": 7,
@@ -127,7 +179,8 @@
       "description": "Keyless USASpending.gov contract awards and Federal Register AI notices normalizer with relevance scoring and comment-closing alerts.",
       "feed_url": "https://bladesofhammer-cell.github.io/feeds/federal-contract-radar.json",
       "tests": "12/12",
-      "security": "0 issues"
+      "security": "0 issues",
+      "github_url": "https://github.com/bladesofhammer-cell/federal-contract-radar"
     },
     {
       "num": 8,
@@ -138,7 +191,8 @@
       "description": "B2B KYB email/domain verifier: 137 disposable domains, role accounts, IDN/punycode typosquatting, and RFC 7208/7489/7505/9116 SPF/DMARC/MX grading.",
       "feed_url": "https://bladesofhammer-cell.github.io/feeds/domain-trust-verifier.json",
       "tests": "25/25",
-      "security": "0 issues"
+      "security": "0 issues",
+      "github_url": "https://github.com/bladesofhammer-cell/domain-trust-verifier"
     },
     {
       "num": 9,
@@ -160,7 +214,8 @@
       "description": "HTTP 402 PAYMENT-REQUIRED / x402 v1+v2 manifest parser (CAIP-2) and autonomous agent spend-policy gate with replay protection and SHA-256 receipts.",
       "feed_url": "https://bladesofhammer-cell.github.io/feeds/a2a-spend-guard.json",
       "tests": "14/14",
-      "security": "0 issues"
+      "security": "0 issues",
+      "github_url": "https://github.com/bladesofhammer-cell/a2a-spend-guard"
     },
     {
       "num": 11,

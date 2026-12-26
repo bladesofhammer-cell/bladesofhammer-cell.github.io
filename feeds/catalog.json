@@ -92,7 +92,8 @@
       "tests": "22/22",
       "security": "0 issues",
       "pricing_idea": "$19\u2013$49/mo or $0.01\u2013$0.03/check",
-      "highlight": "Type 86 suspended guard + ISO 6346 mod-11"
+      "highlight": "Type 86 suspended guard + ISO 6346 mod-11",
+      "github_url": "https://github.com/bladesofhammer-cell/customs-entry-preflight"
     },
     {
       "num": 6,
@@ -105,7 +106,8 @@
       "tests": "13/13",
       "security": "0 issues",
       "pricing_idea": "$19\u2013$49/mo or $0.005/filing",
-      "highlight": "Live AAPL ($892.9k) & NVDA ($3.92M) Form 4 data"
+      "highlight": "Live AAPL ($892.9k) & NVDA ($3.92M) Form 4 data",
+      "github_url": "https://github.com/bladesofhammer-cell/insider-form4-feed"
     },
     {
       "num": 7,
@@ -118,7 +120,8 @@
       "tests": "12/12",
       "security": "0 issues",
       "pricing_idea": "$29\u2013$79/mo B2B procurement feed",
-      "highlight": "10 real AI awards (incl. $123.5M) + 10 notices"
+      "highlight": "10 real AI awards (incl. $123.5M) + 10 notices",
+      "github_url": "https://github.com/bladesofhammer-cell/federal-contract-radar"
     },
     {
       "num": 8,
@@ -131,7 +134,8 @@
       "tests": "25/25",
       "security": "0 issues",
       "pricing_idea": "$9\u2013$29/mo or $0.002/check",
-      "highlight": "A+ to F spoofing grade + exact DNS remediation"
+      "highlight": "A+ to F spoofing grade + exact DNS remediation",
+      "github_url": "https://github.com/bladesofhammer-cell/domain-trust-verifier"
     },
     {
       "num": 9,
@@ -157,7 +161,8 @@
       "tests": "14/14",
       "security": "0 issues",
       "pricing_idea": "$19/mo or $0.001/policy check",
-      "highlight": "Exact micro-USDC Decimal math + replay guard"
+      "highlight": "Exact micro-USDC Decimal math + replay guard",
+      "github_url": "https://github.com/bladesofhammer-cell/a2a-spend-guard"
     },
     {
       "num": 11,

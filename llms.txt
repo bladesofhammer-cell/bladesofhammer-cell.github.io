@@ -46,6 +46,12 @@
   - Schema / status change log JSON: https://bladesofhammer-cell.github.io/benchmark/changes.json
   - Deterministic schema validation, poisoning/Unicode trust checks, uptime/p50 latency/drift tracking, and OpenAPI-to-MCP token savings updated every 6h via GitHub Actions.
 
+## 10-Product B2B & A2A Catalog (Wave 1 + Wave 2)
+
+- **Catalog Explorer**: https://bladesofhammer-cell.github.io/catalog/
+- **Catalog JSON**: https://bladesofhammer-cell.github.io/feeds/catalog.json
+- Live JSON feeds: `/feeds/customs-entry-preflight.json`, `/feeds/insider-form4-feed.json`, `/feeds/federal-contract-radar.json`, `/feeds/domain-trust-verifier.json`, `/feeds/fda-recall-feed.json`, `/feeds/a2a-spend-guard.json`, `/feeds/us-macro-treasury-feed.json`, `/feeds/fx-rate-normalizer.json`, `/feeds/a2a-redteam-eval-pack.json`, `/feeds/edi-benchmark-eval-pack.json`.
+
 ## Productized Services
 
 - **DFY MCP & A2A v1.0 Services**: https://bladesofhammer-cell.github.io/services/

@@ -1,0 +1,831 @@
+{
+  "service": "domain-trust-verifier",
+  "version": "1.0.0",
+  "generated_at": "2026-12-26T14:18:59+00:00",
+  "deterministic": true,
+  "external_network_calls": 0,
+  "reference_list_sizes": {
+    "disposable_domains": 137,
+    "free_email_providers": 63,
+    "role_accounts": 61,
+    "suspicious_tlds": 38
+  },
+  "samples": {
+    "email_checks": [
+      {
+        "email": "alice.smith@acme-industrial.example",
+        "normalized_email": "alice.smith@acme-industrial.example",
+        "local_part": "alice.smith",
+        "domain": "acme-industrial.example",
+        "registrable_domain": "acme-industrial.example",
+        "unicode_domain": "acme-industrial.example",
+        "tld": "example",
+        "scripts": [
+          "Latin"
+        ],
+        "valid_syntax": true,
+        "classification": "corporate",
+        "is_corporate": true,
+        "is_free_provider": false,
+        "is_disposable": false,
+        "is_role_account": false,
+        "is_suspicious_tld": false,
+        "is_punycode": false,
+        "has_non_ascii": false,
+        "is_ip_domain": false,
+        "has_plus_alias": false,
+        "b2b_lead_score": 95,
+        "score_breakdown": {
+          "base": 85,
+          "adjustments": [
+            {
+              "rule": "custom_domain_bonus",
+              "delta": 10
+            }
+          ]
+        },
+        "flags": [],
+        "reasons": [
+          "Domain 'acme-industrial.example' appears to be a custom/corporate domain."
+        ],
+        "recommendations": [
+          "Proceed with standard DNS auth (SPF/DMARC/MX) verification."
+        ]
+      },
+      {
+        "email": "info@acme-industrial.example",
+        "normalized_email": "info@acme-industrial.example",
+        "local_part": "info",
+        "domain": "acme-industrial.example",
+        "registrable_domain": "acme-industrial.example",
+        "unicode_domain": "acme-industrial.example",
+        "tld": "example",
+        "scripts": [
+          "Latin"
+        ],
+        "valid_syntax": true,
+        "classification": "corporate_role",
+        "is_corporate": true,
+        "is_free_provider": false,
+        "is_disposable": false,
+        "is_role_account": true,
+        "is_suspicious_tld": false,
+        "is_punycode": false,
+        "has_non_ascii": false,
+        "is_ip_domain": false,
+        "has_plus_alias": false,
+        "b2b_lead_score": 75,
+        "score_breakdown": {
+          "base": 85,
+          "adjustments": [
+            {
+              "rule": "custom_domain_bonus",
+              "delta": 10
+            },
+            {
+              "rule": "role_account",
+              "delta": -20
+            }
+          ]
+        },
+        "flags": [
+          "role_account"
+        ],
+        "reasons": [
+          "Domain 'acme-industrial.example' appears to be a custom/corporate domain.",
+          "Local-part 'info@' is a shared or automated role account."
+        ],
+        "recommendations": [
+          "Request a named individual contact for higher deliverability and ownership."
+        ]
+      },
+      {
+        "email": "founder@gmail.com",
+        "normalized_email": "founder@gmail.com",
+        "local_part": "founder",
+        "domain": "gmail.com",
+        "registrable_domain": "gmail.com",
+        "unicode_domain": "gmail.com",
+        "tld": "com",
+        "scripts": [
+          "Latin"
+        ],
+        "valid_syntax": true,
+        "classification": "free_personal",
+        "is_corporate": false,
+        "is_free_provider": true,
+        "is_disposable": false,
+        "is_role_account": false,
+        "is_suspicious_tld": false,
+        "is_punycode": false,
+        "has_non_ascii": false,
+        "is_ip_domain": false,
+        "has_plus_alias": false,
+        "b2b_lead_score": 40,
+        "score_breakdown": {
+          "base": 85,
+          "adjustments": [
+            {
+              "rule": "free_email_provider",
+              "delta": -45
+            }
+          ]
+        },
+        "flags": [
+          "free_provider"
+        ],
+        "reasons": [
+          "Domain 'gmail.com' is a consumer/free email provider."
+        ],
+        "recommendations": [
+          "Ask B2B leads for a work email to improve firmographic matching."
+        ]
+      },
+      {
+        "email": "signup@mailinator.com",
+        "normalized_email": "signup@mailinator.com",
+        "local_part": "signup",
+        "domain": "mailinator.com",
+        "registrable_domain": "mailinator.com",
+        "unicode_domain": "mailinator.com",
+        "tld": "com",
+        "scripts": [
+          "Latin"
+        ],
+        "valid_syntax": true,
+        "classification": "disposable",
+        "is_corporate": false,
+        "is_free_provider": false,
+        "is_disposable": true,
+        "is_role_account": false,
+        "is_suspicious_tld": false,
+        "is_punycode": false,
+        "has_non_ascii": false,
+        "is_ip_domain": false,
+        "has_plus_alias": false,
+        "b2b_lead_score": 5,
+        "score_breakdown": {
+          "base": 85,
+          "adjustments": [
+            {
+              "rule": "disposable_domain",
+              "delta": -80
+            }
+          ]
+        },
+        "flags": [
+          "disposable"
+        ],
+        "reasons": [
+          "Domain 'mailinator.com' is a known disposable/throwaway email service."
+        ],
+        "recommendations": [
+          "Block signup or require a verified corporate email address."
+        ]
+      },
+      {
+        "email": "billing@xn--pypal-4ve.com",
+        "normalized_email": "billing@xn--pypal-4ve.com",
+        "local_part": "billing",
+        "domain": "xn--pypal-4ve.com",
+        "registrable_domain": "xn--pypal-4ve.com",
+        "unicode_domain": "p\u0430ypal.com",
+        "tld": "com",
+        "scripts": [
+          "Cyrillic",
+          "Latin"
+        ],
+        "valid_syntax": true,
+        "classification": "corporate_role",
+        "is_corporate": true,
+        "is_free_provider": false,
+        "is_disposable": false,
+        "is_role_account": true,
+        "is_suspicious_tld": false,
+        "is_punycode": true,
+        "has_non_ascii": false,
+        "is_ip_domain": false,
+        "has_plus_alias": false,
+        "b2b_lead_score": 30,
+        "score_breakdown": {
+          "base": 85,
+          "adjustments": [
+            {
+              "rule": "custom_domain_bonus",
+              "delta": 10
+            },
+            {
+              "rule": "role_account",
+              "delta": -20
+            },
+            {
+              "rule": "punycode_idn",
+              "delta": -20
+            },
+            {
+              "rule": "mixed_script_domain",
+              "delta": -25
+            }
+          ]
+        },
+        "flags": [
+          "role_account",
+          "punycode",
+          "mixed_script"
+        ],
+        "reasons": [
+          "Domain 'xn--pypal-4ve.com' appears to be a custom/corporate domain.",
+          "Local-part 'billing@' is a shared or automated role account.",
+          "Domain contains punycode label(s) ('xn--pypal-4ve.com' -> 'p\u0430ypal.com').",
+          "Domain mixes multiple Unicode scripts (Cyrillic, Latin)."
+        ],
+        "recommendations": [
+          "Request a named individual contact for higher deliverability and ownership.",
+          "Screen the decoded IDN domain for homoglyph impersonation.",
+          "Flag for manual phishing/homoglyph review."
+        ]
+      }
+    ],
+    "typosquat_checks": [
+      {
+        "domain": "paypal.com",
+        "unicode_domain": "paypal.com",
+        "skeleton": "paypal",
+        "tld": "com",
+        "is_punycode": false,
+        "scripts": [
+          "Latin"
+        ],
+        "is_mixed_script": false,
+        "exact_match": true,
+        "exact_match_domain": "paypal.com",
+        "is_typosquat": false,
+        "risk_score": 0,
+        "risk_level": "low",
+        "top_match": null,
+        "matches": []
+      },
+      {
+        "domain": "paypal-login.com",
+        "unicode_domain": "paypal-login.com",
+        "skeleton": "paypal-login",
+        "tld": "com",
+        "is_punycode": false,
+        "scripts": [
+          "Latin"
+        ],
+        "is_mixed_script": false,
+        "exact_match": false,
+        "exact_match_domain": null,
+        "is_typosquat": true,
+        "risk_score": 80,
+        "risk_level": "critical",
+        "top_match": {
+          "reference_domain": "paypal.com",
+          "risk_score": 80,
+          "risk_level": "critical",
+          "levenshtein_distance": 6,
+          "damerau_levenshtein_distance": 6,
+          "skeleton_distance": 6,
+          "similarity": 0.5,
+          "techniques": [
+            "brand_phish_combo"
+          ]
+        },
+        "matches": [
+          {
+            "reference_domain": "paypal.com",
+            "risk_score": 80,
+            "risk_level": "critical",
+            "levenshtein_distance": 6,
+            "damerau_levenshtein_distance": 6,
+            "skeleton_distance": 6,
+            "similarity": 0.5,
+            "techniques": [
+              "brand_phish_combo"
+            ]
+          }
+        ]
+      },
+      {
+        "domain": "xn--pypal-4ve.com",
+        "unicode_domain": "p\u0430ypal.com",
+        "skeleton": "paypal",
+        "tld": "com",
+        "is_punycode": true,
+        "scripts": [
+          "Cyrillic",
+          "Latin"
+        ],
+        "is_mixed_script": true,
+        "exact_match": false,
+        "exact_match_domain": null,
+        "is_typosquat": true,
+        "risk_score": 100,
+        "risk_level": "critical",
+        "top_match": {
+          "reference_domain": "paypal.com",
+          "risk_score": 100,
+          "risk_level": "critical",
+          "levenshtein_distance": 9,
+          "damerau_levenshtein_distance": 9,
+          "skeleton_distance": 0,
+          "similarity": 1.0,
+          "techniques": [
+            "unicode_homoglyph",
+            "mixed_script",
+            "punycode_idn",
+            "non_latin_script"
+          ]
+        },
+        "matches": [
+          {
+            "reference_domain": "paypal.com",
+            "risk_score": 100,
+            "risk_level": "critical",
+            "levenshtein_distance": 9,
+            "damerau_levenshtein_distance": 9,
+            "skeleton_distance": 0,
+            "similarity": 1.0,
+            "techniques": [
+              "unicode_homoglyph",
+              "mixed_script",
+              "punycode_idn",
+              "non_latin_script"
+            ]
+          },
+          {
+            "reference_domain": "google.com",
+            "risk_score": 75,
+            "risk_level": "high",
+            "levenshtein_distance": 11,
+            "damerau_levenshtein_distance": 11,
+            "skeleton_distance": 6,
+            "similarity": 0.5385,
+            "techniques": [
+              "mixed_script",
+              "punycode_idn",
+              "non_latin_script"
+            ]
+          },
+          {
+            "reference_domain": "stripe.com",
+            "risk_score": 75,
+            "risk_level": "high",
+            "levenshtein_distance": 11,
+            "damerau_levenshtein_distance": 11,
+            "skeleton_distance": 6,
+            "similarity": 0.5385,
+            "techniques": [
+              "mixed_script",
+              "punycode_idn",
+              "non_latin_script"
+            ]
+          },
+          {
+            "reference_domain": "microsoft.com",
+            "risk_score": 75,
+            "risk_level": "high",
+            "levenshtein_distance": 13,
+            "damerau_levenshtein_distance": 13,
+            "skeleton_distance": 9,
+            "similarity": 0.3077,
+            "techniques": [
+              "mixed_script",
+              "punycode_idn",
+              "non_latin_script"
+            ]
+          }
+        ]
+      },
+      {
+        "domain": "steipe.com",
+        "unicode_domain": "steipe.com",
+        "skeleton": "steipe",
+        "tld": "com",
+        "is_punycode": false,
+        "scripts": [
+          "Latin"
+        ],
+        "is_mixed_script": false,
+        "exact_match": false,
+        "exact_match_domain": null,
+        "is_typosquat": true,
+        "risk_score": 82,
+        "risk_level": "critical",
+        "top_match": {
+          "reference_domain": "stripe.com",
+          "risk_score": 82,
+          "risk_level": "critical",
+          "levenshtein_distance": 1,
+          "damerau_levenshtein_distance": 1,
+          "skeleton_distance": 1,
+          "similarity": 0.8333,
+          "techniques": [
+            "keyboard_adjacent_swap",
+            "edit_distance_close"
+          ]
+        },
+        "matches": [
+          {
+            "reference_domain": "stripe.com",
+            "risk_score": 82,
+            "risk_level": "critical",
+            "levenshtein_distance": 1,
+            "damerau_levenshtein_distance": 1,
+            "skeleton_distance": 1,
+            "similarity": 0.8333,
+            "techniques": [
+              "keyboard_adjacent_swap",
+              "edit_distance_close"
+            ]
+          }
+        ]
+      },
+      {
+        "domain": "northwind-logistics.example",
+        "unicode_domain": "northwind-logistics.example",
+        "skeleton": "northwind-logistics",
+        "tld": "example",
+        "is_punycode": false,
+        "scripts": [
+          "Latin"
+        ],
+        "is_mixed_script": false,
+        "exact_match": false,
+        "exact_match_domain": null,
+        "is_typosquat": false,
+        "risk_score": 0,
+        "risk_level": "low",
+        "top_match": null,
+        "matches": []
+      }
+    ],
+    "dns_auth_checks": [
+      {
+        "label": "hardened_corporate",
+        "result": {
+          "grade": "A+",
+          "spoofing_score": 0,
+          "trust_score": 100,
+          "spoofing_risk_level": "low",
+          "spf": {
+            "present": true,
+            "valid": true,
+            "raw": "v=spf1 include:_spf.google.com -all",
+            "all_qualifier": "-",
+            "dns_lookup_count": 1,
+            "mechanisms": [
+              "include:_spf.google.com",
+              "-all"
+            ],
+            "has_ptr": false,
+            "has_open_cidr": false,
+            "has_redirect": false,
+            "spoofing_penalty": 0,
+            "findings": [
+              {
+                "severity": "info",
+                "code": "spf_hardfail_all",
+                "message": "SPF enforces strict hardfail ('-all')."
+              }
+            ],
+            "remediation": []
+          },
+          "dmarc": {
+            "present": true,
+            "valid": true,
+            "raw": "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; pct=100; rua=mailto:dmarc@acme-industrial.example",
+            "tags": {
+              "v": "DMARC1",
+              "p": "reject",
+              "sp": "reject",
+              "adkim": "s",
+              "aspf": "s",
+              "pct": "100",
+              "rua": "mailto:dmarc@acme-industrial.example"
+            },
+            "policy": "reject",
+            "subdomain_policy": "reject",
+            "pct": 100,
+            "adkim": "s",
+            "aspf": "s",
+            "rua": "mailto:dmarc@acme-industrial.example",
+            "ruf": null,
+            "spoofing_penalty": 0,
+            "findings": [
+              {
+                "severity": "info",
+                "code": "dmarc_reject",
+                "message": "DMARC enforces strongest policy 'p=reject'."
+              }
+            ],
+            "remediation": []
+          },
+          "mx": {
+            "present": true,
+            "is_null_mx": false,
+            "count": 2,
+            "hosts": [
+              {
+                "priority": 10,
+                "host": "aspmx.l.google.com"
+              },
+              {
+                "priority": 20,
+                "host": "alt1.aspmx.l.google.com"
+              }
+            ],
+            "providers": [
+              "Google Workspace"
+            ],
+            "spoofing_penalty": 0,
+            "findings": [],
+            "remediation": []
+          },
+          "security_txt": {
+            "present": true,
+            "valid": true,
+            "fields": {
+              "contact": [
+                "mailto:security@acme-industrial.example"
+              ],
+              "expires": [
+                "2027-12-01T00:00:00Z"
+              ]
+            },
+            "expired": false,
+            "findings": [],
+            "remediation": []
+          },
+          "findings": [
+            {
+              "severity": "info",
+              "code": "spf_hardfail_all",
+              "message": "SPF enforces strict hardfail ('-all')."
+            },
+            {
+              "severity": "info",
+              "code": "dmarc_reject",
+              "message": "DMARC enforces strongest policy 'p=reject'."
+            }
+          ],
+          "remediation": [
+            "DNS email authentication records follow best practices; maintain monitoring via DMARC rua reports."
+          ]
+        }
+      },
+      {
+        "label": "moderate_rollout",
+        "result": {
+          "grade": "B",
+          "spoofing_score": 28,
+          "trust_score": 72,
+          "spoofing_risk_level": "medium",
+          "spf": {
+            "present": true,
+            "valid": true,
+            "raw": "v=spf1 include:spf.protection.outlook.com ~all",
+            "all_qualifier": "~",
+            "dns_lookup_count": 1,
+            "mechanisms": [
+              "include:spf.protection.outlook.com",
+              "~all"
+            ],
+            "has_ptr": false,
+            "has_open_cidr": false,
+            "has_redirect": false,
+            "spoofing_penalty": 10,
+            "findings": [
+              {
+                "severity": "medium",
+                "code": "spf_softfail_all",
+                "message": "SPF uses '~all' (softfail); spoofed mail may still be accepted without strict DMARC."
+              }
+            ],
+            "remediation": [
+              "Upgrade '~all' to '-all' once all legitimate sending sources are included."
+            ]
+          },
+          "dmarc": {
+            "present": true,
+            "valid": true,
+            "raw": "v=DMARC1; p=quarantine; pct=50; rua=mailto:dmarc@contoso.example",
+            "tags": {
+              "v": "DMARC1",
+              "p": "quarantine",
+              "pct": "50",
+              "rua": "mailto:dmarc@contoso.example"
+            },
+            "policy": "quarantine",
+            "subdomain_policy": "quarantine",
+            "pct": 50,
+            "adkim": "r",
+            "aspf": "r",
+            "rua": "mailto:dmarc@contoso.example",
+            "ruf": null,
+            "spoofing_penalty": 18,
+            "findings": [
+              {
+                "severity": "medium",
+                "code": "dmarc_quarantine",
+                "message": "DMARC uses 'p=quarantine'; unauthenticated mail is quarantined rather than rejected."
+              },
+              {
+                "severity": "medium",
+                "code": "dmarc_partial_pct",
+                "message": "DMARC enforcement only applies to 50% of failing messages (pct=50)."
+              },
+              {
+                "severity": "low",
+                "code": "dmarc_implicit_sp",
+                "message": "Subdomain policy 'sp=' is omitted (inherits 'p=')."
+              }
+            ],
+            "remediation": [
+              "Upgrade DMARC policy from 'p=quarantine' to 'p=reject'.",
+              "Increase 'pct=100' so enforcement covers all mail."
+            ]
+          },
+          "mx": {
+            "present": true,
+            "is_null_mx": false,
+            "count": 1,
+            "hosts": [
+              {
+                "priority": 0,
+                "host": "contoso-example.mail.protection.outlook.com"
+              }
+            ],
+            "providers": [
+              "Microsoft 365"
+            ],
+            "spoofing_penalty": 0,
+            "findings": [],
+            "remediation": []
+          },
+          "security_txt": {
+            "present": false,
+            "valid": false,
+            "fields": {},
+            "expired": null,
+            "findings": [],
+            "remediation": []
+          },
+          "findings": [
+            {
+              "severity": "medium",
+              "code": "spf_softfail_all",
+              "message": "SPF uses '~all' (softfail); spoofed mail may still be accepted without strict DMARC."
+            },
+            {
+              "severity": "medium",
+              "code": "dmarc_quarantine",
+              "message": "DMARC uses 'p=quarantine'; unauthenticated mail is quarantined rather than rejected."
+            },
+            {
+              "severity": "medium",
+              "code": "dmarc_partial_pct",
+              "message": "DMARC enforcement only applies to 50% of failing messages (pct=50)."
+            },
+            {
+              "severity": "low",
+              "code": "dmarc_implicit_sp",
+              "message": "Subdomain policy 'sp=' is omitted (inherits 'p=')."
+            }
+          ],
+          "remediation": [
+            "Upgrade '~all' to '-all' once all legitimate sending sources are included.",
+            "Upgrade DMARC policy from 'p=quarantine' to 'p=reject'.",
+            "Increase 'pct=100' so enforcement covers all mail."
+          ]
+        }
+      },
+      {
+        "label": "spoofable_weak",
+        "result": {
+          "grade": "F",
+          "spoofing_score": 90,
+          "trust_score": 10,
+          "spoofing_risk_level": "critical",
+          "spf": {
+            "present": true,
+            "valid": true,
+            "raw": "v=spf1 +all",
+            "all_qualifier": "+",
+            "dns_lookup_count": 0,
+            "mechanisms": [
+              "+all"
+            ],
+            "has_ptr": false,
+            "has_open_cidr": false,
+            "has_redirect": false,
+            "spoofing_penalty": 40,
+            "findings": [
+              {
+                "severity": "critical",
+                "code": "spf_pass_all",
+                "message": "SPF uses '+all' (or bare 'all'), authorizing any IP on the Internet to spoof this domain."
+              }
+            ],
+            "remediation": [
+              "Replace '+all' with '-all' (hard fail) immediately after confirming legitimate senders."
+            ]
+          },
+          "dmarc": {
+            "present": true,
+            "valid": true,
+            "raw": "v=DMARC1; p=none",
+            "tags": {
+              "v": "DMARC1",
+              "p": "none"
+            },
+            "policy": "none",
+            "subdomain_policy": "none",
+            "pct": 100,
+            "adkim": "r",
+            "aspf": "r",
+            "rua": null,
+            "ruf": null,
+            "spoofing_penalty": 40,
+            "findings": [
+              {
+                "severity": "high",
+                "code": "dmarc_none",
+                "message": "DMARC is in monitor-only mode ('p=none') and does not block spoofed email."
+              },
+              {
+                "severity": "low",
+                "code": "dmarc_missing_rua",
+                "message": "No aggregate reporting URI ('rua=') configured."
+              }
+            ],
+            "remediation": [
+              "Advance DMARC from 'p=none' to 'p=quarantine' and then 'p=reject' after reviewing rua reports.",
+              "Add 'rua=mailto:dmarc-reports@yourdomain.com' to receive aggregate reports."
+            ]
+          },
+          "mx": {
+            "present": true,
+            "is_null_mx": false,
+            "count": 1,
+            "hosts": [
+              {
+                "priority": 10,
+                "host": "198.51.100.5"
+              }
+            ],
+            "providers": [],
+            "spoofing_penalty": 10,
+            "findings": [
+              {
+                "severity": "high",
+                "code": "mx_ip_literal",
+                "message": "MX entry '10 198.51.100.5' points directly to an IP address (violates RFC 5321)."
+              }
+            ],
+            "remediation": [
+              "Point MX records to DNS hostnames rather than raw IP addresses."
+            ]
+          },
+          "security_txt": {
+            "present": false,
+            "valid": false,
+            "fields": {},
+            "expired": null,
+            "findings": [],
+            "remediation": []
+          },
+          "findings": [
+            {
+              "severity": "critical",
+              "code": "spf_pass_all",
+              "message": "SPF uses '+all' (or bare 'all'), authorizing any IP on the Internet to spoof this domain."
+            },
+            {
+              "severity": "high",
+              "code": "dmarc_none",
+              "message": "DMARC is in monitor-only mode ('p=none') and does not block spoofed email."
+            },
+            {
+              "severity": "low",
+              "code": "dmarc_missing_rua",
+              "message": "No aggregate reporting URI ('rua=') configured."
+            },
+            {
+              "severity": "high",
+              "code": "mx_ip_literal",
+              "message": "MX entry '10 198.51.100.5' points directly to an IP address (violates RFC 5321)."
+            }
+          ],
+          "remediation": [
+            "Replace '+all' with '-all' (hard fail) immediately after confirming legitimate senders.",
+            "Advance DMARC from 'p=none' to 'p=quarantine' and then 'p=reject' after reviewing rua reports.",
+            "Add 'rua=mailto:dmarc-reports@yourdomain.com' to receive aggregate reports.",
+            "Point MX records to DNS hostnames rather than raw IP addresses."
+          ]
+        }
+      }
+    ]
+  }
+}

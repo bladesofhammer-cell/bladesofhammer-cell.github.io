@@ -1,0 +1,605 @@
+{
+  "feed": "insider-form4-feed",
+  "version": "1.0.0",
+  "generated_at": "2026-12-26T14:18:08+00:00",
+  "source": "SEC EDGAR (data.sec.gov / www.sec.gov)",
+  "tickers": {
+    "AAPL": {
+      "ticker": "AAPL",
+      "cik": "0000320193",
+      "status": "ok",
+      "errors": [],
+      "recent_index": [
+        {
+          "cik": "0000320193",
+          "form": "4",
+          "accession_number": "0001140361-26-049485",
+          "filing_date": "2026-12-23",
+          "report_date": "2026-12-22",
+          "primary_document": "xslF345X06/form4.xml",
+          "raw_xml_filename": "form4.xml",
+          "xml_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126049485/form4.xml",
+          "sec_viewer_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126049485/xslF345X06/form4.xml"
+        },
+        {
+          "cik": "0000320193",
+          "form": "4",
+          "accession_number": "0001140361-26-048649",
+          "filing_date": "2026-12-17",
+          "report_date": "2026-12-15",
+          "primary_document": "xslF345X06/form4.xml",
+          "raw_xml_filename": "form4.xml",
+          "xml_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126048649/form4.xml",
+          "sec_viewer_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126048649/xslF345X06/form4.xml"
+        },
+        {
+          "cik": "0000320193",
+          "form": "4",
+          "accession_number": "0001140361-26-048647",
+          "filing_date": "2026-12-17",
+          "report_date": "2026-12-15",
+          "primary_document": "xslF345X06/form4.xml",
+          "raw_xml_filename": "form4.xml",
+          "xml_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126048647/form4.xml",
+          "sec_viewer_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126048647/xslF345X06/form4.xml"
+        }
+      ],
+      "parsed_filings": [
+        {
+          "document_type": "4",
+          "schema_version": "X0609",
+          "period_of_report": "2026-12-22",
+          "issuer": {
+            "cik": "0000320193",
+            "name": "Apple Inc.",
+            "ticker": "AAPL"
+          },
+          "reporting_owner": {
+            "cik": "0001780525",
+            "name": "Newstead Jennifer",
+            "is_director": false,
+            "is_officer": true,
+            "officer_title": "SVP, GC and Government Affairs",
+            "is_ten_percent_owner": false,
+            "is_other": false,
+            "other_text": ""
+          },
+          "reporting_owners": [
+            {
+              "cik": "0001780525",
+              "name": "Newstead Jennifer",
+              "is_director": false,
+              "is_officer": true,
+              "officer_title": "SVP, GC and Government Affairs",
+              "is_ten_percent_owner": false,
+              "is_other": false,
+              "other_text": ""
+            }
+          ],
+          "is_10b5_1_plan": true,
+          "plan_10b5_1_evidence": [
+            "aff10b5One=1",
+            "footnote:F1"
+          ],
+          "non_derivative_transactions": [
+            {
+              "security_title": "Common Stock",
+              "transaction_date": "2026-12-22",
+              "deemed_execution_date": "",
+              "transaction_code": "S",
+              "transaction_code_label": "Open market or private sale",
+              "acquired_disposed": "D",
+              "shares": "2480",
+              "price_per_share": "345.04",
+              "total_value": "855699.20",
+              "post_transaction_shares": "27016",
+              "direct_or_indirect": "D",
+              "nature_of_ownership": "",
+              "is_open_market": true,
+              "is_10b5_1_plan": true,
+              "footnote_ids": [
+                "F1"
+              ],
+              "footnotes": {
+                "F1": "This transaction was made pursuant to a Rule 10b5-1 trading plan adopted by the reporting person on May 5, 2026"
+              }
+            }
+          ],
+          "non_derivative_holding_count": 0,
+          "derivative_transaction_count": 0,
+          "summary": {
+            "transaction_count": 1,
+            "open_market_buy_count": 0,
+            "open_market_sell_count": 1,
+            "compensation_event_count": 0,
+            "open_market_buy_shares": "0",
+            "open_market_sell_shares": "2480",
+            "open_market_buy_usd": "0.00",
+            "open_market_sell_usd": "855699.20",
+            "net_open_market_usd": "-855699.20"
+          },
+          "signal": "OPEN_MARKET_SELL",
+          "footnotes": {
+            "F1": "This transaction was made pursuant to a Rule 10b5-1 trading plan adopted by the reporting person on May 5, 2026"
+          },
+          "sec_metadata": {
+            "accession_number": "0001140361-26-049485",
+            "filing_date": "2026-12-23",
+            "report_date": "2026-12-22",
+            "form": "4",
+            "xml_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126049485/form4.xml",
+            "sec_viewer_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126049485/xslF345X06/form4.xml"
+          }
+        },
+        {
+          "document_type": "4",
+          "schema_version": "X0609",
+          "period_of_report": "2026-12-15",
+          "issuer": {
+            "cik": "0000320193",
+            "name": "Apple Inc.",
+            "ticker": "AAPL"
+          },
+          "reporting_owner": {
+            "cik": "0002100523",
+            "name": "Borders Ben",
+            "is_director": false,
+            "is_officer": true,
+            "officer_title": "Principal Accounting Officer",
+            "is_ten_percent_owner": false,
+            "is_other": false,
+            "other_text": ""
+          },
+          "reporting_owners": [
+            {
+              "cik": "0002100523",
+              "name": "Borders Ben",
+              "is_director": false,
+              "is_officer": true,
+              "officer_title": "Principal Accounting Officer",
+              "is_ten_percent_owner": false,
+              "is_other": false,
+              "other_text": ""
+            }
+          ],
+          "is_10b5_1_plan": true,
+          "plan_10b5_1_evidence": [
+            "aff10b5One=1",
+            "footnote:F3"
+          ],
+          "non_derivative_transactions": [
+            {
+              "security_title": "Common Stock",
+              "transaction_date": "2026-12-15",
+              "deemed_execution_date": "",
+              "transaction_code": "M",
+              "transaction_code_label": "Exercise or conversion of derivative security",
+              "acquired_disposed": "A",
+              "shares": "239",
+              "price_per_share": null,
+              "total_value": null,
+              "post_transaction_shares": "38527",
+              "direct_or_indirect": "D",
+              "nature_of_ownership": "",
+              "is_open_market": false,
+              "is_10b5_1_plan": true,
+              "footnote_ids": [
+                "F1"
+              ],
+              "footnotes": {
+                "F1": "Each restricted stock unit (\"RSU\") represents the right to receive, at settlement, one share of common stock. This transaction represents the settlement of RSUs in shares of common stock on their scheduled vesting date."
+              }
+            },
+            {
+              "security_title": "Common Stock",
+              "transaction_date": "2026-12-15",
+              "deemed_execution_date": "",
+              "transaction_code": "F",
+              "transaction_code_label": "Payment of exercise price or tax liability by withholding securities",
+              "acquired_disposed": "D",
+              "shares": "125",
+              "price_per_share": "327.68",
+              "total_value": "40960.00",
+              "post_transaction_shares": "38402",
+              "direct_or_indirect": "D",
+              "nature_of_ownership": "",
+              "is_open_market": false,
+              "is_10b5_1_plan": true,
+              "footnote_ids": [
+                "F2"
+              ],
+              "footnotes": {
+                "F2": "Shares withheld by Apple to satisfy tax withholding requirements on vesting of RSUs."
+              }
+            },
+            {
+              "security_title": "Common Stock",
+              "transaction_date": "2026-12-16",
+              "deemed_execution_date": "",
+              "transaction_code": "S",
+              "transaction_code_label": "Open market or private sale",
+              "acquired_disposed": "D",
+              "shares": "114",
+              "price_per_share": "326.64",
+              "total_value": "37236.96",
+              "post_transaction_shares": "38288",
+              "direct_or_indirect": "D",
+              "nature_of_ownership": "",
+              "is_open_market": true,
+              "is_10b5_1_plan": true,
+              "footnote_ids": [
+                "F3"
+              ],
+              "footnotes": {
+                "F3": "This transaction was made pursuant to a Rule 10b5-1 trading plan adopted by the reporting person on February 6, 2026."
+              }
+            }
+          ],
+          "non_derivative_holding_count": 0,
+          "derivative_transaction_count": 1,
+          "summary": {
+            "transaction_count": 3,
+            "open_market_buy_count": 0,
+            "open_market_sell_count": 1,
+            "compensation_event_count": 2,
+            "open_market_buy_shares": "0",
+            "open_market_sell_shares": "114",
+            "open_market_buy_usd": "0.00",
+            "open_market_sell_usd": "37236.96",
+            "net_open_market_usd": "-37236.96"
+          },
+          "signal": "OPEN_MARKET_SELL",
+          "footnotes": {
+            "F1": "Each restricted stock unit (\"RSU\") represents the right to receive, at settlement, one share of common stock. This transaction represents the settlement of RSUs in shares of common stock on their scheduled vesting date.",
+            "F2": "Shares withheld by Apple to satisfy tax withholding requirements on vesting of RSUs.",
+            "F3": "This transaction was made pursuant to a Rule 10b5-1 trading plan adopted by the reporting person on February 6, 2026.",
+            "F4": "This award was granted on December 15, 2025. 12.5% of the award vested on June 15, 2026 and the remaining RSUs vest 12.5% in semi-annual installments over the four-year period ending December 15, 2029, subject to the terms and conditions of the underlying award agreement."
+          },
+          "sec_metadata": {
+            "accession_number": "0001140361-26-048649",
+            "filing_date": "2026-12-17",
+            "report_date": "2026-12-15",
+            "form": "4",
+            "xml_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126048649/form4.xml",
+            "sec_viewer_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126048649/xslF345X06/form4.xml"
+          }
+        }
+      ],
+      "summary": {
+        "filing_count": 2,
+        "transaction_count": 4,
+        "issuers": [
+          "AAPL"
+        ],
+        "open_market_buy_count": 0,
+        "open_market_sell_count": 2,
+        "compensation_event_count": 2,
+        "plan_10b5_1_filing_count": 2,
+        "open_market_buy_shares": "0",
+        "open_market_sell_shares": "2594",
+        "open_market_buy_usd": "0.00",
+        "open_market_sell_usd": "892936.16",
+        "net_open_market_usd": "-892936.16",
+        "planned_10b5_1_buy_usd": "0.00",
+        "planned_10b5_1_sell_usd": "892936.16",
+        "discretionary_buy_usd": "0.00",
+        "discretionary_sell_usd": "0.00",
+        "buy_sell_ratio": "0.0000",
+        "distinct_insiders_buying": 0,
+        "distinct_insiders_selling": 2,
+        "insiders_buying": [],
+        "insiders_selling": [
+          "Borders Ben",
+          "Newstead Jennifer"
+        ],
+        "signal": "OPEN_MARKET_SELL"
+      }
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "cik": "0001045810",
+      "status": "ok",
+      "errors": [],
+      "recent_index": [
+        {
+          "cik": "0001045810",
+          "form": "4",
+          "accession_number": "0001696841-26-000022",
+          "filing_date": "2026-12-16",
+          "report_date": "2026-12-14",
+          "primary_document": "xslF345X06/wk-form4_1797458686.xml",
+          "raw_xml_filename": "wk-form4_1797458686.xml",
+          "xml_url": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000022/wk-form4_1797458686.xml",
+          "sec_viewer_url": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000022/xslF345X06/wk-form4_1797458686.xml"
+        },
+        {
+          "cik": "0001045810",
+          "form": "4",
+          "accession_number": "0001243821-26-000011",
+          "filing_date": "2026-12-11",
+          "report_date": "2026-12-09",
+          "primary_document": "xslF345X06/wk-form4_1797026742.xml",
+          "raw_xml_filename": "wk-form4_1797026742.xml",
+          "xml_url": "https://www.sec.gov/Archives/edgar/data/1045810/000124382126000011/wk-form4_1797026742.xml",
+          "sec_viewer_url": "https://www.sec.gov/Archives/edgar/data/1045810/000124382126000011/xslF345X06/wk-form4_1797026742.xml"
+        },
+        {
+          "cik": "0001045810",
+          "form": "4",
+          "accession_number": "0001588670-26-000018",
+          "filing_date": "2026-12-11",
+          "report_date": "2026-12-09",
+          "primary_document": "xslF345X06/wk-form4_1797026684.xml",
+          "raw_xml_filename": "wk-form4_1797026684.xml",
+          "xml_url": "https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/wk-form4_1797026684.xml",
+          "sec_viewer_url": "https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/xslF345X06/wk-form4_1797026684.xml"
+        }
+      ],
+      "parsed_filings": [
+        {
+          "document_type": "4",
+          "schema_version": "X0609",
+          "period_of_report": "2026-12-14",
+          "issuer": {
+            "cik": "0001045810",
+            "name": "NVIDIA CORP",
+            "ticker": "NVDA"
+          },
+          "reporting_owner": {
+            "cik": "0001696841",
+            "name": "Teter Timothy S.",
+            "is_director": false,
+            "is_officer": true,
+            "officer_title": "EVP, General Counsel and Sec",
+            "is_ten_percent_owner": false,
+            "is_other": false,
+            "other_text": ""
+          },
+          "reporting_owners": [
+            {
+              "cik": "0001696841",
+              "name": "Teter Timothy S.",
+              "is_director": false,
+              "is_officer": true,
+              "officer_title": "EVP, General Counsel and Sec",
+              "is_ten_percent_owner": false,
+              "is_other": false,
+              "other_text": ""
+            }
+          ],
+          "is_10b5_1_plan": true,
+          "plan_10b5_1_evidence": [
+            "aff10b5One=1",
+            "footnote:F1"
+          ],
+          "non_derivative_transactions": [
+            {
+              "security_title": "Common Stock",
+              "transaction_date": "2026-12-14",
+              "deemed_execution_date": "",
+              "transaction_code": "S",
+              "transaction_code_label": "Open market or private sale",
+              "acquired_disposed": "D",
+              "shares": "4629",
+              "price_per_share": "127.2796",
+              "total_value": "589177.27",
+              "post_transaction_shares": "2683494",
+              "direct_or_indirect": "I",
+              "nature_of_ownership": "By Trust",
+              "is_open_market": true,
+              "is_10b5_1_plan": true,
+              "footnote_ids": [
+                "F1",
+                "F2",
+                "F3",
+                "F4"
+              ],
+              "footnotes": {
+                "F1": "The reported transaction was effected pursuant to a Rule 10b5-1 trading plan adopted by the Reporting Person on May 22, 2026.",
+                "F2": "Represents weighted average sales price. The shares were sold at prices ranging from $126.96 to $127.90. The Reporting Person will provide upon request, to the Securities and Exchange Commission (the \"SEC\"), the Issuer or security holder of the Issuer, full information regarding the number of shares sold at each separate price.",
+                "F3": "Reflects 30,463 shares transferred without consideration from the Reporting Person to The Horne Teter Family Living Trust, dated 02/01/2019 (the \"Trust\"), of which the Reporting Person is trustee.",
+                "F4": "Shares held by the Trust."
+              }
+            },
+            {
+              "security_title": "Common Stock",
+              "transaction_date": "2026-12-14",
+              "deemed_execution_date": "",
+              "transaction_code": "S",
+              "transaction_code_label": "Open market or private sale",
+              "acquired_disposed": "D",
+              "shares": "16700",
+              "price_per_share": "128.5293",
+              "total_value": "2146439.31",
+              "post_transaction_shares": "2666794",
+              "direct_or_indirect": "I",
+              "nature_of_ownership": "By Trust",
+              "is_open_market": true,
+              "is_10b5_1_plan": true,
+              "footnote_ids": [
+                "F1",
+                "F5",
+                "F4"
+              ],
+              "footnotes": {
+                "F1": "The reported transaction was effected pursuant to a Rule 10b5-1 trading plan adopted by the Reporting Person on May 22, 2026.",
+                "F5": "Represents weighted average sales price. The shares were sold at prices ranging from $127.99 to $128.98. The Reporting Person will provide upon request, to the SEC, the Issuer or security holder of the Issuer, full information regarding the number of shares sold at each separate price.",
+                "F4": "Shares held by the Trust."
+              }
+            },
+            {
+              "security_title": "Common Stock",
+              "transaction_date": "2026-12-14",
+              "deemed_execution_date": "",
+              "transaction_code": "S",
+              "transaction_code_label": "Open market or private sale",
+              "acquired_disposed": "D",
+              "shares": "9134",
+              "price_per_share": "129.1612",
+              "total_value": "1179758.40",
+              "post_transaction_shares": "2657660",
+              "direct_or_indirect": "I",
+              "nature_of_ownership": "By Trust",
+              "is_open_market": true,
+              "is_10b5_1_plan": true,
+              "footnote_ids": [
+                "F1",
+                "F6",
+                "F4"
+              ],
+              "footnotes": {
+                "F1": "The reported transaction was effected pursuant to a Rule 10b5-1 trading plan adopted by the Reporting Person on May 22, 2026.",
+                "F6": "Represents weighted average sales price. The shares were sold at prices ranging from $128.99 to $129.58. The Reporting Person will provide upon request, to the SEC, the Issuer or security holder of the Issuer, full information regarding the number of shares sold at each separate price.",
+                "F4": "Shares held by the Trust."
+              }
+            }
+          ],
+          "non_derivative_holding_count": 1,
+          "derivative_transaction_count": 0,
+          "summary": {
+            "transaction_count": 3,
+            "open_market_buy_count": 0,
+            "open_market_sell_count": 3,
+            "compensation_event_count": 0,
+            "open_market_buy_shares": "0",
+            "open_market_sell_shares": "30463",
+            "open_market_buy_usd": "0.00",
+            "open_market_sell_usd": "3915374.98",
+            "net_open_market_usd": "-3915374.98"
+          },
+          "signal": "OPEN_MARKET_SELL",
+          "footnotes": {
+            "F1": "The reported transaction was effected pursuant to a Rule 10b5-1 trading plan adopted by the Reporting Person on May 22, 2026.",
+            "F2": "Represents weighted average sales price. The shares were sold at prices ranging from $126.96 to $127.90. The Reporting Person will provide upon request, to the Securities and Exchange Commission (the \"SEC\"), the Issuer or security holder of the Issuer, full information regarding the number of shares sold at each separate price.",
+            "F3": "Reflects 30,463 shares transferred without consideration from the Reporting Person to The Horne Teter Family Living Trust, dated 02/01/2019 (the \"Trust\"), of which the Reporting Person is trustee.",
+            "F4": "Shares held by the Trust.",
+            "F5": "Represents weighted average sales price. The shares were sold at prices ranging from $127.99 to $128.98. The Reporting Person will provide upon request, to the SEC, the Issuer or security holder of the Issuer, full information regarding the number of shares sold at each separate price.",
+            "F6": "Represents weighted average sales price. The shares were sold at prices ranging from $128.99 to $129.58. The Reporting Person will provide upon request, to the SEC, the Issuer or security holder of the Issuer, full information regarding the number of shares sold at each separate price."
+          },
+          "sec_metadata": {
+            "accession_number": "0001696841-26-000022",
+            "filing_date": "2026-12-16",
+            "report_date": "2026-12-14",
+            "form": "4",
+            "xml_url": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000022/wk-form4_1797458686.xml",
+            "sec_viewer_url": "https://www.sec.gov/Archives/edgar/data/1045810/000169684126000022/xslF345X06/wk-form4_1797458686.xml"
+          }
+        },
+        {
+          "document_type": "4",
+          "schema_version": "X0609",
+          "period_of_report": "2026-12-09",
+          "issuer": {
+            "cik": "0001045810",
+            "name": "NVIDIA CORP",
+            "ticker": "NVDA"
+          },
+          "reporting_owner": {
+            "cik": "0001243821",
+            "name": "GAWEL SCOTT",
+            "is_director": false,
+            "is_officer": true,
+            "officer_title": "Principal Accounting Officer",
+            "is_ten_percent_owner": false,
+            "is_other": false,
+            "other_text": ""
+          },
+          "reporting_owners": [
+            {
+              "cik": "0001243821",
+              "name": "GAWEL SCOTT",
+              "is_director": false,
+              "is_officer": true,
+              "officer_title": "Principal Accounting Officer",
+              "is_ten_percent_owner": false,
+              "is_other": false,
+              "other_text": ""
+            }
+          ],
+          "is_10b5_1_plan": false,
+          "plan_10b5_1_evidence": [],
+          "non_derivative_transactions": [
+            {
+              "security_title": "Common Stock",
+              "transaction_date": "2026-12-09",
+              "deemed_execution_date": "",
+              "transaction_code": "F",
+              "transaction_code_label": "Payment of exercise price or tax liability by withholding securities",
+              "acquired_disposed": "D",
+              "shares": "2933",
+              "price_per_share": "129.86",
+              "total_value": "380879.38",
+              "post_transaction_shares": "128018",
+              "direct_or_indirect": "D",
+              "nature_of_ownership": "",
+              "is_open_market": false,
+              "is_10b5_1_plan": false,
+              "footnote_ids": [
+                "F1",
+                "F2"
+              ],
+              "footnotes": {
+                "F1": "Represents shares withheld by the Issuer to satisfy taxes due by the Reporting Person in connection with the vesting of restricted stock units (\"RSUs\") previously reported on a Form 4.",
+                "F2": "Includes 2,498 shares issued upon the vesting of RSUs previously reported on a Form 4."
+              }
+            }
+          ],
+          "non_derivative_holding_count": 0,
+          "derivative_transaction_count": 0,
+          "summary": {
+            "transaction_count": 1,
+            "open_market_buy_count": 0,
+            "open_market_sell_count": 0,
+            "compensation_event_count": 1,
+            "open_market_buy_shares": "0",
+            "open_market_sell_shares": "0",
+            "open_market_buy_usd": "0.00",
+            "open_market_sell_usd": "0.00",
+            "net_open_market_usd": "0.00"
+          },
+          "signal": "ROUTINE_COMPENSATION",
+          "footnotes": {
+            "F1": "Represents shares withheld by the Issuer to satisfy taxes due by the Reporting Person in connection with the vesting of restricted stock units (\"RSUs\") previously reported on a Form 4.",
+            "F2": "Includes 2,498 shares issued upon the vesting of RSUs previously reported on a Form 4."
+          },
+          "sec_metadata": {
+            "accession_number": "0001243821-26-000011",
+            "filing_date": "2026-12-11",
+            "report_date": "2026-12-09",
+            "form": "4",
+            "xml_url": "https://www.sec.gov/Archives/edgar/data/1045810/000124382126000011/wk-form4_1797026742.xml",
+            "sec_viewer_url": "https://www.sec.gov/Archives/edgar/data/1045810/000124382126000011/xslF345X06/wk-form4_1797026742.xml"
+          }
+        }
+      ],
+      "summary": {
+        "filing_count": 2,
+        "transaction_count": 4,
+        "issuers": [
+          "NVDA"
+        ],
+        "open_market_buy_count": 0,
+        "open_market_sell_count": 3,
+        "compensation_event_count": 1,
+        "plan_10b5_1_filing_count": 1,
+        "open_market_buy_shares": "0",
+        "open_market_sell_shares": "30463",
+        "open_market_buy_usd": "0.00",
+        "open_market_sell_usd": "3915374.98",
+        "net_open_market_usd": "-3915374.98",
+        "planned_10b5_1_buy_usd": "0.00",
+        "planned_10b5_1_sell_usd": "3915374.98",
+        "discretionary_buy_usd": "0.00",
+        "discretionary_sell_usd": "0.00",
+        "buy_sell_ratio": "0.0000",
+        "distinct_insiders_buying": 0,
+        "distinct_insiders_selling": 1,
+        "insiders_buying": [],
+        "insiders_selling": [
+          "Teter Timothy S."
+        ],
+        "signal": "OPEN_MARKET_SELL"
+      }
+    }
+  }
+}

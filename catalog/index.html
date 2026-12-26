@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10-Product B2B &amp; A2A Catalog — Bladesofhammer AI Tools</title>
+  <meta name="description" content="Explore 14 deterministic B2B and A2A products: 4 live RapidAPI/Glama services plus 10 newly shipped trade, finance, compliance, security, and eval-pack tools with live sub-200ms CDN JSON snapshots.">
+  <link rel="canonical" href="https://bladesofhammer-cell.github.io/catalog/">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <nav class="site-nav" style="margin-bottom:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;">
+        <a href="../" style="color:var(--accent);text-decoration:none;">&larr; Hub</a>
+        <a href="../benchmark/" style="color:var(--accent);text-decoration:none;">Benchmark Pulse</a>
+        <a href="../edgar/" style="color:var(--accent);text-decoration:none;">EDGAR 5y Feed</a>
+        <a href="../services/" style="color:var(--accent);text-decoration:none;">DFY Services</a>
+      </nav>
+      <div class="badge">14 Total Products &bull; 10 New Shipped &bull; $0/mo CDN Hosting</div>
+      <h1>B2B &amp; A2A Product Catalog</h1>
+      <p class="subtitle">
+        10 newly engineered, tested (<code>145/145</code> unit tests, <code>0</code> security findings),
+        and packaged products across trade compliance, live SEC/FDA/Treasury/FX feeds, A2A spend security,
+        and sellable AI evaluation datasets.
+      </p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="./index.html#grid">Browse All 10 New</a>
+        <a class="btn" href="../feeds/catalog.json"><code>catalog.json</code></a>
+        <a class="btn" href="../services/">Request Custom Build</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:28px 0 48px;">
+    <div class="kpi-grid" style="margin-bottom:22px;">
+      <div class="kpi-card"><div class="kpi-label">New Products</div><div class="kpi-value" id="kpiCount">10</div><div class="kpi-sub">Wave 1 + Wave 2 complete</div></div>
+      <div class="kpi-card"><div class="kpi-label">Unit Tests Passed</div><div class="kpi-value" id="kpiTests">145/145</div><div class="kpi-sub">100% offline deterministic</div></div>
+      <div class="kpi-card"><div class="kpi-label">Security Findings</div><div class="kpi-value" style="color:var(--green);">0</div><div class="kpi-sub">Static scan (block_on_medium)</div></div>
+      <div class="kpi-card"><div class="kpi-label">OpenRouter Cost</div><div class="kpi-value" style="color:var(--green);">$0.00</div><div class="kpi-sub">Daily cap respected ($0.35/d)</div></div>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;" id="filters">
+      <button class="filter-pill active" data-cat="all">All (10)</button>
+      <button class="filter-pill" data-cat="b2b-trade">B2B &amp; Trade</button>
+      <button class="filter-pill" data-cat="finance-data">Finance Data</button>
+      <button class="filter-pill" data-cat="a2a-security">A2A Security</button>
+      <button class="filter-pill" data-cat="compliance">Compliance</button>
+      <button class="filter-pill" data-cat="eval-pack">Eval Packs</button>
+    </div>
+
+    <section class="grid" id="grid"></section>
+
+    <section class="discovery" style="margin-top:32px;">
+      <h2>Need One Hosted or Customized?</h2>
+      <p>
+        Every product above ships as a standalone MIT repo with <code>api.py</code>, zero-dep stdio
+        <code>mcp_server.py</code>, <code>Dockerfile</code>, <code>render.yaml</code>, <code>glama.json</code>,
+        and <code>openapi.json</code>. Want us to deploy or tailor one for your team?
+        <a href="../services/">View fixed-price Launch Kits ($99 / $199 / $349) &rarr;</a>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    let allProducts = [];
+    function render(cat) {
+      const list = cat === 'all' ? allProducts : allProducts.filter(p => p.category === cat);
+      document.getElementById('grid').innerHTML = list.map(p => `
+        <article class="card">
+          <div class="card-top">
+            <span class="pill pill-b2b">#${esc(p.num)} &bull; ${esc(p.type)}</span>
+            <span class="pill pill-mcp">${esc(p.tests)} tests</span>
+          </div>
+          <h2>${esc(p.name)}</h2>
+          <p>${esc(p.summary)}</p>
+          <div class="muted" style="font-size:13px;color:var(--green);">${esc(p.highlight)}</div>
+          <div class="muted" style="font-size:13px;">Target pricing: <strong>${esc(p.pricing_idea)}</strong></div>
+          <div class="links">
+            <a href="..${esc(p.feed_url)}" target="_blank" rel="noopener">Live CDN JSON</a>
+            <a href="../services/">Deploy / Buy Kit</a>
+          </div>
+        </article>
+      `).join('');
+    }
+    fetch('../feeds/catalog.json', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(data => {
+        allProducts = data.products || [];
+        document.getElementById('kpiCount').textContent = String(allProducts.length);
+        render('all');
+      })
+      .catch(() => {
+        document.getElementById('grid').innerHTML = '<p class="muted">Unable to load catalog.json.</p>';
+      });
+    document.getElementById('filters').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-cat]');
+      if (!btn) return;
+      document.querySelectorAll('#filters .filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.dataset.cat);
+    });
+  </script>
+</body>
+</html>

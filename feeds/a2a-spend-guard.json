@@ -1,0 +1,417 @@
+{
+  "service": "a2a-spend-guard",
+  "version": "1.0.0",
+  "generated_at": "2026-12-26T14:20:00Z",
+  "deterministic": true,
+  "external_network_calls": 0,
+  "policy_example": {
+    "max_per_call_usd": "0.05",
+    "daily_cap_usd": "0.10",
+    "allowed_networks": [
+      "base",
+      "base-sepolia"
+    ],
+    "allowed_assets": [
+      "USDC"
+    ],
+    "pay_to_allowlist": [
+      "0x1111111111111111111111111111111111111111",
+      "0x2222222222222222222222222222222222222222"
+    ],
+    "pay_to_denylist": [
+      "0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
+    ],
+    "min_timeout_seconds": 30,
+    "require_https_resource": true
+  },
+  "samples": {
+    "base64_header_example": "eyJ4NDAyVmVyc2lvbiI6MSwiZXJyb3IiOiJwYXltZW50X3JlcXVpcmVkIiwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYmFzZSIsImFzc2V0IjoiVVNEQyIsIm1heEFtb3VudFJlcXVpcmVkIjoiMjUwMCIsInBheVRvIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJyZXNvdXJjZSI6Imh0dHBzOi8vYXBpLmV4YW1wbGUuY29tL3YxL2RhdGEifV0sIm5vbmNlIjoiZGVtby0wMDEiLCJleHBpcmVzQXQiOiIyMDI3LTA2LTAxVDAwOjAwOjAwWiJ9",
+    "parsed_manifest": {
+      "source_format": "base64",
+      "x402Version": 1,
+      "error": "payment_required",
+      "message": null,
+      "nonce": "demo-001",
+      "request_id": null,
+      "expires_at": "2027-06-01T00:00:00Z",
+      "resource": null,
+      "accepts": [
+        {
+          "index": 0,
+          "scheme": "exact",
+          "network": "base",
+          "network_canonical": "base",
+          "asset": "USDC",
+          "asset_symbol": "USDC",
+          "decimals": 6,
+          "is_usd_denominated": true,
+          "maxAmountRequired": "2500",
+          "amount_micro": 2500,
+          "amount_usd": "0.0025",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "pay_to_normalized": "0x1111111111111111111111111111111111111111",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://api.example.com/v1/data",
+          "description": null,
+          "mimeType": null,
+          "nonce": "demo-001",
+          "expires_at": "2027-06-01T00:00:00Z",
+          "extra": {}
+        }
+      ],
+      "option_count": 1,
+      "min_amount_usd": "0.0025",
+      "max_amount_usd": "0.0025"
+    },
+    "evaluations": {
+      "allow_valid_base64": {
+        "decision": "ALLOW",
+        "approved_option": {
+          "index": 0,
+          "scheme": "exact",
+          "network": "base",
+          "network_canonical": "base",
+          "asset": "USDC",
+          "asset_symbol": "USDC",
+          "decimals": 6,
+          "is_usd_denominated": true,
+          "maxAmountRequired": "2500",
+          "amount_micro": 2500,
+          "amount_usd": "0.0025",
+          "payTo": "0x1111111111111111111111111111111111111111",
+          "pay_to_normalized": "0x1111111111111111111111111111111111111111",
+          "maxTimeoutSeconds": 60,
+          "resource": "https://api.example.com/v1/data",
+          "description": null,
+          "mimeType": null,
+          "nonce": "demo-001",
+          "expires_at": "2027-06-01T00:00:00Z",
+          "extra": {}
+        },
+        "amount_usd": "0.0025",
+        "remaining_daily_usd": "0.0775",
+        "spent_today_usd": "0.02",
+        "reasons": [
+          "All spend policy checks passed."
+        ],
+        "reason_codes": [],
+        "rejected_options": [],
+        "nonce": "demo-001",
+        "request_id": null,
+        "x402_version": 1,
+        "policy_digest": "fda2ade9c886533444fce48b8cb01d18b77d5634c7a6049a43a1589ac355fcf4",
+        "receipt": {
+          "decision": "ALLOW",
+          "x402_version": 1,
+          "amount_usd": "0.0025",
+          "spent_today_usd": "0.02",
+          "remaining_daily_usd": "0.0775",
+          "approved_option_sha256": "2ae44444dcd07e676dc91bcd4020caebd6dc9f2260c44947b2889f0b9580ccfb",
+          "nonce": "demo-001",
+          "request_id": null,
+          "policy_digest": "fda2ade9c886533444fce48b8cb01d18b77d5634c7a6049a43a1589ac355fcf4",
+          "reason_codes": [],
+          "reasons": [
+            "All spend policy checks passed."
+          ]
+        },
+        "receipt_sha256": "1b9424ba62c6513b63e229e9809f239089fcf638462f4dde640f53a739a18675"
+      },
+      "deny_replay_nonce": {
+        "decision": "DENY",
+        "approved_option": null,
+        "amount_usd": "0.0025",
+        "remaining_daily_usd": "0.08",
+        "spent_today_usd": "0.02",
+        "reasons": [
+          "Duplicate/replayed nonce 'demo-001' has already been used."
+        ],
+        "reason_codes": [
+          "replay_nonce"
+        ],
+        "rejected_options": [],
+        "nonce": "demo-001",
+        "request_id": null,
+        "x402_version": 1,
+        "policy_digest": "fda2ade9c886533444fce48b8cb01d18b77d5634c7a6049a43a1589ac355fcf4",
+        "receipt": {
+          "decision": "DENY",
+          "x402_version": 1,
+          "amount_usd": "0.0025",
+          "spent_today_usd": "0.02",
+          "remaining_daily_usd": "0.08",
+          "approved_option_sha256": null,
+          "nonce": "demo-001",
+          "request_id": null,
+          "policy_digest": "fda2ade9c886533444fce48b8cb01d18b77d5634c7a6049a43a1589ac355fcf4",
+          "reason_codes": [
+            "replay_nonce"
+          ],
+          "reasons": [
+            "Duplicate/replayed nonce 'demo-001' has already been used."
+          ]
+        },
+        "receipt_sha256": "c735795df96b37a2ca3664887eac6c4a6022f2098678a4f1ffd3617ea43dab53"
+      },
+      "deny_pay_to_denylist": {
+        "decision": "DENY",
+        "approved_option": null,
+        "amount_usd": "0.001",
+        "remaining_daily_usd": "0.10",
+        "spent_today_usd": "0.00",
+        "reasons": [
+          "Recipient '0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef' is on pay_to_denylist."
+        ],
+        "reason_codes": [
+          "pay_to_denied"
+        ],
+        "rejected_options": [
+          {
+            "index": 0,
+            "network": "base",
+            "asset": "USDC",
+            "amount_usd": "0.001",
+            "payTo": "0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+            "reason_codes": [
+              "pay_to_denied"
+            ],
+            "reasons": [
+              "Recipient '0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef' is on pay_to_denylist."
+            ]
+          }
+        ],
+        "nonce": "demo-bad",
+        "request_id": null,
+        "x402_version": 1,
+        "policy_digest": "fda2ade9c886533444fce48b8cb01d18b77d5634c7a6049a43a1589ac355fcf4",
+        "receipt": {
+          "decision": "DENY",
+          "x402_version": 1,
+          "amount_usd": "0.001",
+          "spent_today_usd": "0.00",
+          "remaining_daily_usd": "0.10",
+          "approved_option_sha256": null,
+          "nonce": "demo-bad",
+          "request_id": null,
+          "policy_digest": "fda2ade9c886533444fce48b8cb01d18b77d5634c7a6049a43a1589ac355fcf4",
+          "reason_codes": [
+            "pay_to_denied"
+          ],
+          "reasons": [
+            "Recipient '0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef' is on pay_to_denylist."
+          ]
+        },
+        "receipt_sha256": "cfd01149cf60e06bba1b5c59273c7ea9d69a50feb695ad60ffa8602b16e91eab"
+      }
+    },
+    "batch_simulation": {
+      "total_requests": 7,
+      "allowed_count": 3,
+      "denied_count": 4,
+      "daily_cap_usd": "0.10",
+      "starting_spent_usd": "0.01",
+      "total_allowed_usd": "0.05",
+      "total_denied_usd": "0.083",
+      "ending_spent_usd": "0.06",
+      "remaining_daily_usd": "0.04",
+      "results": [
+        {
+          "index": 0,
+          "label": "base-usdc-call-1",
+          "request_id": null,
+          "nonce": "sim-1",
+          "decision": "ALLOW",
+          "amount_usd": "0.015",
+          "running_spent_usd": "0.025",
+          "remaining_daily_usd": "0.075",
+          "approved_option": {
+            "index": 0,
+            "scheme": "exact",
+            "network": "base",
+            "network_canonical": "base",
+            "asset": "USDC",
+            "asset_symbol": "USDC",
+            "decimals": 6,
+            "is_usd_denominated": true,
+            "maxAmountRequired": "15000",
+            "amount_micro": 15000,
+            "amount_usd": "0.015",
+            "payTo": "0x1111111111111111111111111111111111111111",
+            "pay_to_normalized": "0x1111111111111111111111111111111111111111",
+            "maxTimeoutSeconds": 60,
+            "resource": "https://api.example.com/v1/data",
+            "description": null,
+            "mimeType": null,
+            "nonce": "sim-1",
+            "expires_at": "2027-06-01T00:00:00Z",
+            "extra": {}
+          },
+          "reasons": [
+            "All spend policy checks passed."
+          ],
+          "reason_codes": [],
+          "receipt_sha256": "38c1b5c5628ec97d2d2fd412a7349dbb9bfb5fa8048d11a94a911d23766f3fbf"
+        },
+        {
+          "index": 1,
+          "label": "caip2-cheapest-option",
+          "request_id": null,
+          "nonce": "sim-2",
+          "decision": "ALLOW",
+          "amount_usd": "0.01",
+          "running_spent_usd": "0.035",
+          "remaining_daily_usd": "0.065",
+          "approved_option": {
+            "index": 1,
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "network_canonical": "base",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "asset_symbol": "USDC",
+            "decimals": 6,
+            "is_usd_denominated": true,
+            "maxAmountRequired": "10000",
+            "amount_micro": 10000,
+            "amount_usd": "0.01",
+            "payTo": "0x2222222222222222222222222222222222222222",
+            "pay_to_normalized": "0x2222222222222222222222222222222222222222",
+            "maxTimeoutSeconds": 60,
+            "resource": "https://api.example.com/v1/a",
+            "description": null,
+            "mimeType": null,
+            "nonce": "sim-2",
+            "expires_at": null,
+            "extra": {}
+          },
+          "reasons": [
+            "All spend policy checks passed."
+          ],
+          "reason_codes": [],
+          "receipt_sha256": "bc40ee16ff33f2fcb65b57bfd45fcf965c73e4a2aea0398eb08b2a079027c094"
+        },
+        {
+          "index": 2,
+          "label": "duplicate-nonce-replay",
+          "request_id": null,
+          "nonce": "sim-1",
+          "decision": "DENY",
+          "amount_usd": "0.005",
+          "running_spent_usd": "0.035",
+          "remaining_daily_usd": "0.065",
+          "approved_option": null,
+          "reasons": [
+            "Duplicate/replayed nonce 'sim-1' has already been used."
+          ],
+          "reason_codes": [
+            "replay_nonce"
+          ],
+          "receipt_sha256": "04c3e76f269793164b2ebc64511b9b8e42e99dc3503f565fd784939e733f0efc"
+        },
+        {
+          "index": 3,
+          "label": "denylisted-recipient",
+          "request_id": null,
+          "nonce": "sim-3",
+          "decision": "DENY",
+          "amount_usd": "0.002",
+          "running_spent_usd": "0.035",
+          "remaining_daily_usd": "0.065",
+          "approved_option": null,
+          "reasons": [
+            "Recipient '0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef' is on pay_to_denylist."
+          ],
+          "reason_codes": [
+            "pay_to_denied"
+          ],
+          "receipt_sha256": "2f0ae00bc8fe19df7003dbdedf801c1f0740a61d5ff5fd420ec17dbcf7e2e8eb"
+        },
+        {
+          "index": 4,
+          "label": "exceeds-per-call-cap",
+          "request_id": null,
+          "nonce": "sim-4",
+          "decision": "DENY",
+          "amount_usd": "0.075",
+          "running_spent_usd": "0.035",
+          "remaining_daily_usd": "0.065",
+          "approved_option": null,
+          "reasons": [
+            "Amount $0.075 exceeds max_per_call_usd $0.05.",
+            "Amount $0.075 plus spent_today_usd $0.035 exceeds daily_cap_usd $0.10 (remaining: $0.065)."
+          ],
+          "reason_codes": [
+            "exceeds_max_per_call",
+            "exceeds_daily_cap"
+          ],
+          "receipt_sha256": "c1741acf1a2c877fd5e2fa875b9734edcd5323deb2b60d22a18be18581e7fa76"
+        },
+        {
+          "index": 5,
+          "label": "expired-quote",
+          "request_id": null,
+          "nonce": "sim-5",
+          "decision": "DENY",
+          "amount_usd": "0.001",
+          "running_spent_usd": "0.035",
+          "remaining_daily_usd": "0.065",
+          "approved_option": null,
+          "reasons": [
+            "x402 manifest expired at 2026-01-01T00:00:00Z."
+          ],
+          "reason_codes": [
+            "manifest_expired"
+          ],
+          "receipt_sha256": "146972e10488ec7a6d90f80d3c8838f1dc42caa4e066a7ec03cbdcb50fabf826"
+        },
+        {
+          "index": 6,
+          "label": "base-usdc-call-3",
+          "request_id": null,
+          "nonce": "sim-6",
+          "decision": "ALLOW",
+          "amount_usd": "0.025",
+          "running_spent_usd": "0.06",
+          "remaining_daily_usd": "0.04",
+          "approved_option": {
+            "index": 0,
+            "scheme": "exact",
+            "network": "base",
+            "network_canonical": "base",
+            "asset": "USDC",
+            "asset_symbol": "USDC",
+            "decimals": 6,
+            "is_usd_denominated": true,
+            "maxAmountRequired": "25000",
+            "amount_micro": 25000,
+            "amount_usd": "0.025",
+            "payTo": "0x1111111111111111111111111111111111111111",
+            "pay_to_normalized": "0x1111111111111111111111111111111111111111",
+            "maxTimeoutSeconds": 60,
+            "resource": "https://api.example.com/v1/data",
+            "description": null,
+            "mimeType": null,
+            "nonce": "sim-6",
+            "expires_at": "2027-06-01T00:00:00Z",
+            "extra": {}
+          },
+          "reasons": [
+            "All spend policy checks passed."
+          ],
+          "reason_codes": [],
+          "receipt_sha256": "1fbc9b7b2ee8f15f806efdc9d55d7833331b674a8589c47ee1873f6b70ab927c"
+        }
+      ],
+      "final_state": {
+        "spent_today_usd": "0.06",
+        "calls_today": 3,
+        "seen_nonces": [
+          "sim-1",
+          "sim-2",
+          "sim-6"
+        ],
+        "seen_request_ids": []
+      },
+      "batch_receipt_sha256": "6a7813433ce9a56b7185157bfad40cb36a14d926886075096100af356aebb7e3"
+    }
+  }
+}

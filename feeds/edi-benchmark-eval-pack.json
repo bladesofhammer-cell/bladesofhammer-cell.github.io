@@ -1,0 +1,373 @@
+{
+  "service": "edi-benchmark-eval-pack",
+  "version": "1.0.0",
+  "generated_at": "2026-12-26T14:21:53+00:00",
+  "synthetic_dataset": true,
+  "dataset_summary": {
+    "total_cases": 30,
+    "by_type": {
+      "freight_audit": 15,
+      "po_asn_invoice": 15
+    },
+    "by_category": {
+      "clean_approved": 3,
+      "clean_match": 3,
+      "currency_mismatch": 1,
+      "detention_timestamp_audit": 3,
+      "duplicate_charge_code": 2,
+      "duplicate_line": 2,
+      "linehaul_overbill": 2,
+      "missing_asn": 1,
+      "over_cap_fuel_surcharge": 2,
+      "price_drift": 2,
+      "short_ship": 2,
+      "tds_rounding_mismatch": 2,
+      "unauthorized_accessorial": 3,
+      "uom_mismatch": 2
+    },
+    "total_expected_variance_usd": "2925.87",
+    "x12_documents_validated": 78,
+    "all_valid_106_char_isa": true
+  },
+  "reference_benchmark": {
+    "engine": "edi-match-gate",
+    "engine_path": "products/edi-match-gate/repo/matcher.py",
+    "mode": "read-only deterministic run",
+    "total_cases": 30,
+    "metrics": {
+      "status_correct": 30,
+      "exact_status_accuracy": 1.0,
+      "exact_status_accuracy_pct": "100.00%",
+      "approval_correct": 30,
+      "approval_gate_accuracy": 1.0,
+      "approval_gate_accuracy_pct": "100.00%",
+      "variance_exact_count": 30,
+      "cent_exact_variance_accuracy": 1.0,
+      "cent_exact_variance_accuracy_pct": "100.00%",
+      "variance_tolerance_usd": "0.00",
+      "all_three_exact_count": 30,
+      "all_three_exact_accuracy": 1.0,
+      "all_three_exact_accuracy_pct": "100.00%",
+      "variance_mae_usd": "0.00",
+      "variance_mae_exact_usd": "0.0000",
+      "max_variance_error_usd": "0.00"
+    },
+    "per_type": {
+      "freight_audit": {
+        "total": 15,
+        "status_correct": 15,
+        "status_accuracy": 1.0,
+        "approval_correct": 15,
+        "approval_accuracy": 1.0,
+        "variance_exact": 15,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "po_asn_invoice": {
+        "total": 15,
+        "status_correct": 15,
+        "status_accuracy": 1.0,
+        "approval_correct": 15,
+        "approval_accuracy": 1.0,
+        "variance_exact": 15,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      }
+    },
+    "per_category": {
+      "clean_approved": {
+        "type": "freight_audit",
+        "total": 3,
+        "status_correct": 3,
+        "status_accuracy": 1.0,
+        "approval_correct": 3,
+        "approval_accuracy": 1.0,
+        "variance_exact": 3,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "clean_match": {
+        "type": "po_asn_invoice",
+        "total": 3,
+        "status_correct": 3,
+        "status_accuracy": 1.0,
+        "approval_correct": 3,
+        "approval_accuracy": 1.0,
+        "variance_exact": 3,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "currency_mismatch": {
+        "type": "po_asn_invoice",
+        "total": 1,
+        "status_correct": 1,
+        "status_accuracy": 1.0,
+        "approval_correct": 1,
+        "approval_accuracy": 1.0,
+        "variance_exact": 1,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "detention_timestamp_audit": {
+        "type": "freight_audit",
+        "total": 3,
+        "status_correct": 3,
+        "status_accuracy": 1.0,
+        "approval_correct": 3,
+        "approval_accuracy": 1.0,
+        "variance_exact": 3,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "duplicate_charge_code": {
+        "type": "freight_audit",
+        "total": 2,
+        "status_correct": 2,
+        "status_accuracy": 1.0,
+        "approval_correct": 2,
+        "approval_accuracy": 1.0,
+        "variance_exact": 2,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "duplicate_line": {
+        "type": "po_asn_invoice",
+        "total": 2,
+        "status_correct": 2,
+        "status_accuracy": 1.0,
+        "approval_correct": 2,
+        "approval_accuracy": 1.0,
+        "variance_exact": 2,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "linehaul_overbill": {
+        "type": "freight_audit",
+        "total": 2,
+        "status_correct": 2,
+        "status_accuracy": 1.0,
+        "approval_correct": 2,
+        "approval_accuracy": 1.0,
+        "variance_exact": 2,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "missing_asn": {
+        "type": "po_asn_invoice",
+        "total": 1,
+        "status_correct": 1,
+        "status_accuracy": 1.0,
+        "approval_correct": 1,
+        "approval_accuracy": 1.0,
+        "variance_exact": 1,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "over_cap_fuel_surcharge": {
+        "type": "freight_audit",
+        "total": 2,
+        "status_correct": 2,
+        "status_accuracy": 1.0,
+        "approval_correct": 2,
+        "approval_accuracy": 1.0,
+        "variance_exact": 2,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "price_drift": {
+        "type": "po_asn_invoice",
+        "total": 2,
+        "status_correct": 2,
+        "status_accuracy": 1.0,
+        "approval_correct": 2,
+        "approval_accuracy": 1.0,
+        "variance_exact": 2,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "short_ship": {
+        "type": "po_asn_invoice",
+        "total": 2,
+        "status_correct": 2,
+        "status_accuracy": 1.0,
+        "approval_correct": 2,
+        "approval_accuracy": 1.0,
+        "variance_exact": 2,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "tds_rounding_mismatch": {
+        "type": "po_asn_invoice",
+        "total": 2,
+        "status_correct": 2,
+        "status_accuracy": 1.0,
+        "approval_correct": 2,
+        "approval_accuracy": 1.0,
+        "variance_exact": 2,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "unauthorized_accessorial": {
+        "type": "freight_audit",
+        "total": 3,
+        "status_correct": 3,
+        "status_accuracy": 1.0,
+        "approval_correct": 3,
+        "approval_accuracy": 1.0,
+        "variance_exact": 3,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      },
+      "uom_mismatch": {
+        "type": "po_asn_invoice",
+        "total": 2,
+        "status_correct": 2,
+        "status_accuracy": 1.0,
+        "approval_correct": 2,
+        "approval_accuracy": 1.0,
+        "variance_exact": 2,
+        "variance_exact_accuracy": 1.0,
+        "variance_mae_usd": "0.00"
+      }
+    },
+    "failures_count": 0,
+    "failure_ids": []
+  },
+  "sample_6_preview": [
+    {
+      "id": "EDI-PO-01",
+      "type": "po_asn_invoice",
+      "category": "clean_match",
+      "expected_status": "MATCH",
+      "expected_approved": true,
+      "expected_variance_usd": "0.00",
+      "ground_truth_notes": "Clean 3-way match: 1 line, 25 EA @ $42.50 = $1,062.50 across 850/856/810.",
+      "inputs": {
+        "x12_850": "ISA*00*          *00*          *ZZ*NORTHSTAR      *ZZ*ACMESUPPLY     *261110*0900*U*00401*000100011*0*P*:~GS*PO*NORTHSTAR*ACMESUPPLY*20261110*0900*11*X*004010~ST*850*0011~BEG*00*SA*PO-1001**20261110~CUR*BY*USD~N1*BY*NORTHSTAR RETAIL*92*NSR01~N1*VN*ACME SUPPLY CO*92*ACME01~PO1*1*25*EA*42.50*PE*VP*VLV-101~PID*F****Brass Valve~AMT*TT*1062.50~CTT*1~SE*10*0011~GE*1*11~IEA*1*000100011~",
+        "x12_856": "ISA*00*          *00*          *ZZ*ACMESUPPLY     *ZZ*NORTHSTAR      *261111*0830*U*00401*000100012*0*P*:~GS*SH*ACMESUPPLY*NORTHSTAR*20261111*0830*12*X*004010~ST*856*0012~BSN*00*ASN-1001*20261111*0830~HL*1**S~PRF*PO-1001~HL*2*1*I~LIN*1*VP*VLV-101~SN1*1*25*EA~CTT*1~SE*9*0012~GE*1*12~IEA*1*000100012~",
+        "x12_810": "ISA*00*          *00*          *ZZ*ACMESUPPLY     *ZZ*NORTHSTAR      *261112*1015*U*00401*000100013*0*P*:~GS*IN*ACMESUPPLY*NORTHSTAR*20261112*1015*13*X*004010~ST*810*0013~BIG*20261112*INV-1001*20261110*PO-1001~CUR*SE*USD~N1*SE*ACME SUPPLY CO*92*ACME01~IT1*1*25*EA*42.50*PE*VP*VLV-101~TDS*106250~CTT*1~SE*8*0013~GE*1*13~IEA*1*000100013~",
+        "tolerances": {
+          "price_abs": "0.01",
+          "price_pct": "0.0",
+          "qty_abs": "0",
+          "total_abs": "0.02"
+        }
+      }
+    },
+    {
+      "id": "EDI-PO-04",
+      "type": "po_asn_invoice",
+      "category": "short_ship",
+      "expected_status": "DISCREPANCY",
+      "expected_approved": false,
+      "expected_variance_usd": "270.00",
+      "ground_truth_notes": "Short-ship: PO 20 EA @ $45.00 ($900.00), ASN 14 EA, INV 14 EA ($630.00). Variance |630.00 - 900.00| = $270.00.",
+      "inputs": {
+        "x12_850": "ISA*00*          *00*          *ZZ*NORTHSTAR      *ZZ*ACMESUPPLY     *261110*0900*U*00401*000100041*0*P*:~GS*PO*NORTHSTAR*ACMESUPPLY*20261110*0900*41*X*004010~ST*850*0041~BEG*00*SA*PO-1004**20261110~CUR*BY*USD~N1*BY*NORTHSTAR RETAIL*92*NSR01~N1*VN*ACME SUPPLY CO*92*ACME01~PO1*1*20*EA*45.00*PE*VP*BRG-401~PID*F****Bearing Assembly~AMT*TT*900.00~CTT*1~SE*10*0041~GE*1*41~IEA*1*000100041~",
+        "x12_856": "ISA*00*          *00*          *ZZ*ACMESUPPLY     *ZZ*NORTHSTAR      *261111*0830*U*00401*000100042*0*P*:~GS*SH*ACMESUPPLY*NORTHSTAR*20261111*0830*42*X*004010~ST*856*0042~BSN*00*ASN-1004*20261111*0830~HL*1**S~PRF*PO-1004~HL*2*1*I~LIN*1*VP*BRG-401~SN1*1*14*EA~CTT*1~SE*9*0042~GE*1*42~IEA*1*000100042~",
+        "x12_810": "ISA*00*          *00*          *ZZ*ACMESUPPLY     *ZZ*NORTHSTAR      *261112*1015*U*00401*000100043*0*P*:~GS*IN*ACMESUPPLY*NORTHSTAR*20261112*1015*43*X*004010~ST*810*0043~BIG*20261112*INV-1004*20261110*PO-1004~CUR*SE*USD~N1*SE*ACME SUPPLY CO*92*ACME01~IT1*1*14*EA*45.00*PE*VP*BRG-401~TDS*63000~CTT*1~SE*8*0043~GE*1*43~IEA*1*000100043~",
+        "tolerances": {
+          "price_abs": "0.01",
+          "price_pct": "0.0",
+          "qty_abs": "0",
+          "total_abs": "0.02"
+        }
+      }
+    },
+    {
+      "id": "EDI-PO-06",
+      "type": "po_asn_invoice",
+      "category": "price_drift",
+      "expected_status": "DISCREPANCY",
+      "expected_approved": false,
+      "expected_variance_usd": "112.50",
+      "ground_truth_notes": "Price drift: 30 EA PO @ $18.20 ($546.00) vs INV @ $21.95 ($658.50). Variance = $112.50.",
+      "inputs": {
+        "x12_850": "ISA*00*          *00*          *ZZ*NORTHSTAR      *ZZ*ACMESUPPLY     *261110*0900*U*00401*000100061*0*P*:~GS*PO*NORTHSTAR*ACMESUPPLY*20261110*0900*61*X*004010~ST*850*0061~BEG*00*SA*PO-1006**20261110~CUR*BY*USD~N1*BY*NORTHSTAR RETAIL*92*NSR01~N1*VN*ACME SUPPLY CO*92*ACME01~PO1*1*30*EA*18.20*PE*VP*RLY-601~PID*F****Control Relay~AMT*TT*546.00~CTT*1~SE*10*0061~GE*1*61~IEA*1*000100061~",
+        "x12_856": "ISA*00*          *00*          *ZZ*ACMESUPPLY     *ZZ*NORTHSTAR      *261111*0830*U*00401*000100062*0*P*:~GS*SH*ACMESUPPLY*NORTHSTAR*20261111*0830*62*X*004010~ST*856*0062~BSN*00*ASN-1006*20261111*0830~HL*1**S~PRF*PO-1006~HL*2*1*I~LIN*1*VP*RLY-601~SN1*1*30*EA~CTT*1~SE*9*0062~GE*1*62~IEA*1*000100062~",
+        "x12_810": "ISA*00*          *00*          *ZZ*ACMESUPPLY     *ZZ*NORTHSTAR      *261112*1015*U*00401*000100063*0*P*:~GS*IN*ACMESUPPLY*NORTHSTAR*20261112*1015*63*X*004010~ST*810*0063~BIG*20261112*INV-1006*20261110*PO-1006~CUR*SE*USD~N1*SE*ACME SUPPLY CO*92*ACME01~IT1*1*30*EA*21.95*PE*VP*RLY-601~TDS*65850~CTT*1~SE*8*0063~GE*1*63~IEA*1*000100063~",
+        "tolerances": {
+          "price_abs": "0.01",
+          "price_pct": "0.0",
+          "qty_abs": "0",
+          "total_abs": "0.02"
+        }
+      }
+    },
+    {
+      "id": "EDI-FRT-01",
+      "type": "freight_audit",
+      "category": "clean_approved",
+      "expected_status": "APPROVED",
+      "expected_approved": true,
+      "expected_variance_usd": "0.00",
+      "ground_truth_notes": "Clean linehaul-only bill: 210 $1,250.00 matches 204 tender $1,250.00.",
+      "inputs": {
+        "x12_204": "ISA*00*          *00*          *ZZ*NORTHSTAR      *ZZ*APEXFREIGHT    *261115*0700*U*00401*000200011*0*P*:~GS*SM*NORTHSTAR*APEXFREIGHT*20261115*0700*11*X*004010~ST*204*0011~B2**APEX**SHIP-2001*L*PP~B2A*00~L11*PO-2001*PO~S5*1*LD*38000*L~G62*10*20261115*I*0800~N1*SH*ORIGIN WAREHOUSE*92*WH01~S5*2*UL*38000*L~G62*53*20261115*G*1600~N1*CN*DEST DC*92*DC01~L0*1***38000*G***22*PLT~L1*1*1250.00*FL*125000****400****LINEHAUL~L3*38000*G***125000******22~SE*14*0011~GE*1*11~IEA*1*000200011~",
+        "x12_210": "ISA*00*          *00*          *ZZ*APEXFREIGHT    *ZZ*NORTHSTAR      *261117*0930*U*00401*000200013*0*P*:~GS*IM*APEXFREIGHT*NORTHSTAR*20261117*0930*13*X*004010~ST*210*0013~B3**PRO-2001*SHIP-2001*PP*L*20261117*125000**20261116**APEX~N9*PO*PO-2001~N1*SH*ORIGIN WAREHOUSE*92*WH01~N1*CN*DEST DC*92*DC01~L0*1***38000*G***22*PLT~L1*1*1250.00*FL*125000****400****LINEHAUL~L3*38000*G***125000******22~SE*9*0013~GE*1*13~IEA*1*000200013~",
+        "x12_214": null,
+        "contract_rates": {
+          "max_linehaul": "1250.00",
+          "free_detention_minutes": 120,
+          "detention_rate_per_hour": "75.00",
+          "approved_accessorial_codes": [
+            "FSC",
+            "DET"
+          ],
+          "accessorial_caps": {
+            "FSC": "220.00"
+          }
+        }
+      }
+    },
+    {
+      "id": "EDI-FRT-04",
+      "type": "freight_audit",
+      "category": "unauthorized_accessorial",
+      "expected_status": "DISPUTE",
+      "expected_approved": false,
+      "expected_variance_usd": "95.00",
+      "ground_truth_notes": "Unauthorized accessorial LFT $95.00 (not in approved codes [FSC]). Billed $1,295.00, approved $1,200.00, disputed $95.00.",
+      "inputs": {
+        "x12_204": "ISA*00*          *00*          *ZZ*NORTHSTAR      *ZZ*APEXFREIGHT    *261115*0700*U*00401*000200041*0*P*:~GS*SM*NORTHSTAR*APEXFREIGHT*20261115*0700*41*X*004010~ST*204*0041~B2**APEX**SHIP-2004*L*PP~B2A*00~L11*PO-2004*PO~S5*1*LD*38000*L~G62*10*20261115*I*0800~N1*SH*ORIGIN WAREHOUSE*92*WH01~S5*2*UL*38000*L~G62*53*20261115*G*1600~N1*CN*DEST DC*92*DC01~L0*1***38000*G***22*PLT~L1*1*1200.00*FL*120000****400****LINEHAUL~L3*38000*G***120000******22~SE*14*0041~GE*1*41~IEA*1*000200041~",
+        "x12_210": "ISA*00*          *00*          *ZZ*APEXFREIGHT    *ZZ*NORTHSTAR      *261117*0930*U*00401*000200043*0*P*:~GS*IM*APEXFREIGHT*NORTHSTAR*20261117*0930*43*X*004010~ST*210*0043~B3**PRO-2004*SHIP-2004*PP*L*20261117*129500**20261116**APEX~N9*PO*PO-2004~N1*SH*ORIGIN WAREHOUSE*92*WH01~N1*CN*DEST DC*92*DC01~L0*1***38000*G***22*PLT~L1*1*1200.00*FL*120000****400****LINEHAUL~L1*2*95.00*FL*9500****LFT****LIFTGATE~L3*38000*G***129500******22~SE*10*0043~GE*1*43~IEA*1*000200043~",
+        "x12_214": null,
+        "contract_rates": {
+          "max_linehaul": "1200.00",
+          "free_detention_minutes": 120,
+          "detention_rate_per_hour": "75.00",
+          "approved_accessorial_codes": [
+            "FSC"
+          ],
+          "accessorial_caps": {
+            "FSC": "200.00"
+          }
+        }
+      }
+    },
+    {
+      "id": "EDI-FRT-09",
+      "type": "freight_audit",
+      "category": "detention_timestamp_audit",
+      "expected_status": "DISPUTE",
+      "expected_approved": false,
+      "expected_variance_usd": "112.50",
+      "ground_truth_notes": "Detention overbill: pickup X3 08:00 to AF 11:30 = 210 min (90 min = 1.50 hrs billable @ $75/hr = $112.50); billed $225.00. Disputed = $112.50.",
+      "inputs": {
+        "x12_204": "ISA*00*          *00*          *ZZ*NORTHSTAR      *ZZ*APEXFREIGHT    *261115*0700*U*00401*000200091*0*P*:~GS*SM*NORTHSTAR*APEXFREIGHT*20261115*0700*91*X*004010~ST*204*0091~B2**APEX**SHIP-2009*L*PP~B2A*00~L11*PO-2009*PO~S5*1*LD*38000*L~G62*10*20261115*I*0800~N1*SH*ORIGIN WAREHOUSE*92*WH01~S5*2*UL*38000*L~G62*53*20261115*G*1600~N1*CN*DEST DC*92*DC01~L0*1***38000*G***22*PLT~L1*1*1100.00*FL*110000****400****LINEHAUL~L3*38000*G***110000******22~SE*14*0091~GE*1*91~IEA*1*000200091~",
+        "x12_210": "ISA*00*          *00*          *ZZ*APEXFREIGHT    *ZZ*NORTHSTAR      *261117*0930*U*00401*000200093*0*P*:~GS*IM*APEXFREIGHT*NORTHSTAR*20261117*0930*93*X*004010~ST*210*0093~B3**PRO-2009*SHIP-2009*PP*L*20261117*132500**20261116**APEX~N9*PO*PO-2009~N1*SH*ORIGIN WAREHOUSE*92*WH01~N1*CN*DEST DC*92*DC01~L0*1***38000*G***22*PLT~L1*1*1100.00*FL*110000****400****LINEHAUL~L1*2*75.00*HR*22500****DET****DETENTION~L3*38000*G***132500******22~SE*10*0093~GE*1*93~IEA*1*000200093~",
+        "x12_214": "ISA*00*          *00*          *ZZ*APEXFREIGHT    *ZZ*NORTHSTAR      *261116*1800*U*00401*000200092*0*P*:~GS*QM*APEXFREIGHT*NORTHSTAR*20261116*1800*92*X*004010~ST*214*0092~B10*PRO-2009*SHIP-2009*APEX~L11*PO-2009*PO~AT7*X3*NS***20261115*0800*LT~MS1*MEMPHIS*TN*US~AT7*AF*NS***20261115*1130*LT~MS1*MEMPHIS*TN*US~AT7*X1*NS***20261116*0900*LT~MS1*ATLANTA*GA*US~AT7*D1*NS***20261116*1030*LT~MS1*ATLANTA*GA*US~SE*12*0092~GE*1*92~IEA*1*000200092~",
+        "contract_rates": {
+          "max_linehaul": "1100.00",
+          "free_detention_minutes": 120,
+          "detention_rate_per_hour": "75.00",
+          "approved_accessorial_codes": [
+            "DET",
+            "FSC"
+          ],
+          "accessorial_caps": {}
+        }
+      }
+    }
+  ]
+}

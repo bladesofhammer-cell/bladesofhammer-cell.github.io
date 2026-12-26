@@ -1,0 +1,456 @@
+{
+  "source": "api.fiscaldata.treasury.gov",
+  "feed": "us-macro-treasury-feed",
+  "fetched_at": "2026-12-26T14:21:47+00:00",
+  "debt_snapshot": {
+    "source": "api.fiscaldata.treasury.gov",
+    "dataset": "debt_to_penny",
+    "currency": "USD",
+    "precision": "decimal_exact_cent",
+    "observation_count": 5,
+    "latest": {
+      "record_date": "2026-12-23",
+      "fiscal_year": "2027",
+      "fiscal_quarter": "1",
+      "total_public_debt": "40833934536082.87",
+      "total_public_debt_trillions": "40.834",
+      "debt_held_by_public": "33053726903343.55",
+      "intragovernmental_holdings": "7780207632739.32",
+      "public_share_pct": "80.9467",
+      "intragov_share_pct": "19.0533",
+      "reconciliation_diff": "0.00",
+      "reconciles": true
+    },
+    "day_over_day_delta": {
+      "from_date": "2026-12-22",
+      "to_date": "2026-12-23",
+      "total_change": "-31132213595.12",
+      "total_change_pct": "-0.0762",
+      "total_change_bps": "-7.6",
+      "public_change": "-4735323685.59",
+      "public_change_pct": "-0.0143",
+      "intragov_change": "-26396889909.53",
+      "intragov_change_pct": "-0.3381",
+      "direction": "decrease"
+    },
+    "period_delta": {
+      "from_date": "2026-12-17",
+      "to_date": "2026-12-23",
+      "total_change": "-25441017694.86",
+      "total_change_pct": "-0.0623",
+      "total_change_bps": "-6.2",
+      "public_change": "-25783881441.04",
+      "public_change_pct": "-0.0779",
+      "intragov_change": "342863746.18",
+      "intragov_change_pct": "0.0044",
+      "direction": "decrease",
+      "observation_count": 5
+    },
+    "summary": {
+      "as_of_date": "2026-12-23",
+      "total_public_debt": "40833934536082.87",
+      "total_public_debt_trillions": "40.834",
+      "debt_held_by_public": "33053726903343.55",
+      "intragovernmental_holdings": "7780207632739.32",
+      "public_share_pct": "80.9467",
+      "intragov_share_pct": "19.0533",
+      "all_records_reconcile": true,
+      "dod_total_change": "-31132213595.12",
+      "period_total_change": "-25441017694.86"
+    },
+    "observations": [
+      {
+        "record_date": "2026-12-23",
+        "fiscal_year": "2027",
+        "fiscal_quarter": "1",
+        "total_public_debt": "40833934536082.87",
+        "total_public_debt_trillions": "40.834",
+        "debt_held_by_public": "33053726903343.55",
+        "intragovernmental_holdings": "7780207632739.32",
+        "public_share_pct": "80.9467",
+        "intragov_share_pct": "19.0533",
+        "reconciliation_diff": "0.00",
+        "reconciles": true,
+        "day_over_day_change": "-31132213595.12",
+        "day_over_day_change_pct": "-0.0762",
+        "day_over_day_change_bps": "-7.6",
+        "public_dod_change": "-4735323685.59",
+        "intragov_dod_change": "-26396889909.53",
+        "compared_to_date": "2026-12-22"
+      },
+      {
+        "record_date": "2026-12-22",
+        "fiscal_year": "2027",
+        "fiscal_quarter": "1",
+        "total_public_debt": "40865066749677.99",
+        "total_public_debt_trillions": "40.865",
+        "debt_held_by_public": "33058462227029.14",
+        "intragovernmental_holdings": "7806604522648.85",
+        "public_share_pct": "80.8966",
+        "intragov_share_pct": "19.1034",
+        "reconciliation_diff": "0.00",
+        "reconciles": true,
+        "day_over_day_change": "-1745049675.40",
+        "day_over_day_change_pct": "-0.0043",
+        "day_over_day_change_bps": "-0.4",
+        "public_dod_change": "-19786865227.61",
+        "intragov_dod_change": "18041815552.21",
+        "compared_to_date": "2026-12-21"
+      },
+      {
+        "record_date": "2026-12-21",
+        "fiscal_year": "2027",
+        "fiscal_quarter": "1",
+        "total_public_debt": "40866811799353.39",
+        "total_public_debt_trillions": "40.867",
+        "debt_held_by_public": "33078249092256.75",
+        "intragovernmental_holdings": "7788562707096.64",
+        "public_share_pct": "80.9416",
+        "intragov_share_pct": "19.0584",
+        "reconciliation_diff": "0.00",
+        "reconciles": true,
+        "day_over_day_change": "8117432529.05",
+        "day_over_day_change_pct": "0.0199",
+        "day_over_day_change_bps": "2.0",
+        "public_dod_change": "805936921.65",
+        "intragov_dod_change": "7311495607.40",
+        "compared_to_date": "2026-12-18"
+      },
+      {
+        "record_date": "2026-12-18",
+        "fiscal_year": "2027",
+        "fiscal_quarter": "1",
+        "total_public_debt": "40858694366824.34",
+        "total_public_debt_trillions": "40.859",
+        "debt_held_by_public": "33077443155335.10",
+        "intragovernmental_holdings": "7781251211489.24",
+        "public_share_pct": "80.9557",
+        "intragov_share_pct": "19.0443",
+        "reconciliation_diff": "0.00",
+        "reconciles": true,
+        "day_over_day_change": "-681186953.39",
+        "day_over_day_change_pct": "-0.0017",
+        "day_over_day_change_bps": "-0.2",
+        "public_dod_change": "-2067629449.49",
+        "intragov_dod_change": "1386442496.10",
+        "compared_to_date": "2026-12-17"
+      },
+      {
+        "record_date": "2026-12-17",
+        "fiscal_year": "2027",
+        "fiscal_quarter": "1",
+        "total_public_debt": "40859375553777.73",
+        "total_public_debt_trillions": "40.859",
+        "debt_held_by_public": "33079510784784.59",
+        "intragovernmental_holdings": "7779864768993.14",
+        "public_share_pct": "80.9594",
+        "intragov_share_pct": "19.0406",
+        "reconciliation_diff": "0.00",
+        "reconciles": true,
+        "day_over_day_change": null,
+        "day_over_day_change_pct": null,
+        "day_over_day_change_bps": null,
+        "public_dod_change": null,
+        "intragov_dod_change": null,
+        "compared_to_date": null
+      }
+    ]
+  },
+  "interest_rates": {
+    "source": "api.fiscaldata.treasury.gov",
+    "dataset": "avg_interest_rates",
+    "unit": "percent",
+    "precision": "decimal_exact_thousandth_pct",
+    "as_of_date": "2026-11-30",
+    "prior_dates": [
+      "2026-10-31"
+    ],
+    "record_count": 16,
+    "instrument_count": 13,
+    "core_marketable": {
+      "bills": {
+        "record_date": "2026-11-30",
+        "security_type": "Marketable",
+        "security_desc": "Treasury Bills",
+        "bucket": "bills",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "4.101",
+        "prior_date": "2026-10-31",
+        "prior_rate_pct": "4.014",
+        "change_bps": "8.7"
+      },
+      "notes": {
+        "record_date": "2026-11-30",
+        "security_type": "Marketable",
+        "security_desc": "Treasury Notes",
+        "bucket": "notes",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "3.451",
+        "prior_date": "2026-10-31",
+        "prior_rate_pct": "3.399",
+        "change_bps": "5.2"
+      },
+      "bonds": {
+        "record_date": "2026-11-30",
+        "security_type": "Marketable",
+        "security_desc": "Treasury Bonds",
+        "bucket": "bonds",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "3.495",
+        "prior_date": "2026-10-31",
+        "prior_rate_pct": "3.483",
+        "change_bps": "1.2"
+      },
+      "tips": {
+        "record_date": "2026-11-30",
+        "security_type": "Marketable",
+        "security_desc": "Treasury Inflation-Protected Securities (TIPS)",
+        "bucket": "tips",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "1.243",
+        "prior_date": "2026-10-31",
+        "prior_rate_pct": "1.227",
+        "change_bps": "1.6"
+      },
+      "frn": {
+        "record_date": "2026-11-30",
+        "security_type": "Marketable",
+        "security_desc": "Treasury Floating Rate Notes (FRN)",
+        "bucket": "frn",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "4.293",
+        "prior_date": null,
+        "prior_rate_pct": null,
+        "change_bps": null
+      }
+    },
+    "marketable_summary": {
+      "instrument_count": 6,
+      "reported_weighted_avg_pct": "3.625",
+      "simple_avg_pct": "3.161",
+      "highest": {
+        "security_desc": "Treasury Floating Rate Notes (FRN)",
+        "security_type": "Marketable",
+        "avg_interest_rate_pct": "4.293"
+      },
+      "lowest": {
+        "security_desc": "Treasury Inflation-Protected Securities (TIPS)",
+        "security_type": "Marketable",
+        "avg_interest_rate_pct": "1.243"
+      }
+    },
+    "weighted_summary": {
+      "total_marketable_pct": "3.625",
+      "total_non_marketable_pct": "3.635",
+      "total_interest_bearing_pct": "3.627",
+      "non_marketable_vs_marketable_spread_bps": "1.0",
+      "note": "Official U.S. Treasury 'Total *' rows represent principal-weighted average interest rates across outstanding securities."
+    },
+    "curve_summary": {
+      "curve_shape": "inverted",
+      "bills_pct": "4.101",
+      "notes_pct": "3.451",
+      "bonds_pct": "3.495",
+      "tips_pct": "1.243",
+      "frn_pct": "4.293",
+      "bonds_minus_bills_bps": "-60.6",
+      "notes_minus_bills_bps": "-65.0",
+      "bonds_minus_notes_bps": "4.4",
+      "frn_minus_bills_bps": "19.2"
+    },
+    "summary": {
+      "as_of_date": "2026-11-30",
+      "instrument_count": 13,
+      "simple_avg_pct": "3.561",
+      "reported_total_interest_bearing_pct": "3.627",
+      "highest": {
+        "security_desc": "Domestic Series",
+        "security_type": "Non-marketable",
+        "avg_interest_rate_pct": "7.577"
+      },
+      "lowest": {
+        "security_desc": "Treasury Inflation-Protected Securities (TIPS)",
+        "security_type": "Marketable",
+        "avg_interest_rate_pct": "1.243"
+      }
+    },
+    "rates": [
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Marketable",
+        "security_desc": "Treasury Bills",
+        "bucket": "bills",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "4.101",
+        "prior_date": "2026-10-31",
+        "prior_rate_pct": "4.014",
+        "change_bps": "8.7"
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Marketable",
+        "security_desc": "Treasury Notes",
+        "bucket": "notes",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "3.451",
+        "prior_date": "2026-10-31",
+        "prior_rate_pct": "3.399",
+        "change_bps": "5.2"
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Marketable",
+        "security_desc": "Treasury Bonds",
+        "bucket": "bonds",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "3.495",
+        "prior_date": "2026-10-31",
+        "prior_rate_pct": "3.483",
+        "change_bps": "1.2"
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Marketable",
+        "security_desc": "Treasury Inflation-Protected Securities (TIPS)",
+        "bucket": "tips",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "1.243",
+        "prior_date": "2026-10-31",
+        "prior_rate_pct": "1.227",
+        "change_bps": "1.6"
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Marketable",
+        "security_desc": "Treasury Floating Rate Notes (FRN)",
+        "bucket": "frn",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "4.293",
+        "prior_date": null,
+        "prior_rate_pct": null,
+        "change_bps": null
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Marketable",
+        "security_desc": "Federal Financing Bank",
+        "bucket": "ffb",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "2.383",
+        "prior_date": null,
+        "prior_rate_pct": null,
+        "change_bps": null
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Marketable",
+        "security_desc": "Total Marketable",
+        "bucket": "total",
+        "is_total_row": true,
+        "avg_interest_rate_pct": "3.625",
+        "prior_date": null,
+        "prior_rate_pct": null,
+        "change_bps": null
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Non-marketable",
+        "security_desc": "Domestic Series",
+        "bucket": "non_marketable",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "7.577",
+        "prior_date": null,
+        "prior_rate_pct": null,
+        "change_bps": null
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Non-marketable",
+        "security_desc": "Special Purpose Vehicle",
+        "bucket": "non_marketable",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "3.247",
+        "prior_date": null,
+        "prior_rate_pct": null,
+        "change_bps": null
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Non-marketable",
+        "security_desc": "State and Local Government Series",
+        "bucket": "non_marketable",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "3.562",
+        "prior_date": null,
+        "prior_rate_pct": null,
+        "change_bps": null
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Non-marketable",
+        "security_desc": "United States Savings Securities",
+        "bucket": "non_marketable",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "3.205",
+        "prior_date": null,
+        "prior_rate_pct": null,
+        "change_bps": null
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Non-marketable",
+        "security_desc": "United States Savings Inflation Securities",
+        "bucket": "non_marketable",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "4.709",
+        "prior_date": null,
+        "prior_rate_pct": null,
+        "change_bps": null
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Non-marketable",
+        "security_desc": "Government Account Series",
+        "bucket": "non_marketable",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "3.633",
+        "prior_date": null,
+        "prior_rate_pct": null,
+        "change_bps": null
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Non-marketable",
+        "security_desc": "Government Account Series Inflation Securities",
+        "bucket": "non_marketable",
+        "is_total_row": false,
+        "avg_interest_rate_pct": "1.393",
+        "prior_date": null,
+        "prior_rate_pct": null,
+        "change_bps": null
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Non-marketable",
+        "security_desc": "Total Non-marketable",
+        "bucket": "total",
+        "is_total_row": true,
+        "avg_interest_rate_pct": "3.635",
+        "prior_date": null,
+        "prior_rate_pct": null,
+        "change_bps": null
+      },
+      {
+        "record_date": "2026-11-30",
+        "security_type": "Interest-bearing Debt",
+        "security_desc": "Total Interest-bearing Debt",
+        "bucket": "total",
+        "is_total_row": true,
+        "avg_interest_rate_pct": "3.627",
+        "prior_date": null,
+        "prior_rate_pct": null,
+        "change_bps": null
+      }
+    ]
+  }
+}

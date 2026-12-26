@@ -8,6 +8,8 @@
   <url><loc>https://bladesofhammer-cell.github.io/benchmark/pulse_summary.json</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://bladesofhammer-cell.github.io/benchmark/changes.json</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://bladesofhammer-cell.github.io/services/</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/catalog/</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/catalog.json</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://bladesofhammer-cell.github.io/llms.txt</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://bladesofhammer-cell.github.io/.well-known/agents.json</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
 </urlset>

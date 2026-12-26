@@ -61,6 +61,33 @@
       "rapidapi_url": "https://rapidapi.com/bladesofhammercell/api/openapi-to-mcp-converter",
       "glama_url": "https://glama.ai/mcp/servers/bladesofhammer-cell/openapi-to-mcp-converter",
       "tags": ["openapi", "swagger", "mcp", "json-schema", "token-optimization", "a2a", "x402"]
+    },
+    {
+      "id": "edgar-snapshot-feed",
+      "name": "EDGAR Snapshot & Diff Feed",
+      "category": "finance-data",
+      "description": "Static CDN 5-year historical 10-K financials, cash flow, free cash flow, margins, XBRL tag provenance, and real historical SEC revisions/restatements for 10 flagship US equities. Sub-200ms, zero cold start, updated weekdays post-close.",
+      "url": "https://bladesofhammer-cell.github.io/edgar/",
+      "catalog_url": "https://bladesofhammer-cell.github.io/edgar/data/index.json",
+      "diffs_url": "https://bladesofhammer-cell.github.io/edgar/data/diffs.json",
+      "ticker_url_template": "https://bladesofhammer-cell.github.io/edgar/data/{SYMBOL}.json",
+      "llms_txt_url": "https://bladesofhammer-cell.github.io/llms.txt",
+      "github_url": "https://github.com/bladesofhammer-cell/bladesofhammer-cell.github.io",
+      "tags": ["sec-edgar", "xbrl", "financial-data", "restatements", "cash-flow", "cdn-json", "zero-cold-start"]
+    },
+    {
+      "id": "agent-trust-pulse",
+      "name": "Agent Trust Pulse",
+      "category": "a2a-observability",
+      "description": "Historical uptime, p50/p95 latency, SHA-256 schema drift, poisoning trust score, and MCP token-efficiency ledger for public A2A agents and OpenAPI specs. Updated every 6 hours via GitHub Actions. Sub-260ms static CDN JSON.",
+      "url": "https://bladesofhammer-cell.github.io/benchmark/",
+      "summary_url": "https://bladesofhammer-cell.github.io/benchmark/pulse_summary.json",
+      "data_url": "https://bladesofhammer-cell.github.io/benchmark/data.json",
+      "changes_url": "https://bladesofhammer-cell.github.io/benchmark/changes.json",
+      "history_url_template": "https://bladesofhammer-cell.github.io/benchmark/history/{ID}.json",
+      "llms_txt_url": "https://bladesofhammer-cell.github.io/llms.txt",
+      "github_url": "https://github.com/bladesofhammer-cell/bladesofhammer-cell.github.io",
+      "tags": ["a2a", "mcp", "uptime", "schema-drift", "reputation", "benchmark", "cdn-json", "zero-cold-start"]
     }
   ]
 }

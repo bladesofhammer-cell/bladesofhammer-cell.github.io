@@ -1,8 +1,8 @@
 {
   "generated_at": "2026-12-26T14:24:00Z",
-  "total_products": 14,
-  "new_products_count": 10,
-  "total_tests_passed_new_10": 145,
+  "total_products": 19,
+  "new_products_count": 15,
+  "total_tests_passed_new_10": 358,
   "security_findings_new_10": 0,
   "hosting_cost_usd_mo": 0.0,
   "products": [
@@ -16,7 +16,7 @@
       "feed_url": "/feeds/customs-entry-preflight.json",
       "tests": "22/22",
       "security": "0 issues",
-      "pricing_idea": "$19–$49/mo or $0.01–$0.03/check",
+      "pricing_idea": "$19\u2013$49/mo or $0.01\u2013$0.03/check",
       "highlight": "Type 86 suspended guard + ISO 6346 mod-11"
     },
     {
@@ -29,7 +29,7 @@
       "feed_url": "/feeds/insider-form4-feed.json",
       "tests": "13/13",
       "security": "0 issues",
-      "pricing_idea": "$19–$49/mo or $0.005/filing",
+      "pricing_idea": "$19\u2013$49/mo or $0.005/filing",
       "highlight": "Live AAPL ($892.9k) & NVDA ($3.92M) Form 4 data"
     },
     {
@@ -42,7 +42,7 @@
       "feed_url": "/feeds/federal-contract-radar.json",
       "tests": "12/12",
       "security": "0 issues",
-      "pricing_idea": "$29–$79/mo B2B procurement feed",
+      "pricing_idea": "$29\u2013$79/mo B2B procurement feed",
       "highlight": "10 real AI awards (incl. $123.5M) + 10 notices"
     },
     {
@@ -55,7 +55,7 @@
       "feed_url": "/feeds/domain-trust-verifier.json",
       "tests": "25/25",
       "security": "0 issues",
-      "pricing_idea": "$9–$29/mo or $0.002/check",
+      "pricing_idea": "$9\u2013$29/mo or $0.002/check",
       "highlight": "A+ to F spoofing grade + exact DNS remediation"
     },
     {
@@ -68,7 +68,7 @@
       "feed_url": "/feeds/fda-recall-feed.json",
       "tests": "10/10",
       "security": "0 issues",
-      "pricing_idea": "$19–$49/mo supply-chain alert feed",
+      "pricing_idea": "$19\u2013$49/mo supply-chain alert feed",
       "highlight": "20 live recalls incl. 3 Class I food alerts"
     },
     {
@@ -94,7 +94,7 @@
       "feed_url": "/feeds/us-macro-treasury-feed.json",
       "tests": "12/12",
       "security": "0 issues",
-      "pricing_idea": "$9–$29/mo macro feed",
+      "pricing_idea": "$9\u2013$29/mo macro feed",
       "highlight": "Live $40.834T debt + -60.6 bps curve snapshot"
     },
     {
@@ -107,7 +107,7 @@
       "feed_url": "/feeds/fx-rate-normalizer.json",
       "tests": "14/14",
       "security": "0 issues",
-      "pricing_idea": "$9–$29/mo AP/fintech API",
+      "pricing_idea": "$9\u2013$29/mo AP/fintech API",
       "highlight": "29 live USD rates + 374 bps overcharge demo"
     },
     {
@@ -120,7 +120,7 @@
       "feed_url": "/feeds/a2a-redteam-eval-pack.json",
       "tests": "11/11",
       "security": "0 issues",
-      "pricing_idea": "$29–$79 one-time (Gumroad-ready)",
+      "pricing_idea": "$29\u2013$79 one-time (Gumroad-ready)",
       "highlight": "Real a2a-card-guard score: F1 0.9254 (caught 1 critical miss!)"
     },
     {
@@ -133,8 +133,73 @@
       "feed_url": "/feeds/edi-benchmark-eval-pack.json",
       "tests": "12/12",
       "security": "0 issues",
-      "pricing_idea": "$29–$79 one-time (Gumroad-ready)",
+      "pricing_idea": "$29\u2013$79 one-time (Gumroad-ready)",
       "highlight": "Real edi-match-gate score: 30/30 (100%, $0.00 MAE)"
+    },
+    {
+      "num": 15,
+      "slug": "iban-swift-bic-validator",
+      "name": "IBAN SWIFT/BIC Validator",
+      "category": "b2b-trade",
+      "type": "Pure Stdlib + MCP (DeepSeek Built)",
+      "summary": "ISO 13616 IBAN MOD-97 checksum validator with country-specific SWIFT BBAN structural regexes across 19 major countries and zero-dep stdio MCP server.",
+      "feed_url": "/feeds/catalog.json",
+      "tests": "17/17",
+      "security": "0 issues",
+      "pricing_idea": "$9\u2013$19/mo B2B AP validation",
+      "highlight": "Built by ai_company (deepseek-flash) for $0.0133"
+    },
+    {
+      "num": 16,
+      "slug": "lei-ein-tin-verifier",
+      "name": "LEI EIN TIN Verifier",
+      "category": "compliance",
+      "type": "Pure Stdlib + MCP (DeepSeek Built)",
+      "summary": "KYB tax & entity identifier verifier: ISO 17442 LEI (MOD-97-10), US EIN prefix checks, US ABA RTN routing checksum, 27-state EU VAT formats (incl. GR/EL), and Luhn.",
+      "feed_url": "/feeds/catalog.json",
+      "tests": "77/77",
+      "security": "0 issues",
+      "pricing_idea": "$19\u2013$49/mo KYB onboarding",
+      "highlight": "Built by ai_company ($0.0411) + strict ISO 17442 CTO fix"
+    },
+    {
+      "num": 17,
+      "slug": "iso20022-pain001-auditor",
+      "name": "ISO 20022 pain.001 Auditor",
+      "category": "finance-data",
+      "type": "Pure Stdlib + MCP (DeepSeek Built)",
+      "summary": "Pre-settlement ISO 20022 pain.001 XML auditor verifying NbOfTxs, exact Decimal CtrlSum, duplicate EndToEndId, IBAN/BIC, and ISO 4217 currencies (XXE-safe).",
+      "feed_url": "/feeds/catalog.json",
+      "tests": "38/38",
+      "security": "0 issues",
+      "pricing_idea": "$29\u2013$79/mo treasury audit",
+      "highlight": "Built 100% by ai_company (deepseek-flash) for $0.0519"
+    },
+    {
+      "num": 18,
+      "slug": "robots-llms-audit",
+      "name": "robots.txt & llms.txt Auditor",
+      "category": "a2a-security",
+      "type": "Pure Stdlib + MCP (DeepSeek Built)",
+      "summary": "Audits & auto-remediates robots.txt (AI crawlers), llms.txt, and sitemap.xml with dry-run previews and XXE guard. Zero SSRF.",
+      "feed_url": "/feeds/catalog.json",
+      "tests": "49/49",
+      "security": "0 issues",
+      "pricing_idea": "$9\u2013$29/mo SEO/GEO audit",
+      "highlight": "Built by ai_company ($0.0656) + xmlns & XXE CTO fix"
+    },
+    {
+      "num": 19,
+      "slug": "prompt-budget-optimizer",
+      "name": "Prompt Budget Optimizer",
+      "category": "eval-pack",
+      "type": "Pure Stdlib + MCP (DeepSeek Built)",
+      "summary": "Deterministic prompt/tool-schema token estimator, JSON minifier, duplicate-line/filler pruner, and multi-model Decimal cost comparator.",
+      "feed_url": "/feeds/catalog.json",
+      "tests": "32/32",
+      "security": "0 issues",
+      "pricing_idea": "$9\u2013$19/mo LLM Ops tool",
+      "highlight": "Built 100% by ai_company (deepseek-flash) for $0.0235"
     }
   ]
 }

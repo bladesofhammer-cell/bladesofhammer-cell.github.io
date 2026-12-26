@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A2A &amp; MCP Benchmark Index — Bladesofhammer AI Tools</title>
+  <meta name="description" content="Live deterministic leaderboard and safety index auditing A2A Agent Cards (v0.3/v1.0) and OpenAPI-to-MCP specs for schema compliance, Unicode/poisoning trust, and token savings.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bladesofhammer-cell.github.io/benchmark/">
+  <link rel="alternate" type="application/json" href="./data.json" title="Benchmark Index JSON">
+  <meta property="og:title" content="A2A &amp; MCP Benchmark Index">
+  <meta property="og:description" content="Zero-LLM deterministic schema validation, trust scanning, and OpenAPI-to-MCP token savings across public and first-party targets.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bladesofhammer-cell.github.io/benchmark/">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <div class="container site-nav-inner">
+      <a class="brand" href="../">bladesofhammer-cell</a>
+      <div class="nav-links">
+        <a href="../">Tools</a>
+        <a class="active" href="./">Benchmark Index</a>
+        <a href="../services/">DFY Services</a>
+        <a href="https://github.com/bladesofhammer-cell/bladesofhammer-cell.github.io">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Live Deterministic Audit &bull; Zero-LLM Grading</div>
+      <h1>A2A &amp; MCP Safety &amp; Readiness Index</h1>
+      <p class="subtitle">
+        Automated checks across public A2A Agent Cards and OpenAPI specs using our open-source
+        validators: schema compliance, hidden Unicode / poisoning trust scans, and deterministic
+        OpenAPI&rarr;MCP token bloat savings. First-party targets are labeled explicitly.
+      </p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="../services/">Upgrade Your API to Grade A</a>
+        <a class="btn" href="./data.json">Raw <code>data.json</code></a>
+        <a class="btn" href="#methodology">Methodology</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Index summary metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Targets Audited</div>
+        <div class="kpi-value" id="kpi-total">&mdash;</div>
+        <div class="kpi-sub" id="kpi-total-sub">Loading dataset&hellip;</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Reachable</div>
+        <div class="kpi-value" id="kpi-reachable">&mdash;</div>
+        <div class="kpi-sub" id="kpi-reachable-sub">HTTP 2xx/3xx</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Card Score</div>
+        <div class="kpi-value" id="kpi-card-score">&mdash;</div>
+        <div class="kpi-sub">0&ndash;100 schema score</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Trust Score</div>
+        <div class="kpi-value" id="kpi-trust-score">&mdash;</div>
+        <div class="kpi-sub">0&ndash;100 safety scan</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">A2A v1.0 Count</div>
+        <div class="kpi-value" id="kpi-v1-count">&mdash;</div>
+        <div class="kpi-sub"><code>agent-card.json</code> / v1.0</div>
+      </div>
+    </section>
+
+    <section aria-label="Benchmark leaderboard">
+      <div class="controls-bar">
+        <div class="filter-pills" role="group" aria-label="Filter targets">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="third-party">Third-Party Only</button>
+          <button type="button" class="filter-pill" data-filter="first-party">First-Party</button>
+          <button type="button" class="filter-pill" data-filter="a2a">A2A Cards</button>
+          <button type="button" class="filter-pill" data-filter="openapi">OpenAPI Specs</button>
+        </div>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search target or domain&hellip;"
+          aria-label="Search benchmark targets"
+        >
+      </div>
+
+      <div class="table-meta">
+        <span id="table-count">Loading <code>./data.json</code>&hellip;</span>
+        <span id="table-updated"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="bench-table" id="bench-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="name">Target<span class="sort-ind">&#9650;&#9660;</span></th>
+              <th class="sortable" data-sort="kind">Type<span class="sort-ind">&#9650;&#9660;</span></th>
+              <th class="sortable" data-sort="card_version">Card Version<span class="sort-ind">&#9650;&#9660;</span></th>
+              <th class="sortable num" data-sort="schema_score">Schema Score<span class="sort-ind">&#9650;&#9660;</span></th>
+              <th class="sortable num" data-sort="trust_score">Trust Score<span class="sort-ind">&#9650;&#9660;</span></th>
+              <th class="sortable num" data-sort="token_savings_pct">Token Savings %<span class="sort-ind">&#9650;&#9660;</span></th>
+              <th class="sortable" data-sort="grade">Grade<span class="sort-ind">&#9650;&#9660;</span></th>
+              <th class="sortable num" data-sort="latency_ms">Latency<span class="sort-ind">&#9650;&#9660;</span></th>
+            </tr>
+          </thead>
+          <tbody id="bench-tbody">
+            <tr>
+              <td colspan="8" class="table-state">Loading live benchmark data from <code>./data.json</code>&hellip;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="methodology-box" id="methodology">
+      <h2>Methodology &amp; Transparency</h2>
+      <p>
+        Every row in this index is generated deterministically from live HTTP fetches &mdash;
+        <strong>zero LLM judges, zero subjective scoring, and zero paid placements.</strong>
+      </p>
+      <ul>
+        <li><strong>A2A Card Scoring:</strong> Evaluated via <a href="https://github.com/bladesofhammer-cell/a2a-card-guard">A2A Card Guard</a> for structural compliance across <code>v0.3</code> (<code>/.well-known/agent.json</code>) and <code>v1.0</code> (<code>/.well-known/agent-card.json</code>), yielding a 0&ndash;100 Schema Score.</li>
+        <li><strong>Trust Score (Safety Scan):</strong> Pure-stdlib checks for invisible zero-width Unicode, Unicode tag smuggling (<code>U+E0000&ndash;U+E007F</code>), Trojan Source bidi overrides, mixed-script homoglyphs, HTML comments, and prompt-injection patterns inside agent descriptions/examples.</li>
+        <li><strong>Token Savings %:</strong> Measured via <a href="https://github.com/bladesofhammer-cell/openapi-to-mcp-converter">OpenAPI to MCP Converter</a> by comparing raw OpenAPI schema size against deterministic compact/pruned MCP tool definitions.</li>
+        <li><strong>Honest First-Party Labeling:</strong> Services maintained by <code>bladesofhammer-cell</code> are explicitly tagged with a <span class="pill pill-first">First-party</span> badge. Use the <strong>Third-Party Only</strong> filter to inspect external targets exclusively.</li>
+        <li><strong>Latency &amp; Free-Tier Caveat:</strong> Latency reflects single-request wall time during the audit run. Free-tier hosted demos (including our own Render instances) can show cold-start wake latency on idle requests.</li>
+      </ul>
+    </section>
+
+    <section class="cta-band">
+      <div>
+        <h2>Want your API/agent audited or upgraded to Grade A?</h2>
+        <p>
+          Get a full deterministic audit in 24 hours ($99), a complete tested MCP + A2A v1.0 Launch Kit
+          in 24&ndash;48h ($199), or the Full Agent-Ready Bundle in 48&ndash;72h ($349).
+        </p>
+      </div>
+      <a class="btn btn-primary" href="../services/">View DFY Services &rarr;</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>MIT Licensed &bull; Data from <a href="./data.json"><code>./data.json</code></a> &bull; Built by <a href="https://github.com/bladesofhammer-cell">bladesofhammer-cell</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const FIRST_PARTY_HOSTS = [
+        'bladesofhammer-cell.github.io',
+        'sec-edgar-xbrl-normalizer.onrender.com',
+        'edi-match-gate.onrender.com',
+        'a2a-card-guard.onrender.com',
+        'openapi-to-mcp-converter.onrender.com'
+      ];
+
+      const state = {
+        rows: [],
+        filter: 'all',
+        search: '',
+        sortKey: 'schema_score',
+        sortDir: 'desc'
+      };
+
+      const GRADE_ORDER = { 'A+': 6, 'A': 5, 'B': 4, 'C': 3, 'D': 2, 'F': 1 };
+
+      function numOrNull(v) {
+        if (v === null || v === undefined || v === '') return null;
+        const n = Number(v);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function safeUrl(raw) {
+        if (!raw || typeof raw !== 'string') return '';
+        try {
+          const u = new URL(raw);
+          return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+        } catch {
+          return '';
+        }
+      }
+
+      function hostOf(raw) {
+        try {
+          return new URL(raw).hostname.toLowerCase();
+        } catch {
+          return '';
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function detectFirstParty(raw, url) {
+        if (raw.first_party === true || raw.is_first_party === true) return true;
+        const ownership = String(raw.ownership || raw.party || raw.affiliation || '').toLowerCase();
+        if (ownership.includes('first')) return true;
+        if (String(raw.name || '').toLowerCase().includes('bladesofhammer')) return true;
+        const host = hostOf(url);
+        if (host && FIRST_PARTY_HOSTS.includes(host)) return true;
+        if (url && url.toLowerCase().includes('bladesofhammer-cell')) return true;
+        return false;
+      }
+
+      function detectKind(raw) {
+        const t = String(raw.kind || raw.type || raw.spec_type || raw.source_type || raw.target_type || '').toLowerCase();
+        if (t.includes('a2a') || t.includes('card') || t.includes('agent')) return 'a2a';
+        if (t.includes('openapi') || t.includes('swagger') || t.includes('mcp')) return 'openapi';
+        if (raw.card_version || raw.a2a_version || numOrNull(raw.schema_score ?? raw.card_score) !== null) return 'a2a';
+        if (numOrNull(raw.token_savings_pct ?? raw.token_savings_percent ?? raw.token_savings) !== null) return 'openapi';
+        return 'other';
+      }
+
+      function isV1Version(ver) {
+        if (!ver) return false;
+        const s = String(ver).toLowerCase().trim();
+        return /^v?1(\.|$)/.test(s);
+      }
+
+      function normalizeRow(raw) {
+        const url = safeUrl(raw.url || raw.source_url || raw.endpoint || raw.target_url || '');
+        const reachable = typeof raw.reachable === 'boolean'
+          ? raw.reachable
+          : (typeof raw.ok === 'boolean'
+              ? raw.ok
+              : (typeof raw.http_status === 'number' ? raw.http_status >= 200 && raw.http_status < 400 : null));
+
+        const cardVersion = raw.card_version || raw.a2a_version || raw.spec_version || raw.version || '';
+        const schemaScore = numOrNull(raw.schema_score ?? raw.card_score ?? raw.validation_score ?? raw.score);
+        const trustScore = numOrNull(raw.trust_score ?? raw.safety_score ?? raw.security_score);
+        const tokenSavingsPct = numOrNull(raw.token_savings_pct ?? raw.token_savings_percent ?? raw.token_savings);
+        const latencyMs = numOrNull(raw.latency_ms ?? raw.latency ?? raw.response_time_ms);
+        const gradeRaw = raw.grade || raw.overall_grade || '';
+        const grade = gradeRaw ? String(gradeRaw).trim().toUpperCase() : '';
+        const kind = detectKind(raw);
+        const firstParty = detectFirstParty(raw, url);
+        const category = raw.category || '';
+        const note = raw.error || raw.note || raw.reason || '';
+
+        return {
+          name: String(raw.name || raw.title || raw.id || hostOf(url) || 'Unnamed Target'),
+          url,
+          domain: hostOf(url),
+          category: String(category),
+          firstParty,
+          kind,
+          reachable,
+          httpStatus: numOrNull(raw.http_status ?? raw.status_code),
+          cardVersion: cardVersion ? String(cardVersion) : '',
+          schemaScore,
+          trustScore,
+          tokenSavingsPct,
+          grade,
+          latencyMs,
+          note: note ? String(note) : ''
+        };
+      }
+
+      function avg(nums) {
+        const valid = nums.filter((n) => n !== null && Number.isFinite(n));
+        if (!valid.length) return null;
+        return valid.reduce((a, b) => a + b, 0) / valid.length;
+      }
+
+      function updateKpis(rows, summary) {
+        const total = rows.length;
+        const firstCount = rows.filter((r) => r.firstParty).length;
+        const thirdCount = total - firstCount;
+
+        const reachableCount = rows.filter((r) => r.reachable === true).length;
+        const reachableKnown = rows.filter((r) => r.reachable !== null).length;
+
+        const avgCard = avg(rows.map((r) => r.schemaScore)) ?? numOrNull(summary?.avg_card_score ?? summary?.avg_schema_score);
+        const avgTrust = avg(rows.map((r) => r.trustScore)) ?? numOrNull(summary?.avg_trust_score);
+        const v1Count = rows.filter((r) => isV1Version(r.cardVersion)).length;
+
+        document.getElementById('kpi-total').textContent = String(total);
+        document.getElementById('kpi-total-sub').textContent = `${thirdCount} third-party, ${firstCount} first-party`;
+
+        document.getElementById('kpi-reachable').textContent = reachableKnown
+          ? `${reachableCount}/${reachableKnown}`
+          : String(summary?.reachable ?? '\u2014');
+        document.getElementById('kpi-reachable-sub').textContent = reachableKnown
+          ? `${Math.round((reachableCount / reachableKnown) * 100)}% responded`
+          : 'HTTP 2xx/3xx';
+
+        document.getElementById('kpi-card-score').textContent = avgCard !== null ? avgCard.toFixed(1) : '\u2014';
+        document.getElementById('kpi-trust-score').textContent = avgTrust !== null ? avgTrust.toFixed(1) : '\u2014';
+        document.getElementById('kpi-v1-count').textContent = String(numOrNull(summary?.a2a_v1_count) ?? v1Count);
+      }
+
+      function gradeClass(g) {
+        if (!g) return 'grade-na';
+        const c = g[0].toUpperCase();
+        if (c === 'A') return 'grade-a';
+        if (c === 'B') return 'grade-b';
+        if (c === 'C') return 'grade-c';
+        if (c === 'D') return 'grade-d';
+        if (c === 'F') return 'grade-f';
+        return 'grade-na';
+      }
+
+      function filteredAndSorted() {
+        const q = state.search.trim().toLowerCase();
+        let list = state.rows.filter((r) => {
+          if (state.filter === 'third-party' && r.firstParty) return false;
+          if (state.filter === 'first-party' && !r.firstParty) return false;
+          if (state.filter === 'a2a' && r.kind !== 'a2a') return false;
+          if (state.filter === 'openapi' && r.kind !== 'openapi') return false;
+          if (q) {
+            const hay = `${r.name} ${r.domain} ${r.category} ${r.cardVersion} ${r.kind}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const dir = state.sortDir === 'asc' ? 1 : -1;
+        const key = state.sortKey;
+
+        list.sort((a, b) => {
+          let va, vb;
+          if (key === 'grade') {
+            va = GRADE_ORDER[a.grade] ?? -1;
+            vb = GRADE_ORDER[b.grade] ?? -1;
+            return (va - vb) * dir;
+          }
+          if (key === 'schema_score' || key === 'trust_score' || key === 'token_savings_pct' || key === 'latency_ms') {
+            const prop = key === 'schema_score' ? 'schemaScore'
+              : key === 'trust_score' ? 'trustScore'
+              : key === 'token_savings_pct' ? 'tokenSavingsPct'
+              : 'latencyMs';
+            va = a[prop];
+            vb = b[prop];
+            if (va === null && vb === null) return 0;
+            if (va === null) return 1;
+            if (vb === null) return -1;
+            return (va - vb) * dir;
+          }
+          const prop = key === 'card_version' ? 'cardVersion' : key;
+          va = String(a[prop] || '').toLowerCase();
+          vb = String(b[prop] || '').toLowerCase();
+          return va.localeCompare(vb) * dir;
+        });
+
+        return list;
+      }
+
+      function fmtNum(n, suffix) {
+        if (n === null || !Number.isFinite(n)) return '<span class="muted-dash">&mdash;</span>';
+        const val = Number.isInteger(n) ? String(n) : n.toFixed(1);
+        return `${escapeHtml(val)}${suffix || ''}`;
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('bench-tbody');
+        const list = filteredAndSorted();
+        const total = state.rows.length;
+
+        document.getElementById('table-count').textContent = `Showing ${list.length} of ${total} target${total === 1 ? '' : 's'}`;
+
+        document.querySelectorAll('#bench-table th.sortable').forEach((th) => {
+          const isSorted = th.dataset.sort === state.sortKey;
+          th.classList.toggle('sorted', isSorted);
+          const ind = th.querySelector('.sort-ind');
+          if (ind) ind.textContent = isSorted ? (state.sortDir === 'asc' ? ' \u25B2' : ' \u25BC') : ' \u25B2\u25BC';
+        });
+
+        if (!total) {
+          tbody.innerHTML = '<tr><td colspan="8" class="table-state">No benchmark entries found in <code>./data.json</code> yet.</td></tr>';
+          return;
+        }
+
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="table-state">No targets match the current filter.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = list.map((r) => {
+          const nameHtml = r.url
+            ? `<a class="target-name" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.name)}</a>`
+            : `<span class="target-name">${escapeHtml(r.name)}</span>`;
+
+          const partyBadge = r.firstParty
+            ? '<span class="pill pill-first">First-party</span>'
+            : '<span class="pill pill-third">Third-party</span>';
+
+          const statusClass = r.reachable === true ? 'up' : (r.reachable === false ? 'down' : '');
+          const statusTitle = r.reachable === true
+            ? `Reachable${r.httpStatus ? ` (HTTP ${r.httpStatus})` : ''}`
+            : (r.reachable === false ? `Unreachable${r.httpStatus ? ` (HTTP ${r.httpStatus})` : ''}` : 'Status unknown');
+
+          const subParts = [];
+          subParts.push(`<span class="status-dot ${statusClass}" title="${escapeHtml(statusTitle)}"></span>`);
+          if (r.domain) subParts.push(`<span>${escapeHtml(r.domain)}</span>`);
+          if (r.category) subParts.push(`<span>&bull; ${escapeHtml(r.category)}</span>`);
+          if (r.reachable === false) subParts.push('<span class="pill pill-warn">Unreachable</span>');
+
+          const kindLabel = r.kind === 'a2a' ? 'A2A Card' : (r.kind === 'openapi' ? 'OpenAPI' : 'Spec');
+          const verHtml = r.cardVersion
+            ? (isV1Version(r.cardVersion)
+                ? `<span class="pill pill-v1">${escapeHtml(r.cardVersion)}</span>`
+                : `<span class="pill">${escapeHtml(r.cardVersion)}</span>`)
+            : '<span class="muted-dash">&mdash;</span>';
+
+          const gradeHtml = r.grade
+            ? `<span class="grade-badge ${gradeClass(r.grade)}">${escapeHtml(r.grade)}</span>`
+            : '<span class="grade-badge grade-na">&mdash;</span>';
+
+          const latencyHtml = r.latencyMs !== null
+            ? `${Math.round(r.latencyMs)} ms`
+            : '<span class="muted-dash">&mdash;</span>';
+
+          return `
+            <tr>
+              <td>
+                <div class="target-cell">
+                  <div class="target-title-row">${nameHtml}${partyBadge}</div>
+                  <div class="target-sub">${subParts.join(' ')}</div>
+                </div>
+              </td>
+              <td><span class="pill">${escapeHtml(kindLabel)}</span></td>
+              <td>${verHtml}</td>
+              <td class="num">${fmtNum(r.schemaScore)}</td>
+              <td class="num">${fmtNum(r.trustScore)}</td>
+              <td class="num">${fmtNum(r.tokenSavingsPct, '%')}</td>
+              <td>${gradeHtml}</td>
+              <td class="num">${latencyHtml}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.filter = btn.dataset.filter || 'all';
+          renderTable();
+        });
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.search = e.target.value || '';
+        renderTable();
+      });
+
+      document.querySelectorAll('#bench-table th.sortable').forEach((th) => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortKey = key;
+            state.sortDir = (key === 'name' || key === 'kind' || key === 'card_version' || key === 'latency_ms') ? 'asc' : 'desc';
+          }
+          renderTable();
+        });
+      });
+
+      fetch('./data.json', { cache: 'no-store' })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          const rawRows = Array.isArray(data)
+            ? data
+            : (data.targets || data.results || data.entries || data.items || []);
+          state.rows = rawRows.map(normalizeRow);
+          updateKpis(state.rows, Array.isArray(data) ? null : (data.summary || data.kpis || null));
+
+          const ts = !Array.isArray(data) && (data.generated_at || data.updated_at || data.timestamp || data.run_at);
+          if (ts) {
+            document.getElementById('table-updated').textContent = `Last run: ${String(ts)}`;
+          }
+          renderTable();
+        })
+        .catch((err) => {
+          document.getElementById('kpi-total-sub').textContent = 'Dataset unavailable';
+          document.getElementById('table-count').textContent = 'Could not load ./data.json';
+          document.getElementById('bench-tbody').innerHTML =
+            `<tr><td colspan="8" class="table-state">Unable to load <code>./data.json</code> (${escapeHtml(err.message)}). If opening this file directly from disk, serve it over HTTP or view the live index on GitHub Pages.</td></tr>`;
+        });
+    })();
+  </script>
+</body>
+</html>

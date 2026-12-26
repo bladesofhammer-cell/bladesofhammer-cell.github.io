@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "description": "Curated, read-only public targets for the Independent A2A & MCP Safety/Quality Benchmark. First-party bladesofhammer-cell endpoints are explicitly tagged first_party=true.",
+  "targets": [
+    {
+      "id": "sec-edgar-xbrl-normalizer",
+      "name": "SEC EDGAR XBRL Normalizer",
+      "category": "finance",
+      "first_party": true,
+      "homepage_url": "https://bladesofhammer-cell.github.io/#sec-edgar-xbrl-normalizer",
+      "card_url": "https://sec-edgar-xbrl-normalizer.onrender.com/.well-known/agent.json",
+      "openapi_url": "https://sec-edgar-xbrl-normalizer.onrender.com/openapi.json",
+      "notes": "First-party deterministic US-GAAP XBRL normalizer (v0.3 agent.json)."
+    },
+    {
+      "id": "edi-match-gate",
+      "name": "EDI Match Gate",
+      "category": "logistics",
+      "first_party": true,
+      "homepage_url": "https://bladesofhammer-cell.github.io/#edi-match-gate",
+      "card_url": "https://edi-match-gate.onrender.com/.well-known/agent-card.json",
+      "openapi_url": "https://edi-match-gate.onrender.com/openapi.json",
+      "notes": "First-party ANSI X12 3-way match & freight audit engine (v1.0 agent-card.json)."
+    },
+    {
+      "id": "a2a-card-guard",
+      "name": "A2A Card Guard",
+      "category": "security",
+      "first_party": true,
+      "homepage_url": "https://bladesofhammer-cell.github.io/#a2a-card-guard",
+      "card_url": "https://a2a-card-guard.onrender.com/.well-known/agent-card.json",
+      "openapi_url": "https://a2a-card-guard.onrender.com/openapi.json",
+      "notes": "First-party A2A Agent Card validator & poisoning scanner (v1.0 agent-card.json)."
+    },
+    {
+      "id": "openapi-to-mcp-converter",
+      "name": "OpenAPI to MCP Converter",
+      "category": "developer-tools",
+      "first_party": true,
+      "homepage_url": "https://bladesofhammer-cell.github.io/#openapi-to-mcp-converter",
+      "card_url": "https://openapi-to-mcp-converter.onrender.com/.well-known/agent.json",
+      "openapi_url": "https://openapi-to-mcp-converter.onrender.com/openapi.json",
+      "notes": "First-party OpenAPI/Swagger to MCP schema converter (v0.3 agent.json)."
+    },
+    {
+      "id": "swagger-petstore-v3",
+      "name": "Swagger Petstore (OpenAPI 3.0)",
+      "category": "api-spec",
+      "first_party": false,
+      "homepage_url": "https://petstore3.swagger.io/",
+      "card_url": null,
+      "openapi_url": "https://petstore3.swagger.io/api/v3/openapi.json",
+      "notes": "Canonical public OpenAPI 3.0 reference specification."
+    },
+    {
+      "id": "swagger-petstore-v2",
+      "name": "Swagger Petstore (Swagger 2.0)",
+      "category": "api-spec",
+      "first_party": false,
+      "homepage_url": "https://petstore.swagger.io/",
+      "card_url": null,
+      "openapi_url": "https://petstore.swagger.io/v2/swagger.json",
+      "notes": "Legacy Swagger 2.0 reference spec tested for backward-compatible MCP conversion."
+    },
+    {
+      "id": "frankfurter-fx",
+      "name": "Frankfurter FX API",
+      "category": "finance",
+      "first_party": false,
+      "homepage_url": "https://frankfurter.dev/",
+      "card_url": null,
+      "openapi_url": "https://api.frankfurter.dev/v1/openapi.json",
+      "notes": "Public central-bank foreign exchange rate API (OpenAPI 3.1)."
+    },
+    {
+      "id": "nws-weather-api",
+      "name": "US National Weather Service API",
+      "category": "api-spec",
+      "first_party": false,
+      "homepage_url": "https://www.weather.gov/documentation/services-web-api",
+      "card_url": null,
+      "openapi_url": "https://api.weather.gov/openapi.json",
+      "notes": "Large real-world US government OpenAPI 3.1 specification (weather.gov)."
+    },
+    {
+      "id": "wikimedia-rest-v1",
+      "name": "Wikipedia REST API v1",
+      "category": "api-spec",
+      "first_party": false,
+      "homepage_url": "https://en.wikipedia.org/api/rest_v1/",
+      "card_url": null,
+      "openapi_url": "https://en.wikipedia.org/api/rest_v1/?spec",
+      "notes": "High-traffic public OpenAPI 3.0 specification served by Wikimedia."
+    },
+    {
+      "id": "crossref-rest-api",
+      "name": "Crossref REST API",
+      "category": "api-spec",
+      "first_party": false,
+      "homepage_url": "https://api.crossref.org/",
+      "card_url": null,
+      "openapi_url": "https://api.crossref.org/swagger-docs",
+      "notes": "Public scholarly DOI/metadata API (Swagger 2.0 JSON)."
+    },
+    {
+      "id": "httpbin-spec",
+      "name": "httpbin API",
+      "category": "developer-tools",
+      "first_party": false,
+      "homepage_url": "https://httpbin.org/",
+      "card_url": null,
+      "openapi_url": "https://httpbin.org/spec.json",
+      "notes": "Classic HTTP request/response testing API (Swagger 2.0 JSON)."
+    },
+    {
+      "id": "pokeapi-v2",
+      "name": "PokéAPI (OpenAPI 3.1 YAML)",
+      "category": "api-spec",
+      "first_party": false,
+      "homepage_url": "https://pokeapi.co/",
+      "card_url": null,
+      "openapi_url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/openapi.yml",
+      "notes": "Large real-world OpenAPI 3.1 YAML specification (tests token-budget bloat)."
+    },
+    {
+      "id": "xkcd-api",
+      "name": "xkcd JSON API (APIs.guru YAML)",
+      "category": "api-spec",
+      "first_party": false,
+      "homepage_url": "https://xkcd.com/json.html",
+      "card_url": null,
+      "openapi_url": "https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/xkcd.com/1.0.0/openapi.yaml",
+      "notes": "Minimal OpenAPI 3.0 YAML specification from APIs.guru directory."
+    },
+    {
+      "id": "a2a-protocol-site",
+      "name": "A2A Protocol Official Site",
+      "category": "a2a-agent",
+      "first_party": false,
+      "homepage_url": "https://a2a-protocol.org/",
+      "card_url": "https://a2a-protocol.org/.well-known/agent-card.json",
+      "openapi_url": null,
+      "notes": "Well-known A2A v1.0 discovery path probe on the official protocol domain."
+    }
+  ]
+}

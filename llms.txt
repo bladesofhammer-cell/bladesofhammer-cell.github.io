@@ -32,3 +32,12 @@
    - RapidAPI (Free 100/mo): https://rapidapi.com/bladesofhammercell/api/openapi-to-mcp-converter
    - Glama MCP: https://glama.ai/mcp/servers/bladesofhammer-cell/openapi-to-mcp-converter
    - GitHub: https://github.com/bladesofhammer-cell/openapi-to-mcp-converter
+
+## Benchmark Index & Productized Services
+
+- **Live A2A & MCP Benchmark Index**: https://bladesofhammer-cell.github.io/benchmark/
+  - Machine-readable dataset: https://bladesofhammer-cell.github.io/benchmark/data.json
+  - Deterministic schema validation, poisoning/Unicode trust checks, and OpenAPI-to-MCP token savings across third-party and honestly labeled first-party targets.
+- **DFY MCP & A2A v1.0 Services**: https://bladesofhammer-cell.github.io/services/
+  - Fixed-fee flat engagements: $99 Readiness Audit (24h), $199 MCP & A2A Launch Kit (24-48h), $349 Full Agent-Ready Bundle (48-72h).
+  - Public-spec intake (no secrets/keys): https://github.com/bladesofhammer-cell/bladesofhammer-cell.github.io/issues/new?template=dfy-request.yml

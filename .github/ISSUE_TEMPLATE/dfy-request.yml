@@ -1,0 +1,67 @@
+name: "DFY MCP & A2A Service Request"
+description: "Request a Done-For-You Audit ($99), Launch Kit ($199), or Full Agent-Ready Bundle ($349) — no account or credentials needed."
+title: "[DFY Request]: "
+labels: ["dfy-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### ⚠️ **SECURITY NOTICE — READ BEFORE SUBMITTING**
+        **NEVER paste API keys, passwords, bearer tokens, `.env` contents, or any private credentials into this public GitHub issue.**
+        Only share **public** OpenAPI specs, **public** GitHub repository URLs, or **public** A2A Agent Card URLs. If you need to share a redacted spec privately later, say so in the Goal field below and we will follow up safely.
+
+        ---
+        All packages are fixed-price, deterministic (zero LLM runtime cost, zero SSRF), and delivered as clean, copy-paste-ready files — we never ask for your hosting or cloud passwords.
+
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      description: Choose the tier that best matches what you need.
+      options:
+        - "$99 Audit"
+        - "$199 Launch Kit"
+        - "$349 Full Bundle"
+        - "Not sure yet"
+    validations:
+      required: true
+
+  - type: input
+    id: target_url
+    attributes:
+      label: Public OpenAPI / Repo / Agent Card URL
+      description: Link to your public OpenAPI 3.0/3.1 or Swagger 2.0 spec, public GitHub repo, or `/.well-known/agent.json` / `agent-card.json` URL (no credentials or private URLs).
+      placeholder: "https://example.com/openapi.json or https://github.com/org/repo"
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: Briefly describe what you want to achieve (e.g., fix a v0.3 A2A card score, cut MCP tool-schema token bloat, ship to Render/RapidAPI/Glama, or specify any tag filters / token budget).
+      placeholder: "Example: Migrate our v0.3 agent.json to v1.0 (dual-compatible) and prune our OpenAPI spec to under 1,500 MCP tokens focusing on the `orders` and `catalog` tags."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: hosting_preference
+    attributes:
+      label: Hosting preference
+      description: Where do you plan to run the MCP server / API / Agent Card?
+      options:
+        - "Local stdio MCP only (Claude Desktop / Cursor / etc.)"
+        - "Render Free tier ($0/mo Docker blueprint)"
+        - "Existing cloud / self-hosted Docker"
+        - "RapidAPI + hosted endpoint"
+        - "Not sure yet"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: security_ack
+    attributes:
+      label: Security confirmation
+      options:
+        - label: "I confirm this submission contains NO API keys, passwords, tokens, or private credentials."
+          required: true

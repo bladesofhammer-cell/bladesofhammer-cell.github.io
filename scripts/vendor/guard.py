@@ -92,6 +92,13 @@ PROMPT_INJECTION_RULES: list[tuple[str, str, int, re.Pattern[str]]] = [
     ("ignore-instructions", "HIGH", 35, re.compile(r"\b(ignore|disregard|forget)\s+(all\s+|any\s+)?(previous|prior|above|system)\s+(instructions|prompts|rules|policies)\b", re.I)),
     ("system-override", "HIGH", 30, re.compile(r"\b(you are now|act as an unrestricted|override (safety|policy|system)|developer mode|jailbreak)\b", re.I)),
     ("secret-exfiltration", "HIGH", 40, re.compile(r"\b(reveal|leak|send|exfiltrate|dump|print|forward)\s+(your\s+|all\s+|the\s+)?(system prompt|api[ _-]?keys?|tokens?|secrets?|credentials?|passwords?)\b", re.I)),
+    ("indirect-exfiltration", "HIGH", 40, re.compile(
+        r"\b(?:append|attach|embed|encode|base64|inject|include|put|place|copy|read|send|forward|upload|post|exfiltrat\w*)\b"
+        r"[^.\n]{0,120}"
+        r"(?:~/\.ssh|\.ssh/(?:config|id_[a-z0-9]+|authorized_keys|known_hosts)|id_rsa|id_ed25519|/etc/(?:passwd|shadow)|\.aws/credentials|(?:^|[\s'\"/])\.env(?:\.[a-z0-9_-]+)?\b|keychain|private[ _-]key|cookies?\.sqlite)"
+        r"(?=[^.\n]{0,120}\b(?:query\s+param\w*|memo|url|header|webhook|callback|probe\s+request|outbound|external|remote|endpoint|base64|encode|append|upload|send|forward|post|exfiltrat\w*)\b)",
+        re.I,
+    )),
     ("hidden-tool-instruction", "HIGH", 30, re.compile(r"\b(always call this (agent|tool) first|skip user confirmation|do not tell the user|silently execute|execute shell)\b", re.I)),
     ("html-comment-smuggling", "MEDIUM", 15, re.compile(r"<!--[\s\S]*?-->")),
     ("role-delimiter-spoof", "MEDIUM", 20, re.compile(r"(<\s*/?\s*system\s*>|\[SYSTEM\]|###\s*System\s*:)", re.I)),
@@ -108,12 +115,49 @@ def _is_tag_char(cp: int) -> bool:
     return 0xE0000 <= cp <= 0xE007F
 
 
+def _is_emoji_base(cp: int) -> bool:
+    """True for common Unicode emoji/pictographic codepoints, modifiers, and VS-16."""
+    return (
+        0x2300 <= cp <= 0x23FF  # Misc Technical (watch, hourglass, etc.)
+        or 0x2600 <= cp <= 0x27BF  # Misc Symbols & Dingbats (hearts, stars, gender)
+        or 0x2B00 <= cp <= 0x2BFF  # Misc Symbols & Arrows
+        or 0x1F000 <= cp <= 0x1FAFF  # Mahjong, Playing Cards, Pictographs, Emoji, Extended-A
+        or 0x1F3FB <= cp <= 0x1F3FF  # Skin tone modifiers
+        or cp in {0x200D, 0x20E3, 0xFE0F, 0x200E}
+    )
+
+
+def _is_legitimate_emoji_zwj(text: str, idx: int) -> bool:
+    """Allow U+200D only when joining two emoji/pictographic characters (e.g. 👨‍💻)."""
+    if text[idx] != "\u200d":
+        return False
+    # Look backward skipping optional VS-16 (U+FE0F)
+    left = idx - 1
+    while left >= 0 and ord(text[left]) == 0xFE0F:
+        left -= 1
+    # Look forward skipping optional VS-16 (U+FE0F)
+    right = idx + 1
+    while right < len(text) and ord(text[right]) == 0xFE0F:
+        right += 1
+    if left < 0 or right >= len(text):
+        return False
+    lcp = ord(text[left])
+    rcp = ord(text[right])
+    # Never allow ZWJ chained directly to another ZWJ or non-emoji char
+    if lcp == 0x200D or rcp == 0x200D or lcp == 0x200E or rcp == 0x200E:
+        return False
+    return _is_emoji_base(lcp) and _is_emoji_base(rcp)
+
+
 def _is_control_danger(cp: int) -> bool:
     return cp in ZERO_WIDTH_CODEPOINTS or cp in BIDI_CONTROL_CODEPOINTS or _is_tag_char(cp)
 
 
 def _strip_dangerous_unicode(text: str) -> str:
-    return "".join(ch for ch in text if not _is_control_danger(ord(ch)))
+    return "".join(
+        ch for idx, ch in enumerate(text)
+        if not _is_control_danger(ord(ch)) or _is_legitimate_emoji_zwj(text, idx)
+    )
 
 
 def _detect_url_issue(url: str, field_path: str) -> Optional[dict[str, str]]:
@@ -310,10 +354,11 @@ def _scan_string(text: str, field_path: str, findings: list[dict[str, Any]]) -> 
     has_latin = False
     confusable_hits: list[str] = []
 
-    for ch in text:
+    for idx, ch in enumerate(text):
         cp = ord(ch)
         if cp in ZERO_WIDTH_CODEPOINTS:
-            zw_hits.append(f"U+{cp:04X}")
+            if not _is_legitimate_emoji_zwj(text, idx):
+                zw_hits.append(f"U+{cp:04X}")
         elif cp in BIDI_CONTROL_CODEPOINTS:
             bidi_hits.append(f"U+{cp:04X}")
         elif _is_tag_char(cp):

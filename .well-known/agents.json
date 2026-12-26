@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "publisher": "bladesofhammer-cell",
+  "hub_url": "https://bladesofhammer-cell.github.io/",
+  "llms_txt": "https://bladesofhammer-cell.github.io/llms.txt",
+  "agents": [
+    {
+      "id": "sec-edgar-xbrl-normalizer",
+      "name": "SEC EDGAR XBRL Normalizer",
+      "category": "finance",
+      "description": "Converts raw SEC EDGAR XBRL companyfacts JSON into 9 clean normalized financial metrics with filing date, form, period, and source GAAP tag metadata.",
+      "url": "https://sec-edgar-xbrl-normalizer.onrender.com",
+      "agent_card_url": "https://sec-edgar-xbrl-normalizer.onrender.com/.well-known/agent.json",
+      "openapi_url": "https://sec-edgar-xbrl-normalizer.onrender.com/openapi.json",
+      "llms_txt_url": "https://sec-edgar-xbrl-normalizer.onrender.com/llms.txt",
+      "github_url": "https://github.com/bladesofhammer-cell/sec-edgar-xbrl-normalizer",
+      "rapidapi_url": "https://rapidapi.com/bladesofhammercell/api/sec-edgar-xbrl-normalizer",
+      "glama_url": "https://glama.ai/mcp/servers/bladesofhammer-cell/sec-edgar-xbrl-normalizer",
+      "tags": ["sec-edgar", "xbrl", "financials", "10-k", "mcp", "a2a", "x402"]
+    },
+    {
+      "id": "edi-match-gate",
+      "name": "EDI Match Gate",
+      "category": "logistics",
+      "description": "Deterministic ANSI X12 3-way PO/ASN/Invoice match (850/856/810), freight bill accessorial and detention audit (204/210/214), and 997/824 dispute advice.",
+      "url": "https://edi-match-gate.onrender.com",
+      "agent_card_v1_url": "https://edi-match-gate.onrender.com/.well-known/agent-card.json",
+      "agent_card_url": "https://edi-match-gate.onrender.com/.well-known/agent.json",
+      "openapi_url": "https://edi-match-gate.onrender.com/openapi.json",
+      "llms_txt_url": "https://edi-match-gate.onrender.com/llms.txt",
+      "github_url": "https://github.com/bladesofhammer-cell/edi-match-gate",
+      "rapidapi_url": "https://rapidapi.com/bladesofhammercell/api/edi-match-gate",
+      "glama_url": "https://glama.ai/mcp/servers/bladesofhammer-cell/edi-match-gate",
+      "tags": ["edi", "x12", "logistics", "freight", "supply-chain", "mcp", "a2a", "x402"]
+    },
+    {
+      "id": "a2a-card-guard",
+      "name": "A2A Card Guard",
+      "category": "security",
+      "description": "Validates A2A Agent Cards (v0.3/v1.0), scans for poisoning (invisible Unicode, bidi overrides, homoglyphs, prompt injection), sanitizes, migrates v0.3 to v1.0, and generates cards.",
+      "url": "https://a2a-card-guard.onrender.com",
+      "agent_card_v1_url": "https://a2a-card-guard.onrender.com/.well-known/agent-card.json",
+      "agent_card_url": "https://a2a-card-guard.onrender.com/.well-known/agent.json",
+      "openapi_url": "https://a2a-card-guard.onrender.com/openapi.json",
+      "llms_txt_url": "https://a2a-card-guard.onrender.com/llms.txt",
+      "github_url": "https://github.com/bladesofhammer-cell/a2a-card-guard",
+      "rapidapi_url": "https://rapidapi.com/bladesofhammercell/api/a2a-card-guard",
+      "glama_url": "https://glama.ai/mcp/servers/bladesofhammer-cell/a2a-card-guard",
+      "tags": ["a2a", "agent-card", "security", "unicode", "prompt-injection", "mcp", "x402"]
+    },
+    {
+      "id": "openapi-to-mcp-converter",
+      "name": "OpenAPI to MCP Converter",
+      "category": "developer-tools",
+      "description": "Converts OpenAPI 3.0/3.1 and Swagger 2.0 specs (JSON/YAML) into validated, token-budget-pruned MCP tool schemas with x-mcp-binding metadata.",
+      "url": "https://openapi-to-mcp-converter.onrender.com",
+      "agent_card_url": "https://openapi-to-mcp-converter.onrender.com/.well-known/agent.json",
+      "openapi_url": "https://openapi-to-mcp-converter.onrender.com/openapi.json",
+      "llms_txt_url": "https://openapi-to-mcp-converter.onrender.com/llms.txt",
+      "github_url": "https://github.com/bladesofhammer-cell/openapi-to-mcp-converter",
+      "rapidapi_url": "https://rapidapi.com/bladesofhammercell/api/openapi-to-mcp-converter",
+      "glama_url": "https://glama.ai/mcp/servers/bladesofhammer-cell/openapi-to-mcp-converter",
+      "tags": ["openapi", "swagger", "mcp", "json-schema", "token-optimization", "a2a", "x402"]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Bladesofhammer AI Tools — Deterministic APIs & MCP Servers
+
+> MIT-licensed, zero-LLM REST APIs and zero-dependency stdio MCP servers for AI agents and developers.
+> Multi-agent index: https://bladesofhammer-cell.github.io/.well-known/agents.json
+
+## Live Services (Free Tier + MIT Source)
+
+1. **SEC EDGAR XBRL Normalizer** — Ticker/CIK to 9 clean normalized US-GAAP metrics with filing provenance.
+   - API Docs: https://sec-edgar-xbrl-normalizer.onrender.com/docs
+   - Agent Card: https://sec-edgar-xbrl-normalizer.onrender.com/.well-known/agent.json
+   - RapidAPI (Free 100/mo): https://rapidapi.com/bladesofhammercell/api/sec-edgar-xbrl-normalizer
+   - Glama MCP: https://glama.ai/mcp/servers/bladesofhammer-cell/sec-edgar-xbrl-normalizer
+   - GitHub: https://github.com/bladesofhammer-cell/sec-edgar-xbrl-normalizer
+
+2. **EDI Match Gate** — Pure-Python Decimal ANSI X12 3-way PO/ASN/Invoice match (850/856/810), freight audit (204/210/214), and 997/824 dispute advice.
+   - API Docs: https://edi-match-gate.onrender.com/docs
+   - Agent Card v1.0: https://edi-match-gate.onrender.com/.well-known/agent-card.json
+   - RapidAPI (Free 100/mo): https://rapidapi.com/bladesofhammercell/api/edi-match-gate
+   - Glama MCP: https://glama.ai/mcp/servers/bladesofhammer-cell/edi-match-gate
+   - GitHub: https://github.com/bladesofhammer-cell/edi-match-gate
+
+3. **A2A Card Guard** — Validate A2A Agent Cards (v0.3/v1.0), scan for poisoning (Unicode, bidi, homoglyphs, prompt injection), sanitize, migrate v0.3 -> v1.0, and generate cards.
+   - API Docs: https://a2a-card-guard.onrender.com/docs
+   - Agent Card v1.0: https://a2a-card-guard.onrender.com/.well-known/agent-card.json
+   - RapidAPI (Free 100/mo): https://rapidapi.com/bladesofhammercell/api/a2a-card-guard
+   - Glama MCP: https://glama.ai/mcp/servers/bladesofhammer-cell/a2a-card-guard
+   - GitHub: https://github.com/bladesofhammer-cell/a2a-card-guard
+
+4. **OpenAPI to MCP Converter** — Convert OpenAPI 3.0/3.1 & Swagger 2.0 (JSON/YAML) into validated, token-budget-pruned MCP tool schemas.
+   - API Docs: https://openapi-to-mcp-converter.onrender.com/docs
+   - Agent Card: https://openapi-to-mcp-converter.onrender.com/.well-known/agent.json
+   - RapidAPI (Free 100/mo): https://rapidapi.com/bladesofhammercell/api/openapi-to-mcp-converter
+   - Glama MCP: https://glama.ai/mcp/servers/bladesofhammer-cell/openapi-to-mcp-converter
+   - GitHub: https://github.com/bladesofhammer-cell/openapi-to-mcp-converter

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bladesofhammer AI Tools — Deterministic APIs &amp; MCP Servers for AI Agents</title>
+  <meta name="description" content="Zero-LLM, deterministic REST APIs and pure-Python MCP servers for AI agents: SEC EDGAR XBRL normalization, ANSI X12 EDI/freight audit, A2A Agent Card security, and OpenAPI-to-MCP conversion.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bladesofhammer-cell.github.io/">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM &amp; Agent Index">
+  <link rel="alternate" type="application/json" href="/.well-known/agents.json" title="A2A Multi-Agent Index">
+  <meta property="og:title" content="Bladesofhammer AI Tools — Deterministic APIs &amp; MCP Servers">
+  <meta property="og:description" content="Four live, MIT-licensed REST APIs and zero-dep stdio MCP servers built for reliable AI-to-AI (A2A) and developer workflows.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bladesofhammer-cell.github.io/">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Bladesofhammer Deterministic AI Agent APIs & MCP Servers",
+    "url": "https://bladesofhammer-cell.github.io/",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "SEC EDGAR XBRL Normalizer",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://sec-edgar-xbrl-normalizer.onrender.com/docs",
+          "codeRepository": "https://github.com/bladesofhammer-cell/sec-edgar-xbrl-normalizer",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "EDI Match Gate",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://edi-match-gate.onrender.com/docs",
+          "codeRepository": "https://github.com/bladesofhammer-cell/edi-match-gate",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "A2A Card Guard",
+          "applicationCategory": "SecurityApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://a2a-card-guard.onrender.com/docs",
+          "codeRepository": "https://github.com/bladesofhammer-cell/a2a-card-guard",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "OpenAPI to MCP Converter",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://openapi-to-mcp-converter.onrender.com/docs",
+          "codeRepository": "https://github.com/bladesofhammer-cell/openapi-to-mcp-converter",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">MIT Open Source &bull; REST + MCP + A2A</div>
+      <h1>Deterministic APIs &amp; MCP Servers for AI Agents</h1>
+      <p class="subtitle">
+        Zero LLM calls at runtime. Zero hallucinated math. Built for developers and autonomous agents
+        across finance, freight/EDI settlement, A2A security, and schema tooling.
+      </p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="#products">Explore 4 Live Tools</a>
+        <a class="btn" href="/.well-known/agents.json">A2A Index (<code>agents.json</code>)</a>
+        <a class="btn" href="/llms.txt"><code>llms.txt</code></a>
+        <a class="btn" href="https://github.com/bladesofhammer-cell">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="products">
+    <p class="note">
+      Note: Hosted demos run on Render's free tier &mdash; the first request after idle wakes in ~12s,
+      then responds in ~200ms. Every repo also runs locally as a zero-dependency stdio MCP server.
+    </p>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-top">
+          <span class="pill pill-fin">Finance</span>
+          <span class="pill pill-mcp">Glama 0.1.0</span>
+        </div>
+        <h2>SEC EDGAR XBRL Normalizer</h2>
+        <p>
+          Converts raw SEC EDGAR <code>companyfacts</code> JSON into 9 clean, normalized financial facts
+          (revenue, net income, operating income, assets, liabilities, equity, cash, diluted EPS)
+          with exact filing date, form, period, and source US-GAAP tag.
+        </p>
+        <div class="links">
+          <a href="https://sec-edgar-xbrl-normalizer.onrender.com/docs">Live Docs</a>
+          <a href="https://rapidapi.com/bladesofhammercell/api/sec-edgar-xbrl-normalizer">RapidAPI (Free)</a>
+          <a href="https://glama.ai/mcp/servers/bladesofhammer-cell/sec-edgar-xbrl-normalizer">Glama MCP</a>
+          <a href="https://github.com/bladesofhammer-cell/sec-edgar-xbrl-normalizer">GitHub</a>
+        </div>
+        <div class="snippet">
+          <div class="snippet-head"><span>Quick Call</span><button onclick="copySnippet(this)">Copy</button></div>
+          <pre><code>curl "https://sec-edgar-xbrl-normalizer.onrender.com/v1/ticker/AAPL?metrics=revenue,net_income,diluted_eps"</code></pre>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="pill pill-b2b">Logistics / EDI</span>
+          <span class="pill pill-mcp">Glama 0.1.0</span>
+        </div>
+        <h2>EDI Match Gate</h2>
+        <p>
+          Pure-Python <code>Decimal</code> ANSI X12 cross-document gate: 3-way PO/ASN/Invoice matching
+          (<code>850/856/810</code>), freight bill accessorial &amp; detention audits (<code>204/210/214</code>),
+          and compliant <code>997</code>/<code>824</code> dispute generation.
+        </p>
+        <div class="links">
+          <a href="https://edi-match-gate.onrender.com/docs">Live Docs</a>
+          <a href="https://rapidapi.com/bladesofhammercell/api/edi-match-gate">RapidAPI (Free)</a>
+          <a href="https://glama.ai/mcp/servers/bladesofhammer-cell/edi-match-gate">Glama MCP</a>
+          <a href="https://github.com/bladesofhammer-cell/edi-match-gate">GitHub</a>
+        </div>
+        <div class="snippet">
+          <div class="snippet-head"><span>MCP Tools (5)</span><button onclick="copySnippet(this)">Copy</button></div>
+          <pre><code>parse_x12 | match_po_asn_invoice | audit_freight_bill | generate_ack_997 | generate_dispute_824</code></pre>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="pill pill-sec">A2A Security</span>
+          <span class="pill pill-mcp">Glama 0.1.0</span>
+        </div>
+        <h2>A2A Card Guard</h2>
+        <p>
+          Validates A2A Agent Cards (<code>v0.3</code> &amp; <code>v1.0</code>), detects poisoning
+          (zero-width Unicode, Unicode tags, Trojan Source bidi overrides, Cyrillic/Greek homoglyphs,
+          prompt injection), sanitizes cards, migrates <code>v0.3 &rarr; v1.0</code>, and generates cards
+          from MCP tools or OpenAPI specs.
+        </p>
+        <div class="links">
+          <a href="https://a2a-card-guard.onrender.com/docs">Live Docs</a>
+          <a href="https://rapidapi.com/bladesofhammercell/api/a2a-card-guard">RapidAPI (Free)</a>
+          <a href="https://glama.ai/mcp/servers/bladesofhammer-cell/a2a-card-guard">Glama MCP</a>
+          <a href="https://github.com/bladesofhammer-cell/a2a-card-guard">GitHub</a>
+        </div>
+        <div class="snippet">
+          <div class="snippet-head"><span>Quick Call</span><button onclick="copySnippet(this)">Copy</button></div>
+          <pre><code>curl -X POST "https://a2a-card-guard.onrender.com/v1/scan-text" -H "Content-Type: application/json" -d '{"text":"hello\u200bworld"}'</code></pre>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="pill pill-dev">Dev Tools</span>
+          <span class="pill pill-mcp">Glama 0.1.0</span>
+        </div>
+        <h2>OpenAPI to MCP Converter</h2>
+        <p>
+          Converts OpenAPI 3.0/3.1 &amp; Swagger 2.0 specs (JSON/YAML) into validated MCP tool schemas
+          with safe <code>$ref</code> resolution, <code>allOf</code> flattening, <code>x-mcp-binding</code>
+          metadata, and deterministic token-budget pruning (<code>max_total_tokens</code>). Zero SSRF.
+        </p>
+        <div class="links">
+          <a href="https://openapi-to-mcp-converter.onrender.com/docs">Live Docs</a>
+          <a href="https://rapidapi.com/bladesofhammercell/api/openapi-to-mcp-converter">RapidAPI (Free)</a>
+          <a href="https://glama.ai/mcp/servers/bladesofhammer-cell/openapi-to-mcp-converter">Glama MCP</a>
+          <a href="https://github.com/bladesofhammer-cell/openapi-to-mcp-converter">GitHub</a>
+        </div>
+        <div class="snippet">
+          <div class="snippet-head"><span>MCP Tools (3)</span><button onclick="copySnippet(this)">Copy</button></div>
+          <pre><code>convert_openapi_to_mcp | validate_mcp_tools | analyze_openapi_spec</code></pre>
+        </div>
+      </article>
+    </section>
+
+    <section class="discovery">
+      <h2>Machine-Readable Agent Discovery</h2>
+      <p>Point crawlers, registries, or autonomous orchestrators directly at:</p>
+      <ul>
+        <li><a href="https://bladesofhammer-cell.github.io/.well-known/agents.json"><code>/.well-known/agents.json</code></a> &mdash; unified multi-agent catalog covering all 4 services</li>
+        <li><a href="https://bladesofhammer-cell.github.io/llms.txt"><code>/llms.txt</code></a> &mdash; concise LLM &amp; coding-assistant index</li>
+        <li><a href="https://bladesofhammer-cell.github.io/sitemap.xml"><code>/sitemap.xml</code></a> &mdash; search engine sitemap</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>MIT Licensed &bull; Built by <a href="https://github.com/bladesofhammer-cell">bladesofhammer-cell</a></p>
+    </div>
+  </footer>
+
+  <script>
+    function copySnippet(btn) {
+      const code = btn.closest('.snippet').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = orig, 1400);
+      });
+    }
+  </script>
+</body>
+</html>

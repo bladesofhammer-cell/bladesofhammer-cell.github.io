@@ -3,6 +3,9 @@
   "publisher": "bladesofhammer-cell",
   "hub_url": "https://bladesofhammer-cell.github.io/",
   "llms_txt": "https://bladesofhammer-cell.github.io/llms.txt",
+  "total_products": 19,
+  "catalog_url": "https://bladesofhammer-cell.github.io/catalog/",
+  "catalog_json_url": "https://bladesofhammer-cell.github.io/feeds/catalog.json",
   "agents": [
     {
       "id": "sec-edgar-xbrl-normalizer",
@@ -90,6 +93,173 @@
       "llms_txt_url": "https://bladesofhammer-cell.github.io/llms.txt",
       "github_url": "https://github.com/bladesofhammer-cell/bladesofhammer-cell.github.io",
       "tags": ["a2a", "mcp", "uptime", "schema-drift", "reputation", "benchmark", "cdn-json", "zero-cold-start"]
+    }
+  ],
+  "catalog_tools": [
+    {
+      "num": 5,
+      "id": "customs-entry-preflight",
+      "name": "Customs Entry Preflight",
+      "category": "b2b-trade",
+      "type": "API + MCP",
+      "description": "US post-de minimis Entry Type 11 classifier, Invoice/Packing-List/BOL reconciler, ISO 6346 container check-digit, and Incoterms 2020 valuation gate.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/customs-entry-preflight.json",
+      "tests": "22/22",
+      "security": "0 issues"
+    },
+    {
+      "num": 6,
+      "id": "insider-form4-feed",
+      "name": "Insider Form 4 Feed",
+      "category": "finance-data",
+      "type": "Live Data Feed + API + MCP",
+      "description": "SEC Form 4 XML normalizer separating open-market P/S trades from comp grants (A/M/F), Rule 10b5-1 detection, and live AAPL/NVDA snapshot.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/insider-form4-feed.json",
+      "tests": "13/13",
+      "security": "0 issues"
+    },
+    {
+      "num": 7,
+      "id": "federal-contract-radar",
+      "name": "Federal Contract Radar",
+      "category": "b2b-trade",
+      "type": "Live Data Feed + API + MCP",
+      "description": "Keyless USASpending.gov contract awards and Federal Register AI notices normalizer with relevance scoring and comment-closing alerts.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/federal-contract-radar.json",
+      "tests": "12/12",
+      "security": "0 issues"
+    },
+    {
+      "num": 8,
+      "id": "domain-trust-verifier",
+      "name": "Domain Trust Verifier",
+      "category": "a2a-security",
+      "type": "API + MCP",
+      "description": "B2B KYB email/domain verifier: 137 disposable domains, role accounts, IDN/punycode typosquatting, and RFC 7208/7489/7505/9116 SPF/DMARC/MX grading.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/domain-trust-verifier.json",
+      "tests": "25/25",
+      "security": "0 issues"
+    },
+    {
+      "num": 9,
+      "id": "fda-recall-feed",
+      "name": "FDA Recall Feed",
+      "category": "compliance",
+      "type": "Live Data Feed + API + MCP",
+      "description": "Official keyless api.fda.gov food, drug, and device recall normalizer with Class I/II/III severity scores and supply-chain state/firm exposure matching.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/fda-recall-feed.json",
+      "tests": "10/10",
+      "security": "0 issues"
+    },
+    {
+      "num": 10,
+      "id": "a2a-spend-guard",
+      "name": "A2A Spend Guard",
+      "category": "a2a-security",
+      "type": "API + MCP",
+      "description": "HTTP 402 PAYMENT-REQUIRED / x402 v1+v2 manifest parser (CAIP-2) and autonomous agent spend-policy gate with replay protection and SHA-256 receipts.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/a2a-spend-guard.json",
+      "tests": "14/14",
+      "security": "0 issues"
+    },
+    {
+      "num": 11,
+      "id": "us-macro-treasury-feed",
+      "name": "US Macro Treasury Feed",
+      "category": "finance-data",
+      "type": "Live Data Feed + API + MCP",
+      "description": "Keyless official US Treasury Fiscal Data API normalizer: public debt-to-penny, DoD deltas, Bills/Notes/Bonds/TIPS rates, and curve shape.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/us-macro-treasury-feed.json",
+      "tests": "12/12",
+      "security": "0 issues"
+    },
+    {
+      "num": 12,
+      "id": "fx-rate-normalizer",
+      "name": "FX Rate Normalizer",
+      "category": "finance-data",
+      "type": "Live Data Feed + API + MCP",
+      "description": "Keyless ECB/Frankfurter FX converter with exact Decimal triangular rates, ISO 4217 minor units, and AP invoice hidden FX spread/overcharge audits.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/fx-rate-normalizer.json",
+      "tests": "14/14",
+      "security": "0 issues"
+    },
+    {
+      "num": 13,
+      "id": "a2a-redteam-eval-pack",
+      "name": "A2A Red-Team Eval Pack",
+      "category": "eval-pack",
+      "type": "Sellable Dataset + Grader",
+      "description": "50 labeled A2A Agent Card poisoning test cases (35 malicious across 7 attack classes + 15 benign hard negatives) with precision/recall/F1 scorer.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/a2a-redteam-eval-pack.json",
+      "tests": "11/11",
+      "security": "0 issues"
+    },
+    {
+      "num": 14,
+      "id": "edi-benchmark-eval-pack",
+      "name": "EDI Benchmark Eval Pack",
+      "category": "eval-pack",
+      "type": "Sellable Dataset + Grader",
+      "description": "30 messy synthetic ANSI X12 850/856/810 & freight 204/210/214 pairs (78/78 valid envelopes, $2,925.87 variance) with cent-exact MAE grader.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/edi-benchmark-eval-pack.json",
+      "tests": "12/12",
+      "security": "0 issues"
+    },
+    {
+      "num": 15,
+      "id": "iban-swift-bic-validator",
+      "name": "IBAN SWIFT/BIC Validator",
+      "category": "b2b-trade",
+      "type": "Pure Stdlib + MCP (DeepSeek Built)",
+      "description": "ISO 13616 IBAN MOD-97 checksum validator with country-specific SWIFT BBAN structural regexes across 19 major countries and zero-dep stdio MCP server.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/iban-swift-bic-validator.json",
+      "tests": "17/17",
+      "security": "0 issues"
+    },
+    {
+      "num": 16,
+      "id": "lei-ein-tin-verifier",
+      "name": "LEI EIN TIN Verifier",
+      "category": "compliance",
+      "type": "Pure Stdlib + MCP (DeepSeek Built)",
+      "description": "KYB tax & entity identifier verifier: ISO 17442 LEI (MOD-97-10), US EIN prefix checks, US ABA RTN routing checksum, 27-state EU VAT formats (incl. GR/EL), and Luhn.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/lei-ein-tin-verifier.json",
+      "tests": "77/77",
+      "security": "0 issues"
+    },
+    {
+      "num": 17,
+      "id": "iso20022-pain001-auditor",
+      "name": "ISO 20022 pain.001 Auditor",
+      "category": "finance-data",
+      "type": "Pure Stdlib + MCP (DeepSeek Built)",
+      "description": "Pre-settlement ISO 20022 pain.001 XML auditor verifying NbOfTxs, exact Decimal CtrlSum, duplicate EndToEndId, IBAN/BIC, and ISO 4217 currencies (XXE-safe).",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/iso20022-pain001-auditor.json",
+      "tests": "38/38",
+      "security": "0 issues"
+    },
+    {
+      "num": 18,
+      "id": "robots-llms-audit",
+      "name": "robots.txt & llms.txt Auditor",
+      "category": "a2a-security",
+      "type": "Pure Stdlib + MCP (DeepSeek Built)",
+      "description": "Audits & auto-remediates robots.txt (AI crawlers), llms.txt, and sitemap.xml with dry-run previews and XXE guard. Zero SSRF.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/robots-llms-audit.json",
+      "tests": "49/49",
+      "security": "0 issues"
+    },
+    {
+      "num": 19,
+      "id": "prompt-budget-optimizer",
+      "name": "Prompt Budget Optimizer",
+      "category": "eval-pack",
+      "type": "Pure Stdlib + MCP (DeepSeek Built)",
+      "description": "Deterministic prompt/tool-schema token estimator, JSON minifier, duplicate-line/filler pruner, and multi-model Decimal cost comparator.",
+      "feed_url": "https://bladesofhammer-cell.github.io/feeds/prompt-budget-optimizer.json",
+      "tests": "32/32",
+      "security": "0 issues"
     }
   ]
 }

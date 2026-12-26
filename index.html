@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bladesofhammer AI Tools — Deterministic APIs &amp; MCP Servers for AI Agents</title>
-  <meta name="description" content="Zero-LLM, deterministic REST APIs and pure-Python MCP servers for AI agents: SEC EDGAR XBRL normalization, ANSI X12 EDI/freight audit, A2A Agent Card security, and OpenAPI-to-MCP conversion.">
+  <meta name="description" content="19 deterministic B2B &amp; A2A tools for AI agents: 4 live hosted REST APIs &amp; stdio MCP servers, 2 automated CDN data feeds, and 15 cataloged standalone tools/feeds across finance, EDI/trade, A2A security, compliance, and eval packs.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://bladesofhammer-cell.github.io/">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM &amp; Agent Index">
   <link rel="alternate" type="application/json" href="/.well-known/agents.json" title="A2A Multi-Agent Index">
   <meta property="og:title" content="Bladesofhammer AI Tools — Deterministic APIs &amp; MCP Servers">
-  <meta property="og:description" content="Four live, MIT-licensed REST APIs and zero-dep stdio MCP servers built for reliable AI-to-AI (A2A) and developer workflows.">
+  <meta property="og:description" content="19 deterministic, MIT-licensed B2B &amp; A2A tools: 4 live hosted APIs, 2 automated CDN data feeds, and 15 cataloged standalone tools and feeds for AI agents and developers.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bladesofhammer-cell.github.io/">
   <link rel="stylesheet" href="styles.css">
@@ -18,8 +18,9 @@
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "Bladesofhammer Deterministic AI Agent APIs & MCP Servers",
+    "name": "Bladesofhammer 19 Deterministic B2B & A2A Tools",
     "url": "https://bladesofhammer-cell.github.io/",
+    "numberOfItems": 19,
     "itemListElement": [
       {
         "@type": "ListItem",
@@ -76,6 +77,231 @@
           "codeRepository": "https://github.com/bladesofhammer-cell/openapi-to-mcp-converter",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
         }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Customs Entry Preflight",
+          "description": "US post-de minimis Entry Type 11 classifier, Invoice/Packing-List/BOL reconciler, ISO 6346 container check-digit, and Incoterms 2020 valuation gate.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/customs-entry-preflight.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Insider Form 4 Feed",
+          "description": "SEC Form 4 XML normalizer separating open-market P/S trades from comp grants (A/M/F), Rule 10b5-1 detection, and live AAPL/NVDA snapshot.",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/insider-form4-feed.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Federal Contract Radar",
+          "description": "Keyless USASpending.gov contract awards and Federal Register AI notices normalizer with relevance scoring and comment-closing alerts.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/federal-contract-radar.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Domain Trust Verifier",
+          "description": "B2B KYB email/domain verifier: 137 disposable domains, role accounts, IDN/punycode typosquatting, and RFC 7208/7489/7505/9116 SPF/DMARC/MX grading.",
+          "applicationCategory": "SecurityApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/domain-trust-verifier.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "FDA Recall Feed",
+          "description": "Official keyless api.fda.gov food, drug, and device recall normalizer with Class I/II/III severity scores and supply-chain state/firm exposure matching.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/fda-recall-feed.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "A2A Spend Guard",
+          "description": "HTTP 402 PAYMENT-REQUIRED / x402 v1+v2 manifest parser (CAIP-2) and autonomous agent spend-policy gate with replay protection and SHA-256 receipts.",
+          "applicationCategory": "SecurityApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/a2a-spend-guard.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "US Macro Treasury Feed",
+          "description": "Keyless official US Treasury Fiscal Data API normalizer: public debt-to-penny, DoD deltas, Bills/Notes/Bonds/TIPS rates, and curve shape.",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/us-macro-treasury-feed.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "FX Rate Normalizer",
+          "description": "Keyless ECB/Frankfurter FX converter with exact Decimal triangular rates, ISO 4217 minor units, and AP invoice hidden FX spread/overcharge audits.",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/fx-rate-normalizer.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "A2A Red-Team Eval Pack",
+          "description": "50 labeled A2A Agent Card poisoning test cases (35 malicious across 7 attack classes + 15 benign hard negatives) with precision/recall/F1 scorer.",
+          "applicationCategory": "SecurityApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/a2a-redteam-eval-pack.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 14,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "EDI Benchmark Eval Pack",
+          "description": "30 messy synthetic ANSI X12 850/856/810 & freight 204/210/214 pairs (78/78 valid envelopes, $2,925.87 variance) with cent-exact MAE grader.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/edi-benchmark-eval-pack.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 15,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "IBAN SWIFT/BIC Validator",
+          "description": "ISO 13616 IBAN MOD-97 checksum validator with country-specific SWIFT BBAN structural regexes across 19 major countries and zero-dep stdio MCP server.",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/iban-swift-bic-validator.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 16,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "LEI EIN TIN Verifier",
+          "description": "KYB tax & entity identifier verifier: ISO 17442 LEI (MOD-97-10), US EIN prefix checks, US ABA RTN routing checksum, 27-state EU VAT formats (incl. GR/EL), and Luhn.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/lei-ein-tin-verifier.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 17,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "ISO 20022 pain.001 Auditor",
+          "description": "Pre-settlement ISO 20022 pain.001 XML auditor verifying NbOfTxs, exact Decimal CtrlSum, duplicate EndToEndId, IBAN/BIC, and ISO 4217 currencies (XXE-safe).",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/iso20022-pain001-auditor.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 18,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "robots.txt & llms.txt Auditor",
+          "description": "Audits & auto-remediates robots.txt (AI crawlers), llms.txt, and sitemap.xml with dry-run previews and XXE guard. Zero SSRF.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/robots-llms-audit.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 19,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Prompt Budget Optimizer",
+          "description": "Deterministic prompt/tool-schema token estimator, JSON minifier, duplicate-line/filler pruner, and multi-model Decimal cost comparator.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Cross-platform",
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://bladesofhammer-cell.github.io/catalog/",
+          "downloadUrl": "https://bladesofhammer-cell.github.io/feeds/prompt-budget-optimizer.json",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
       }
     ]
   }
@@ -92,7 +318,7 @@
       </p>
       <div class="hero-links">
         <a class="btn btn-primary" href="#products">Explore Live Tools</a>
-        <a class="btn" href="catalog/">10 New B2B/A2A Catalog</a>
+        <a class="btn" href="catalog/">19-Product Catalog</a>
         <a class="btn" href="edgar/">EDGAR Feed</a>
         <a class="btn" href="benchmark/">Benchmark Index</a>
         <a class="btn" href="services/">DFY Services</a>

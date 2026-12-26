@@ -1,0 +1,31 @@
+{
+  "product": "prompt-budget-optimizer",
+  "generated_at": "2026-12-26T15:28:34+00:00",
+  "deterministic": true,
+  "source": "pure-python-stdlib",
+  "sample_results": {
+    "minify_openapi_pretty": {
+      "original_chars": 2051,
+      "minified_chars": 1044,
+      "reduction_pct": 49.1
+    },
+    "minify_mcp_tool_schema": {
+      "json": "{\"type\":\"object\",\"description\":\"Validate an ISO 13616 IBAN and verify country-specific BBAN structure.\",\"properties\":{\"iban\":{\"type\":\"string\",\"description\":\"IBAN string with or without spaces\"},\"strict_bban\":{\"type\":\"boolean\",\"description\":\"Enforce SWIFT BBAN structural regex\"}},\"required\":[\"iban\"]}",
+      "original_chars": 382,
+      "minified_chars": 300,
+      "reduction_pct": 21.465968586387437
+    },
+    "openapi_schema_token_estimate": {
+      "chars": 696,
+      "words": 104,
+      "estimated_tokens": 174,
+      "field_count": 5
+    },
+    "single_mcp_tool_token_estimate": {
+      "chars": 240,
+      "words": 35,
+      "estimated_tokens": 60,
+      "field_count": 2
+    }
+  }
+}

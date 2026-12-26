@@ -10,6 +10,21 @@
   <url><loc>https://bladesofhammer-cell.github.io/services/</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
   <url><loc>https://bladesofhammer-cell.github.io/catalog/</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
   <url><loc>https://bladesofhammer-cell.github.io/feeds/catalog.json</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/customs-entry-preflight.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/insider-form4-feed.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/federal-contract-radar.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/domain-trust-verifier.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/fda-recall-feed.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/a2a-spend-guard.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/us-macro-treasury-feed.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/fx-rate-normalizer.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/a2a-redteam-eval-pack.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/edi-benchmark-eval-pack.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/iban-swift-bic-validator.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/lei-ein-tin-verifier.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/iso20022-pain001-auditor.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/robots-llms-audit.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://bladesofhammer-cell.github.io/feeds/prompt-budget-optimizer.json</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://bladesofhammer-cell.github.io/llms.txt</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://bladesofhammer-cell.github.io/.well-known/agents.json</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
 </urlset>

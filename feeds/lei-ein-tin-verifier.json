@@ -1,0 +1,58 @@
+{
+  "product": "lei-ein-tin-verifier",
+  "generated_at": "2026-12-26T15:28:34+00:00",
+  "deterministic": true,
+  "source": "pure-python-stdlib",
+  "sample_results": {
+    "lei_valid_sample": {
+      "valid": true,
+      "normalized": "5493001KJTIIGC8Y1R12",
+      "lou": "5493",
+      "reserved": "00",
+      "entity_id": "1KJTIIGC8Y1R",
+      "check_digits": "12",
+      "error": null
+    },
+    "lei_invalid_reserved_sample": {
+      "valid": false,
+      "normalized": "HWUPKR0MPOU8FGXBT394",
+      "error": "LEI reserved characters (positions 5-6) must be '00', got 'KR'."
+    },
+    "ein_valid_sample": {
+      "valid": true,
+      "normalized": "12-3456789",
+      "prefix": "12",
+      "serial": "3456789",
+      "error": null
+    },
+    "aba_rtn_valid_sample": {
+      "valid": true,
+      "normalized": "021000021",
+      "fed_prefix": "02",
+      "checksum": 30,
+      "error": null
+    },
+    "eu_vat_de_sample": {
+      "valid": true,
+      "normalized": "DE123456789",
+      "country": "DE",
+      "number": "123456789",
+      "vat_number": "123456789",
+      "error": null
+    },
+    "eu_vat_gr_alias_sample": {
+      "valid": true,
+      "normalized": "EL123456789",
+      "country": "EL",
+      "number": "123456789",
+      "vat_number": "123456789",
+      "error": null
+    },
+    "luhn_sample": {
+      "valid": true,
+      "normalized": "79927398713",
+      "checksum": 70,
+      "error": null
+    }
+  }
+}

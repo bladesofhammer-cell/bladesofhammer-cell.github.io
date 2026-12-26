@@ -1,0 +1,20 @@
+{
+  "product": "robots-llms-audit",
+  "generated_at": "2026-12-26T15:28:34+00:00",
+  "deterministic": true,
+  "source": "dogfooded-on-bladesofhammer-cell.github.io",
+  "sample_results": {
+    "robots_audit": {
+      "score": 100,
+      "issues": []
+    },
+    "llms_audit": {
+      "score": 100,
+      "issues": []
+    },
+    "sitemap_audit": {
+      "score": 100,
+      "issues": []
+    }
+  }
+}

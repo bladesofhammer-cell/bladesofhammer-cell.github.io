@@ -1,0 +1,65 @@
+{
+  "product": "iban-swift-bic-validator",
+  "generated_at": "2026-12-26T15:28:34+00:00",
+  "deterministic": true,
+  "source": "pure-python-stdlib",
+  "supported_countries_count": 19,
+  "sample_results": {
+    "valid_de_iban": {
+      "valid": true,
+      "error": null,
+      "iban": "DE89370400440532013000",
+      "country": "DE",
+      "bban": "370400440532013000"
+    },
+    "valid_gb_iban": {
+      "valid": true,
+      "error": null,
+      "iban": "GB29NWBK60161331926819",
+      "country": "GB",
+      "bban": "NWBK60161331926819"
+    },
+    "invalid_iban_checksum": {
+      "valid": false,
+      "error": "INVALID_CHECKSUM",
+      "iban": "DE89370400440532013001",
+      "country": "DE",
+      "bban": null
+    },
+    "bban_extract_de": "370400440532013000",
+    "valid_payment_pair": {
+      "valid": true,
+      "payer": {
+        "valid": true,
+        "error": null,
+        "iban": "DE89370400440532013000",
+        "country": "DE",
+        "bban": "370400440532013000"
+      },
+      "payee": {
+        "valid": true,
+        "error": null,
+        "iban": "GB29NWBK60161331926819",
+        "country": "GB",
+        "bban": "NWBK60161331926819"
+      }
+    },
+    "invalid_payment_pair_bic_as_iban": {
+      "valid": false,
+      "payer": {
+        "valid": true,
+        "error": null,
+        "iban": "DE89370400440532013000",
+        "country": "DE",
+        "bban": "370400440532013000"
+      },
+      "payee": {
+        "valid": false,
+        "error": "INVALID_FORMAT",
+        "iban": "COBADEFFXXX",
+        "country": null,
+        "bban": null
+      }
+    }
+  }
+}

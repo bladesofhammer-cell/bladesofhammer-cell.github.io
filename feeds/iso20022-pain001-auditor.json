@@ -1,0 +1,44 @@
+{
+  "product": "iso20022-pain001-auditor",
+  "generated_at": "2026-12-26T15:28:34+00:00",
+  "deterministic": true,
+  "source": "pure-python-stdlib",
+  "sample_results": {
+    "pain001_audit": {
+      "valid": true,
+      "discrepancies": [],
+      "transactions": [
+        {
+          "index": 0,
+          "end_to_end_id": "E2E-1",
+          "amount": "100.00",
+          "currency": "EUR",
+          "creditor_iban": "GB29NWBK60161331926819",
+          "creditor_bic": "DEUTDEFFXXX",
+          "discrepancies": []
+        },
+        {
+          "index": 1,
+          "end_to_end_id": "E2E-2",
+          "amount": "50.25",
+          "currency": "EUR",
+          "creditor_iban": "FR7630006000011234567890189",
+          "creditor_bic": "BNPAFRPPXXX",
+          "discrepancies": []
+        }
+      ]
+    },
+    "iban_check": {
+      "valid": true,
+      "code": null
+    },
+    "bic_check": {
+      "valid": true,
+      "code": null
+    },
+    "currency_check": {
+      "valid": true,
+      "code": null
+    }
+  }
+}

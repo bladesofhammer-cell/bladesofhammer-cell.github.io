@@ -33,11 +33,21 @@
    - Glama MCP: https://glama.ai/mcp/servers/bladesofhammer-cell/openapi-to-mcp-converter
    - GitHub: https://github.com/bladesofhammer-cell/openapi-to-mcp-converter
 
-## Benchmark Index & Productized Services
+## Live <100ms Static CDN JSON Feeds (Zero Cold Start, No Auth)
 
-- **Live A2A & MCP Benchmark Index**: https://bladesofhammer-cell.github.io/benchmark/
+- **EDGAR Snapshot & Diff Feed Explorer**: https://bladesofhammer-cell.github.io/edgar/
+  - Snapshot Index JSON: https://bladesofhammer-cell.github.io/edgar/data/index.json
+  - Historical Revisions / Restatements Diff Feed JSON: https://bladesofhammer-cell.github.io/edgar/data/diffs.json
+  - Per-ticker 5-year normalized US-GAAP JSON: `https://bladesofhammer-cell.github.io/edgar/data/<TICKER>.json` (e.g., `AAPL.json`)
+  - Free public sample = 10 flagship tickers. Full API (100-500 tickers / custom webhooks): https://rapidapi.com/bladesofhammercell/api/sec-edgar-xbrl-normalizer or https://bladesofhammer-cell.github.io/services/
+- **Agent Trust Pulse — 6h Ledger (Benchmark Index)**: https://bladesofhammer-cell.github.io/benchmark/
   - Machine-readable dataset: https://bladesofhammer-cell.github.io/benchmark/data.json
-  - Deterministic schema validation, poisoning/Unicode trust checks, and OpenAPI-to-MCP token savings across third-party and honestly labeled first-party targets.
+  - Pulse summary JSON: https://bladesofhammer-cell.github.io/benchmark/pulse_summary.json
+  - Schema / status change log JSON: https://bladesofhammer-cell.github.io/benchmark/changes.json
+  - Deterministic schema validation, poisoning/Unicode trust checks, uptime/p50 latency/drift tracking, and OpenAPI-to-MCP token savings updated every 6h via GitHub Actions.
+
+## Productized Services
+
 - **DFY MCP & A2A v1.0 Services**: https://bladesofhammer-cell.github.io/services/
   - Fixed-fee flat engagements: $99 Readiness Audit (24h), $199 MCP & A2A Launch Kit (24-48h), $349 Full Agent-Ready Bundle (48-72h).
   - Public-spec intake (no secrets/keys): https://github.com/bladesofhammer-cell/bladesofhammer-cell.github.io/issues/new?template=dfy-request.yml

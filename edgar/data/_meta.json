@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-26T14:00:48Z",
+  "source": "SEC EDGAR companyfacts JSON",
+  "ticker_count": 10,
+  "revision_count": 37,
+  "cadence": "weekdays_post_close",
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "GOOGL",
+    "AMZN",
+    "META",
+    "TSLA",
+    "BRK-B",
+    "JPM",
+    "AVGO"
+  ],
+  "schema_version": "1.0.0"
+}

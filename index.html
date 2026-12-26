@@ -92,6 +92,7 @@
       </p>
       <div class="hero-links">
         <a class="btn btn-primary" href="#products">Explore 4 Live Tools</a>
+        <a class="btn" href="edgar/">EDGAR Feed</a>
         <a class="btn" href="benchmark/">Benchmark Index</a>
         <a class="btn" href="services/">DFY Services</a>
         <a class="btn" href="/.well-known/agents.json">A2A Index (<code>agents.json</code>)</a>
@@ -106,6 +107,54 @@
       Note: Hosted demos run on Render's free tier &mdash; the first request after idle wakes in ~12s,
       then responds in ~200ms. Every repo also runs locally as a zero-dependency stdio MCP server.
     </p>
+
+    <section class="methodology-box" aria-label="Live static CDN data feeds" style="margin: 22px 0 18px;">
+      <div class="card-top" style="margin-bottom: 10px;">
+        <span class="pill pill-mcp">&lt;100ms Static CDN</span>
+        <span class="pill pill-dev">No Cold Start</span>
+        <span class="pill pill-v1">Zero Auth</span>
+      </div>
+      <h2>Live &lt;100ms CDN Data Feeds</h2>
+      <p style="margin: 0 0 14px;">
+        Pre-computed static JSON snapshots served directly from GitHub Pages CDN for instant
+        agent ingestion &mdash; no Render wake delay, no API key required.
+      </p>
+      <div class="highlight-strip" style="margin: 0;">
+        <div class="highlight-card">
+          <div class="card-top">
+            <span class="pill pill-fin">EDGAR XBRL</span>
+            <span class="pill pill-v1">5-Year + Diffs</span>
+          </div>
+          <h2>EDGAR Snapshot &amp; Diff Feed</h2>
+          <p>
+            10 flagship US-GAAP tickers with normalized 5-year financials, exact XBRL provenance tags,
+            and SEC-reported revision/restatement diffs.
+          </p>
+          <div class="links">
+            <a href="edgar/">Open Explorer &rarr;</a>
+            <a href="edgar/data/index.json"><code>index.json</code></a>
+            <a href="edgar/data/diffs.json"><code>diffs.json</code></a>
+          </div>
+        </div>
+
+        <div class="highlight-card highlight-green">
+          <div class="card-top">
+            <span class="pill pill-mcp">6h Ledger</span>
+            <span class="pill pill-dev">Agent Trust Pulse</span>
+          </div>
+          <h2>Agent Trust Pulse &mdash; 6h Ledger</h2>
+          <p>
+            Continuous uptime, p50 latency, schema drift tracking, poisoning/Unicode trust checks,
+            and OpenAPI&rarr;MCP token savings updated every 6h via GitHub Actions.
+          </p>
+          <div class="links">
+            <a href="benchmark/">Open Benchmark Index &rarr;</a>
+            <a href="benchmark/pulse_summary.json"><code>pulse_summary.json</code></a>
+            <a href="benchmark/changes.json"><code>changes.json</code></a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="highlight-strip" aria-label="Featured index and services">
       <div class="highlight-card">
@@ -235,6 +284,8 @@
       <p>Point crawlers, registries, or autonomous orchestrators directly at:</p>
       <ul>
         <li><a href="https://bladesofhammer-cell.github.io/.well-known/agents.json"><code>/.well-known/agents.json</code></a> &mdash; unified multi-agent catalog covering all 4 services</li>
+        <li><a href="https://bladesofhammer-cell.github.io/edgar/data/index.json"><code>/edgar/data/index.json</code></a> &amp; <a href="https://bladesofhammer-cell.github.io/edgar/data/diffs.json"><code>/edgar/data/diffs.json</code></a> &mdash; &lt;100ms EDGAR snapshot index &amp; revision diff feed</li>
+        <li><a href="https://bladesofhammer-cell.github.io/benchmark/pulse_summary.json"><code>/benchmark/pulse_summary.json</code></a> &amp; <a href="https://bladesofhammer-cell.github.io/benchmark/changes.json"><code>/benchmark/changes.json</code></a> &mdash; 6h Agent Trust Pulse summary &amp; change log</li>
         <li><a href="https://bladesofhammer-cell.github.io/llms.txt"><code>/llms.txt</code></a> &mdash; concise LLM &amp; coding-assistant index</li>
         <li><a href="https://bladesofhammer-cell.github.io/sitemap.xml"><code>/sitemap.xml</code></a> &mdash; search engine sitemap</li>
       </ul>

@@ -8,11 +8,76 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://bladesofhammer-cell.github.io/benchmark/">
   <link rel="alternate" type="application/json" href="./data.json" title="Benchmark Index JSON">
+  <link rel="alternate" type="application/json" href="./pulse_summary.json" title="Agent Trust Pulse Summary JSON">
+  <link rel="alternate" type="application/json" href="./changes.json" title="Agent Trust Pulse Changes JSON">
   <meta property="og:title" content="A2A &amp; MCP Benchmark Index">
   <meta property="og:description" content="Zero-LLM deterministic schema validation, trust scanning, and OpenAPI-to-MCP token savings across public and first-party targets.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bladesofhammer-cell.github.io/benchmark/">
   <link rel="stylesheet" href="../styles.css">
+  <style>
+    .pulse-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 0 14px 8px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge-row .badge,
+    .badge-row .pulse-badge {
+      margin: 0;
+    }
+    .changes-section {
+      margin: 26px 0;
+    }
+    .changes-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .changes-head h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .changes-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .changes-empty {
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .history-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .history-link:hover { text-decoration: underline; }
+    .pill-stable {
+      color: #6ee7b7;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+  </style>
 </head>
 <body>
   <nav class="site-nav" aria-label="Primary">
@@ -20,6 +85,7 @@
       <a class="brand" href="../">bladesofhammer-cell</a>
       <div class="nav-links">
         <a href="../">Tools</a>
+        <a href="../edgar/">EDGAR Feed</a>
         <a class="active" href="./">Benchmark Index</a>
         <a href="../services/">DFY Services</a>
         <a href="https://github.com/bladesofhammer-cell/bladesofhammer-cell.github.io">GitHub</a>
@@ -29,7 +95,10 @@
 
   <header class="hero">
     <div class="container">
-      <div class="badge">Live Deterministic Audit &bull; Zero-LLM Grading</div>
+      <div class="badge-row">
+        <div class="badge">Live Deterministic Audit &bull; Zero-LLM Grading</div>
+        <div class="pulse-badge">Updated every 6h via GitHub Actions</div>
+      </div>
       <h1>A2A &amp; MCP Safety &amp; Readiness Index</h1>
       <p class="subtitle">
         Automated checks across public A2A Agent Cards and OpenAPI specs using our open-source
@@ -39,6 +108,8 @@
       <div class="hero-links">
         <a class="btn btn-primary" href="../services/">Upgrade Your API to Grade A</a>
         <a class="btn" href="./data.json">Raw <code>data.json</code></a>
+        <a class="btn" href="./pulse_summary.json"><code>pulse_summary.json</code></a>
+        <a class="btn" href="./changes.json"><code>changes.json</code></a>
         <a class="btn" href="#methodology">Methodology</a>
       </div>
     </div>
@@ -108,14 +179,29 @@
               <th class="sortable num" data-sort="token_savings_pct">Token Savings %<span class="sort-ind">&#9650;&#9660;</span></th>
               <th class="sortable" data-sort="grade">Grade<span class="sort-ind">&#9650;&#9660;</span></th>
               <th class="sortable num" data-sort="latency_ms">Latency<span class="sort-ind">&#9650;&#9660;</span></th>
+              <th class="sortable num" data-sort="uptime_pct">Uptime %<span class="sort-ind">&#9650;&#9660;</span></th>
+              <th class="sortable num" data-sort="checks_count">Checks<span class="sort-ind">&#9650;&#9660;</span></th>
+              <th class="sortable num" data-sort="p50_latency_ms">p50<span class="sort-ind">&#9650;&#9660;</span></th>
+              <th class="sortable" data-sort="drift_detected">Drift<span class="sort-ind">&#9650;&#9660;</span></th>
+              <th>History</th>
             </tr>
           </thead>
           <tbody id="bench-tbody">
             <tr>
-              <td colspan="8" class="table-state">Loading live benchmark data from <code>./data.json</code>&hellip;</td>
+              <td colspan="13" class="table-state">Loading live benchmark data from <code>./data.json</code>&hellip;</td>
             </tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section class="changes-section" id="recent-changes" aria-label="Recent schema and status changes">
+      <div class="changes-head">
+        <h2>Recent Schema / Status Changes</h2>
+        <span class="changes-meta" id="changes-meta">Loading <code>./changes.json</code>&hellip;</span>
+      </div>
+      <div id="changes-container">
+        <div class="changes-empty">Checking <code>./changes.json</code>&hellip;</div>
       </div>
     </section>
 
@@ -148,7 +234,13 @@
 
   <footer>
     <div class="container">
-      <p>MIT Licensed &bull; Data from <a href="./data.json"><code>./data.json</code></a> &bull; Built by <a href="https://github.com/bladesofhammer-cell">bladesofhammer-cell</a></p>
+      <p>
+        MIT Licensed &bull; Data from
+        <a href="./data.json"><code>./data.json</code></a>,
+        <a href="./pulse_summary.json"><code>./pulse_summary.json</code></a> &amp;
+        <a href="./changes.json"><code>./changes.json</code></a> &bull;
+        Built by <a href="https://github.com/bladesofhammer-cell">bladesofhammer-cell</a>
+      </p>
     </div>
   </footer>
 
@@ -185,6 +277,21 @@
         try {
           const u = new URL(raw);
           return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+        } catch {
+          return '';
+        }
+      }
+
+      function safeHistoryUrl(raw) {
+        if (!raw || typeof raw !== 'string') return '';
+        const s = raw.trim();
+        if (s.startsWith('./') || s.startsWith('history/')) {
+          if (s.includes('..') || s.includes('\\') || s.startsWith('//')) return '';
+          return /^[A-Za-z0-9._/-]+$/.test(s) ? s : '';
+        }
+        try {
+          const u = new URL(s);
+          return u.protocol === 'https:' ? u.href : '';
         } catch {
           return '';
         }
@@ -252,6 +359,11 @@
         const firstParty = detectFirstParty(raw, url);
         const category = raw.category || '';
         const note = raw.error || raw.note || raw.reason || '';
+        const uptimePct = numOrNull(raw.uptime_pct);
+        const checksCount = numOrNull(raw.checks_count);
+        const p50LatencyMs = numOrNull(raw.p50_latency_ms);
+        const driftDetected = typeof raw.drift_detected === 'boolean' ? raw.drift_detected : null;
+        const historyUrl = safeHistoryUrl(raw.history_url);
 
         return {
           name: String(raw.name || raw.title || raw.id || hostOf(url) || 'Unnamed Target'),
@@ -268,6 +380,11 @@
           tokenSavingsPct,
           grade,
           latencyMs,
+          uptimePct,
+          checksCount,
+          p50LatencyMs,
+          driftDetected,
+          historyUrl,
           note: note ? String(note) : ''
         };
       }
@@ -340,10 +457,18 @@
             vb = GRADE_ORDER[b.grade] ?? -1;
             return (va - vb) * dir;
           }
-          if (key === 'schema_score' || key === 'trust_score' || key === 'token_savings_pct' || key === 'latency_ms') {
+          if (key === 'drift_detected') {
+            va = a.driftDetected === true ? 2 : (a.driftDetected === false ? 1 : -1);
+            vb = b.driftDetected === true ? 2 : (b.driftDetected === false ? 1 : -1);
+            return (va - vb) * dir;
+          }
+          if (key === 'schema_score' || key === 'trust_score' || key === 'token_savings_pct' || key === 'latency_ms' || key === 'uptime_pct' || key === 'checks_count' || key === 'p50_latency_ms') {
             const prop = key === 'schema_score' ? 'schemaScore'
               : key === 'trust_score' ? 'trustScore'
               : key === 'token_savings_pct' ? 'tokenSavingsPct'
+              : key === 'uptime_pct' ? 'uptimePct'
+              : key === 'checks_count' ? 'checksCount'
+              : key === 'p50_latency_ms' ? 'p50LatencyMs'
               : 'latencyMs';
             va = a[prop];
             vb = b[prop];
@@ -382,12 +507,12 @@
         });
 
         if (!total) {
-          tbody.innerHTML = '<tr><td colspan="8" class="table-state">No benchmark entries found in <code>./data.json</code> yet.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="13" class="table-state">No benchmark entries found in <code>./data.json</code> yet.</td></tr>';
           return;
         }
 
         if (!list.length) {
-          tbody.innerHTML = '<tr><td colspan="8" class="table-state">No targets match the current filter.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="13" class="table-state">No targets match the current filter.</td></tr>';
           return;
         }
 
@@ -426,6 +551,28 @@
             ? `${Math.round(r.latencyMs)} ms`
             : '<span class="muted-dash">&mdash;</span>';
 
+          const uptimeHtml = r.uptimePct !== null
+            ? `${escapeHtml(Number.isInteger(r.uptimePct) ? String(r.uptimePct) : r.uptimePct.toFixed(1))}%`
+            : '<span class="muted-dash">&mdash;</span>';
+
+          const checksHtml = r.checksCount !== null
+            ? escapeHtml(String(Math.round(r.checksCount)))
+            : '<span class="muted-dash">&mdash;</span>';
+
+          const p50Html = r.p50LatencyMs !== null
+            ? `${Math.round(r.p50LatencyMs)} ms`
+            : '<span class="muted-dash">&mdash;</span>';
+
+          const driftHtml = r.driftDetected === true
+            ? '<span class="pill pill-warn">Drift</span>'
+            : (r.driftDetected === false
+                ? '<span class="pill pill-stable">Stable</span>'
+                : '<span class="muted-dash">&mdash;</span>');
+
+          const historyHtml = r.historyUrl
+            ? `<a class="history-link" href="${escapeHtml(r.historyUrl)}" target="_blank" rel="noopener noreferrer">JSON</a>`
+            : '<span class="muted-dash">&mdash;</span>';
+
           return `
             <tr>
               <td>
@@ -441,6 +588,11 @@
               <td class="num">${fmtNum(r.tokenSavingsPct, '%')}</td>
               <td>${gradeHtml}</td>
               <td class="num">${latencyHtml}</td>
+              <td class="num">${uptimeHtml}</td>
+              <td class="num">${checksHtml}</td>
+              <td class="num">${p50Html}</td>
+              <td>${driftHtml}</td>
+              <td>${historyHtml}</td>
             </tr>
           `;
         }).join('');
@@ -467,7 +619,7 @@
             state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
           } else {
             state.sortKey = key;
-            state.sortDir = (key === 'name' || key === 'kind' || key === 'card_version' || key === 'latency_ms') ? 'asc' : 'desc';
+            state.sortDir = (key === 'name' || key === 'kind' || key === 'card_version' || key === 'latency_ms' || key === 'p50_latency_ms') ? 'asc' : 'desc';
           }
           renderTable();
         });
@@ -495,7 +647,79 @@
           document.getElementById('kpi-total-sub').textContent = 'Dataset unavailable';
           document.getElementById('table-count').textContent = 'Could not load ./data.json';
           document.getElementById('bench-tbody').innerHTML =
-            `<tr><td colspan="8" class="table-state">Unable to load <code>./data.json</code> (${escapeHtml(err.message)}). If opening this file directly from disk, serve it over HTTP or view the live index on GitHub Pages.</td></tr>`;
+            `<tr><td colspan="13" class="table-state">Unable to load <code>./data.json</code> (${escapeHtml(err.message)}). If opening this file directly from disk, serve it over HTTP or view the live index on GitHub Pages.</td></tr>`;
+        });
+
+      function renderChanges(data) {
+        const metaEl = document.getElementById('changes-meta');
+        const container = document.getElementById('changes-container');
+        const list = Array.isArray(data)
+          ? data
+          : (data && Array.isArray(data.changes)
+              ? data.changes
+              : (data && Array.isArray(data.events) ? data.events : []));
+
+        const updated = !Array.isArray(data) && data && (data.generated_at || data.updated_at || data.last_checked_at);
+        if (updated) {
+          metaEl.textContent = `Last checked: ${String(updated)}`;
+        } else {
+          metaEl.textContent = `${list.length} change${list.length === 1 ? '' : 's'} recorded`;
+        }
+
+        if (!list.length) {
+          container.innerHTML = '<div class="changes-empty">No changes detected yet &mdash; baseline recorded. Next automated check runs in 6h.</div>';
+          return;
+        }
+
+        const rowsHtml = list.map((ch) => {
+          const item = (ch && typeof ch === 'object') ? ch : {};
+          const ts = item.detected_at || item.timestamp || item.at || '\u2014';
+          const target = item.name || item.target || item.id || '\u2014';
+          const type = item.change_type || item.type || item.field || 'change';
+          const detail = item.summary || item.message || item.details
+            || ((item.old_value !== undefined || item.new_value !== undefined)
+                ? `${String(item.old_value ?? '\u2014')} \u2192 ${String(item.new_value ?? '\u2014')}`
+                : '\u2014');
+          const pillCls = String(type).toLowerCase().includes('down') || String(type).toLowerCase().includes('drift')
+            ? 'pill-warn'
+            : 'pill-dev';
+          return `
+            <tr>
+              <td>${escapeHtml(String(ts))}</td>
+              <td><strong>${escapeHtml(String(target))}</strong></td>
+              <td><span class="pill ${pillCls}">${escapeHtml(String(type))}</span></td>
+              <td>${escapeHtml(String(detail))}</td>
+            </tr>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Target</th>
+                  <th>Change</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      fetch('./changes.json', { cache: 'no-store' })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then(renderChanges)
+        .catch(() => {
+          document.getElementById('changes-meta').textContent = 'Awaiting first ledger run';
+          document.getElementById('changes-container').innerHTML =
+            '<div class="changes-empty">No changes detected yet &mdash; baseline recorded. Next automated check runs in 6h.</div>';
         });
     })();
   </script>

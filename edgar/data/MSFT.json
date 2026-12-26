@@ -1,0 +1,734 @@
+{
+  "symbol": "MSFT",
+  "name": "Microsoft Corp.",
+  "entity_name_sec": "MICROSOFT CORP",
+  "cik": "0000789019",
+  "tier": "free_sample",
+  "generated_at": "2026-12-26T14:00:48Z",
+  "source": "SEC EDGAR companyfacts JSON",
+  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+  "periods": [
+    {
+      "fy": 2026,
+      "end": "2026-06-30",
+      "metrics": {
+        "revenue": {
+          "val": 331839000000,
+          "unit": "USD",
+          "end": "2026-06-30",
+          "fy": 2026,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "gross_profit": {
+          "val": 225465000000,
+          "unit": "USD",
+          "end": "2026-06-30",
+          "fy": 2026,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "GrossProfit"
+        },
+        "operating_income": {
+          "val": 155237000000,
+          "unit": "USD",
+          "end": "2026-06-30",
+          "fy": 2026,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "OperatingIncomeLoss"
+        },
+        "net_income": {
+          "val": 133749000000,
+          "unit": "USD",
+          "end": "2026-06-30",
+          "fy": 2026,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "NetIncomeLoss"
+        },
+        "diluted_eps": {
+          "val": 17.95,
+          "unit": "USD/shares",
+          "end": "2026-06-30",
+          "fy": 2026,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "EarningsPerShareDiluted"
+        },
+        "total_assets": {
+          "val": 758376000000,
+          "unit": "USD",
+          "end": "2026-06-30",
+          "fy": 2026,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "Assets"
+        },
+        "total_liabilities": {
+          "val": 315989000000,
+          "unit": "USD",
+          "end": "2026-06-30",
+          "fy": 2026,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "Liabilities"
+        },
+        "stockholders_equity": {
+          "val": 442387000000,
+          "unit": "USD",
+          "end": "2026-06-30",
+          "fy": 2026,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "StockholdersEquity"
+        },
+        "cash_and_equivalents": {
+          "val": 20935000000,
+          "unit": "USD",
+          "end": "2026-06-30",
+          "fy": 2026,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "CashAndCashEquivalentsAtCarryingValue"
+        },
+        "operating_cash_flow": {
+          "val": 182935000000,
+          "unit": "USD",
+          "end": "2026-06-30",
+          "fy": 2026,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "NetCashProvidedByUsedInOperatingActivities"
+        },
+        "capex": {
+          "val": 115948000000,
+          "unit": "USD",
+          "end": "2026-06-30",
+          "fy": 2026,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        },
+        "free_cash_flow": {
+          "val": 66987000000,
+          "unit": "USD",
+          "end": "2026-06-30",
+          "fy": 2026,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "computed:operating_cash_flow-abs(capex)"
+        }
+      },
+      "yoy_pct": {
+        "revenue": 17.79,
+        "gross_profit": 16.28,
+        "operating_income": 20.78,
+        "net_income": 31.34,
+        "diluted_eps": 31.6,
+        "total_assets": 22.52,
+        "total_liabilities": 14.69,
+        "stockholders_equity": 28.8,
+        "cash_and_equivalents": -30.78,
+        "operating_cash_flow": 34.35,
+        "capex": 79.62,
+        "free_cash_flow": -6.46
+      },
+      "margins": {
+        "operating_margin_pct": 46.78,
+        "net_margin_pct": 40.31
+      }
+    },
+    {
+      "fy": 2025,
+      "end": "2025-06-30",
+      "metrics": {
+        "revenue": {
+          "val": 281724000000,
+          "unit": "USD",
+          "end": "2025-06-30",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "gross_profit": {
+          "val": 193893000000,
+          "unit": "USD",
+          "end": "2025-06-30",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "GrossProfit"
+        },
+        "operating_income": {
+          "val": 128528000000,
+          "unit": "USD",
+          "end": "2025-06-30",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "OperatingIncomeLoss"
+        },
+        "net_income": {
+          "val": 101832000000,
+          "unit": "USD",
+          "end": "2025-06-30",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "NetIncomeLoss"
+        },
+        "diluted_eps": {
+          "val": 13.64,
+          "unit": "USD/shares",
+          "end": "2025-06-30",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "EarningsPerShareDiluted"
+        },
+        "total_assets": {
+          "val": 619003000000,
+          "unit": "USD",
+          "end": "2025-06-30",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "Assets"
+        },
+        "total_liabilities": {
+          "val": 275524000000,
+          "unit": "USD",
+          "end": "2025-06-30",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "Liabilities"
+        },
+        "stockholders_equity": {
+          "val": 343479000000,
+          "unit": "USD",
+          "end": "2025-06-30",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "StockholdersEquity"
+        },
+        "cash_and_equivalents": {
+          "val": 30242000000,
+          "unit": "USD",
+          "end": "2025-06-30",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "CashAndCashEquivalentsAtCarryingValue"
+        },
+        "operating_cash_flow": {
+          "val": 136162000000,
+          "unit": "USD",
+          "end": "2025-06-30",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "NetCashProvidedByUsedInOperatingActivities"
+        },
+        "capex": {
+          "val": 64551000000,
+          "unit": "USD",
+          "end": "2025-06-30",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        },
+        "free_cash_flow": {
+          "val": 71611000000,
+          "unit": "USD",
+          "end": "2025-06-30",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "computed:operating_cash_flow-abs(capex)"
+        }
+      },
+      "yoy_pct": {
+        "revenue": 14.93,
+        "gross_profit": 13.38,
+        "operating_income": 17.45,
+        "net_income": 15.54,
+        "diluted_eps": 15.59,
+        "total_assets": 20.86,
+        "total_liabilities": 13.07,
+        "stockholders_equity": 27.94,
+        "cash_and_equivalents": 65.12,
+        "operating_cash_flow": 14.86,
+        "capex": 45.13,
+        "free_cash_flow": -3.32
+      },
+      "margins": {
+        "operating_margin_pct": 45.62,
+        "net_margin_pct": 36.15
+      }
+    },
+    {
+      "fy": 2024,
+      "end": "2024-06-30",
+      "metrics": {
+        "revenue": {
+          "val": 245122000000,
+          "unit": "USD",
+          "end": "2024-06-30",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "gross_profit": {
+          "val": 171008000000,
+          "unit": "USD",
+          "end": "2024-06-30",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "GrossProfit"
+        },
+        "operating_income": {
+          "val": 109433000000,
+          "unit": "USD",
+          "end": "2024-06-30",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "OperatingIncomeLoss"
+        },
+        "net_income": {
+          "val": 88136000000,
+          "unit": "USD",
+          "end": "2024-06-30",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "NetIncomeLoss"
+        },
+        "diluted_eps": {
+          "val": 11.8,
+          "unit": "USD/shares",
+          "end": "2024-06-30",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "EarningsPerShareDiluted"
+        },
+        "total_assets": {
+          "val": 512163000000,
+          "unit": "USD",
+          "end": "2024-06-30",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "accn": "0000950170-25-100235",
+          "tag": "Assets"
+        },
+        "total_liabilities": {
+          "val": 243686000000,
+          "unit": "USD",
+          "end": "2024-06-30",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "accn": "0000950170-25-100235",
+          "tag": "Liabilities"
+        },
+        "stockholders_equity": {
+          "val": 268477000000,
+          "unit": "USD",
+          "end": "2024-06-30",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "StockholdersEquity"
+        },
+        "cash_and_equivalents": {
+          "val": 18315000000,
+          "unit": "USD",
+          "end": "2024-06-30",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "accn": "0000950170-25-100235",
+          "tag": "CashAndCashEquivalentsAtCarryingValue"
+        },
+        "operating_cash_flow": {
+          "val": 118548000000,
+          "unit": "USD",
+          "end": "2024-06-30",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "NetCashProvidedByUsedInOperatingActivities"
+        },
+        "capex": {
+          "val": 44477000000,
+          "unit": "USD",
+          "end": "2024-06-30",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        },
+        "free_cash_flow": {
+          "val": 74071000000,
+          "unit": "USD",
+          "end": "2024-06-30",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accn": "0001193125-26-323660",
+          "tag": "computed:operating_cash_flow-abs(capex)"
+        }
+      },
+      "yoy_pct": {
+        "revenue": 15.67,
+        "gross_profit": 17.09,
+        "operating_income": 23.62,
+        "net_income": 21.8,
+        "diluted_eps": 21.9,
+        "total_assets": 24.32,
+        "total_liabilities": 18.44,
+        "stockholders_equity": 30.19,
+        "cash_and_equivalents": -47.23,
+        "operating_cash_flow": 35.36,
+        "capex": 58.24,
+        "free_cash_flow": 24.54
+      },
+      "margins": {
+        "operating_margin_pct": 44.64,
+        "net_margin_pct": 35.96
+      }
+    },
+    {
+      "fy": 2023,
+      "end": "2023-06-30",
+      "metrics": {
+        "revenue": {
+          "val": 211915000000,
+          "unit": "USD",
+          "end": "2023-06-30",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "accn": "0000950170-25-100235",
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "gross_profit": {
+          "val": 146052000000,
+          "unit": "USD",
+          "end": "2023-06-30",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "accn": "0000950170-25-100235",
+          "tag": "GrossProfit"
+        },
+        "operating_income": {
+          "val": 88523000000,
+          "unit": "USD",
+          "end": "2023-06-30",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "accn": "0000950170-25-100235",
+          "tag": "OperatingIncomeLoss"
+        },
+        "net_income": {
+          "val": 72361000000,
+          "unit": "USD",
+          "end": "2023-06-30",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "accn": "0000950170-25-100235",
+          "tag": "NetIncomeLoss"
+        },
+        "diluted_eps": {
+          "val": 9.68,
+          "unit": "USD/shares",
+          "end": "2023-06-30",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "accn": "0000950170-25-100235",
+          "tag": "EarningsPerShareDiluted"
+        },
+        "total_assets": {
+          "val": 411976000000,
+          "unit": "USD",
+          "end": "2023-06-30",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "accn": "0000950170-24-087843",
+          "tag": "Assets"
+        },
+        "total_liabilities": {
+          "val": 205753000000,
+          "unit": "USD",
+          "end": "2023-06-30",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "accn": "0000950170-24-087843",
+          "tag": "Liabilities"
+        },
+        "stockholders_equity": {
+          "val": 206223000000,
+          "unit": "USD",
+          "end": "2023-06-30",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "accn": "0000950170-25-100235",
+          "tag": "StockholdersEquity"
+        },
+        "cash_and_equivalents": {
+          "val": 34704000000,
+          "unit": "USD",
+          "end": "2023-06-30",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "accn": "0000950170-24-087843",
+          "tag": "CashAndCashEquivalentsAtCarryingValue"
+        },
+        "operating_cash_flow": {
+          "val": 87582000000,
+          "unit": "USD",
+          "end": "2023-06-30",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "accn": "0000950170-25-100235",
+          "tag": "NetCashProvidedByUsedInOperatingActivities"
+        },
+        "capex": {
+          "val": 28107000000,
+          "unit": "USD",
+          "end": "2023-06-30",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "accn": "0000950170-25-100235",
+          "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        },
+        "free_cash_flow": {
+          "val": 59475000000,
+          "unit": "USD",
+          "end": "2023-06-30",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "accn": "0000950170-25-100235",
+          "tag": "computed:operating_cash_flow-abs(capex)"
+        }
+      },
+      "yoy_pct": {
+        "revenue": 6.88,
+        "gross_profit": 7.69,
+        "operating_income": 6.16,
+        "net_income": -0.52,
+        "diluted_eps": 0.31,
+        "total_assets": 12.92,
+        "total_liabilities": 3.76,
+        "stockholders_equity": 23.83,
+        "cash_and_equivalents": 149.11,
+        "operating_cash_flow": -1.63,
+        "capex": 17.67,
+        "free_cash_flow": -8.71
+      },
+      "margins": {
+        "operating_margin_pct": 41.77,
+        "net_margin_pct": 34.15
+      }
+    },
+    {
+      "fy": 2022,
+      "end": "2022-06-30",
+      "metrics": {
+        "revenue": {
+          "val": 198270000000,
+          "unit": "USD",
+          "end": "2022-06-30",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "accn": "0000950170-24-087843",
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "gross_profit": {
+          "val": 135620000000,
+          "unit": "USD",
+          "end": "2022-06-30",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "accn": "0000950170-24-087843",
+          "tag": "GrossProfit"
+        },
+        "operating_income": {
+          "val": 83383000000,
+          "unit": "USD",
+          "end": "2022-06-30",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "accn": "0000950170-24-087843",
+          "tag": "OperatingIncomeLoss"
+        },
+        "net_income": {
+          "val": 72738000000,
+          "unit": "USD",
+          "end": "2022-06-30",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "accn": "0000950170-24-087843",
+          "tag": "NetIncomeLoss"
+        },
+        "diluted_eps": {
+          "val": 9.65,
+          "unit": "USD/shares",
+          "end": "2022-06-30",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "accn": "0000950170-24-087843",
+          "tag": "EarningsPerShareDiluted"
+        },
+        "total_assets": {
+          "val": 364840000000,
+          "unit": "USD",
+          "end": "2022-06-30",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2023-07-27",
+          "accn": "0000950170-23-035122",
+          "tag": "Assets"
+        },
+        "total_liabilities": {
+          "val": 198298000000,
+          "unit": "USD",
+          "end": "2022-06-30",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2023-07-27",
+          "accn": "0000950170-23-035122",
+          "tag": "Liabilities"
+        },
+        "stockholders_equity": {
+          "val": 166542000000,
+          "unit": "USD",
+          "end": "2022-06-30",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "accn": "0000950170-24-087843",
+          "tag": "StockholdersEquity"
+        },
+        "cash_and_equivalents": {
+          "val": 13931000000,
+          "unit": "USD",
+          "end": "2022-06-30",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2023-07-27",
+          "accn": "0000950170-23-035122",
+          "tag": "CashAndCashEquivalentsAtCarryingValue"
+        },
+        "operating_cash_flow": {
+          "val": 89035000000,
+          "unit": "USD",
+          "end": "2022-06-30",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "accn": "0000950170-24-087843",
+          "tag": "NetCashProvidedByUsedInOperatingActivities"
+        },
+        "capex": {
+          "val": 23886000000,
+          "unit": "USD",
+          "end": "2022-06-30",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "accn": "0000950170-24-087843",
+          "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        },
+        "free_cash_flow": {
+          "val": 65149000000,
+          "unit": "USD",
+          "end": "2022-06-30",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "accn": "0000950170-24-087843",
+          "tag": "computed:operating_cash_flow-abs(capex)"
+        }
+      },
+      "yoy_pct": {
+        "revenue": 17.96,
+        "gross_profit": 17.06,
+        "operating_income": 19.26,
+        "net_income": 18.72,
+        "diluted_eps": 19.88,
+        "total_assets": 9.31,
+        "total_liabilities": 3.39,
+        "stockholders_equity": 17.29,
+        "cash_and_equivalents": -2.06,
+        "operating_cash_flow": 16.02,
+        "capex": 15.83,
+        "free_cash_flow": 16.09
+      },
+      "margins": {
+        "operating_margin_pct": 42.06,
+        "net_margin_pct": 36.69
+      }
+    }
+  ],
+  "revision_count": 0,
+  "revisions": []
+}

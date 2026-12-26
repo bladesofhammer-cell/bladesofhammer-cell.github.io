@@ -1,0 +1,45 @@
+name: Agent Trust Pulse
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trust-pulse
+  cancel-in-progress: false
+
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyYAML
+        run: python -m pip install --no-cache-dir pyyaml
+
+      - name: Run Agent Trust Pulse audit
+        run: python scripts/trust_pulse.py
+
+      - name: Commit and push updated ledger
+        run: |
+          if [ -z "$(git status --porcelain benchmark/)" ]; then
+            echo "No changes in benchmark/."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add benchmark/data.json benchmark/pulse_summary.json benchmark/changes.json benchmark/report.md benchmark/history/
+          git commit -m "chore(pulse): update Agent Trust Pulse ledger [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME:-main}"
+          git push

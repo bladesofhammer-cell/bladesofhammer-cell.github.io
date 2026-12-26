@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDGAR Snapshot &amp; Diff Feed — Bladesofhammer AI Tools</title>
+  <meta name="description" content="Zero-cold-start (&lt;100ms) static CDN JSON snapshots of normalized SEC EDGAR US-GAAP financials, 5-year history, XBRL provenance tags, and restatement/revision diff feed.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bladesofhammer-cell.github.io/edgar/">
+  <link rel="alternate" type="application/json" href="./data/index.json" title="EDGAR Snapshot Index JSON">
+  <link rel="alternate" type="application/json" href="./data/diffs.json" title="EDGAR Revisions Diff Feed JSON">
+  <meta property="og:title" content="EDGAR Snapshot &amp; Diff Feed — &lt;100ms Static JSON">
+  <meta property="og:description" content="Browse 5-year normalized US-GAAP financials, exact XBRL filing provenance, and SEC-reported revision/restatement diffs over static GitHub Pages CDN.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bladesofhammer-cell.github.io/edgar/">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .edgar-picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 14px;
+    }
+    .ticker-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ticker-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-width: 190px;
+      cursor: pointer;
+    }
+    .ticker-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .company-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(260px, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+    .company-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+    .company-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .company-meta strong { color: var(--text); font-weight: 600; }
+    .pos { color: var(--green); }
+    .neg { color: #fca5a5; }
+    .fy-row { cursor: pointer; }
+    .fy-row.selected-row { background: rgba(96, 165, 250, 0.12); }
+    .fy-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .provenance-box {
+      margin: 18px 0 28px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .provenance-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .provenance-head h3 { margin: 0; font-size: 17px; }
+    .prov-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .prov-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .prov-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .prov-tag {
+      color: var(--accent-hover);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-word;
+      font-size: 12px;
+    }
+    .prov-sub {
+      color: var(--muted);
+      margin-top: 4px;
+      font-size: 11.5px;
+    }
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 30px 0 12px;
+    }
+    .section-head-row h2 { margin: 0; font-size: 22px; }
+    .section-head-row p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .diff-val-change {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .diff-arrow { color: var(--muted); margin: 0 5px; }
+    .snippet-head button:focus-visible {
+      outline: 2px solid var(--accent);
+    }
+    @media (max-width: 820px) {
+      .company-header { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <div class="container site-nav-inner">
+      <a class="brand" href="../">bladesofhammer-cell</a>
+      <div class="nav-links">
+        <a href="../">Tools</a>
+        <a class="active" href="./">EDGAR Feed</a>
+        <a href="../benchmark/">Benchmark Index</a>
+        <a href="../services/">DFY Services</a>
+        <a href="https://github.com/bladesofhammer-cell/bladesofhammer-cell.github.io">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge">&lt;100ms Static CDN JSON &bull; Zero Cold Start &bull; US-GAAP XBRL</div>
+      <h1>EDGAR Snapshot &amp; Diff Feed</h1>
+      <p class="subtitle">
+        Pre-normalized SEC EDGAR financial snapshots served straight from GitHub Pages CDN.
+        Inspect 5-year US-GAAP metrics, verify exact XBRL tag provenance, and track historical
+        SEC-reported revisions and restatements &mdash; no API key required for the public sample.
+      </p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="#explorer">Explore Tickers</a>
+        <a class="btn" href="#diff-feed">Revision Diff Feed</a>
+        <a class="btn" href="./data/index.json">Raw <code>index.json</code></a>
+        <a class="btn" href="./data/diffs.json">Raw <code>diffs.json</code></a>
+        <a class="btn" href="https://rapidapi.com/bladesofhammercell/api/sec-edgar-xbrl-normalizer" target="_blank" rel="noopener noreferrer">RapidAPI (Full API)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="EDGAR feed summary metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Tickers Cached</div>
+        <div class="kpi-value" id="kpi-tickers">&mdash;</div>
+        <div class="kpi-sub" id="kpi-tickers-sub">Loading <code>index.json</code>&hellip;</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Latest Run</div>
+        <div class="kpi-value" id="kpi-updated" style="font-size: 20px; line-height: 1.35;">&mdash;</div>
+        <div class="kpi-sub" id="kpi-updated-sub">Automated snapshot UTC</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Revisions / Restatements</div>
+        <div class="kpi-value" id="kpi-diffs">&mdash;</div>
+        <div class="kpi-sub" id="kpi-diffs-sub">Loading <code>diffs.json</code>&hellip;</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">CDN Speed</div>
+        <div class="kpi-value">&lt;100ms</div>
+        <div class="kpi-sub">static JSON, no cold start</div>
+      </div>
+    </section>
+
+    <section id="explorer" aria-label="Ticker financial snapshot explorer">
+      <div class="edgar-picker-row">
+        <div class="ticker-pills" id="ticker-pills" role="group" aria-label="Select ticker symbol">
+          <span style="color: var(--muted); font-size: 13.5px;">Loading cached tickers&hellip;</span>
+        </div>
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted);">
+          <span>Ticker:</span>
+          <select id="ticker-select" class="ticker-select" aria-label="Ticker dropdown" disabled>
+            <option value="">Loading&hellip;</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="company-header" id="company-header">
+        <div>
+          <h2 class="company-title" id="company-name">Loading snapshot&hellip;</h2>
+          <div class="company-meta" id="company-meta">
+            <span>Fetching <code>./data/index.json</code></span>
+          </div>
+        </div>
+        <div class="snippet">
+          <div class="snippet-head">
+            <span>CDN Endpoint (no cold start)</span>
+            <button type="button" id="copy-curl-btn">Copy</button>
+          </div>
+          <pre><code id="curl-snippet">curl -s "https://bladesofhammer-cell.github.io/edgar/data/AAPL.json"</code></pre>
+        </div>
+      </div>
+
+      <div class="table-meta">
+        <span id="snapshot-status">Loading 5-year table&hellip;</span>
+        <span>Click any fiscal year row to inspect XBRL provenance tags below.</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="bench-table" id="edgar-table">
+          <thead>
+            <tr>
+              <th>FY</th>
+              <th class="num">Revenue</th>
+              <th class="num">YoY %</th>
+              <th class="num">Operating Income</th>
+              <th class="num">Net Income</th>
+              <th class="num">FCF</th>
+              <th class="num">Diluted EPS</th>
+              <th class="num">Net Margin %</th>
+              <th>Filed</th>
+            </tr>
+          </thead>
+          <tbody id="edgar-tbody">
+            <tr>
+              <td colspan="9" class="table-state">Loading normalized EDGAR snapshot&hellip;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="provenance-box" id="provenance-box" aria-live="polite">
+        <div class="provenance-head">
+          <h3 id="provenance-title">XBRL Provenance Tags</h3>
+          <span class="pill" id="provenance-badge">Select a row</span>
+        </div>
+        <div id="provenance-content" style="color: var(--muted); font-size: 13.5px;">
+          Waiting for ticker snapshot data&hellip;
+        </div>
+      </div>
+    </section>
+
+    <section id="diff-feed" aria-label="Historical revisions and restatements diff feed">
+      <div class="section-head-row">
+        <div>
+          <h2>Historical Revisions &amp; Restatements Diff Feed</h2>
+          <p>Real SEC-reported revisions detected across filings and snapshot runs via <code>./data/diffs.json</code>.</p>
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter diff feed">
+          <button type="button" class="filter-pill active" id="diff-filter-all" data-diff-filter="all">All Tickers</button>
+          <button type="button" class="filter-pill" id="diff-filter-selected" data-diff-filter="selected">Selected Ticker</button>
+        </div>
+      </div>
+
+      <div class="table-meta">
+        <span id="diff-count">Loading <code>./data/diffs.json</code>&hellip;</span>
+        <span id="diff-updated"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="bench-table" id="diff-table">
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>FY</th>
+              <th>Metric</th>
+              <th>Change (Prior &rarr; Revised)</th>
+              <th class="num">Delta %</th>
+              <th>XBRL Tag</th>
+              <th>Type</th>
+              <th>Filed</th>
+            </tr>
+          </thead>
+          <tbody id="diff-tbody">
+            <tr>
+              <td colspan="8" class="table-state">Loading revision diff feed from <code>./data/diffs.json</code>&hellip;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-label="Upgrade to full EDGAR API">
+      <div>
+        <h2>Need more than the 10-ticker public sample?</h2>
+        <p>
+          Free public sample = 10 flagship tickers. Need 100&ndash;500 tickers, custom webhooks, or
+          dedicated API? Check Services / RapidAPI.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="../services/">View DFY Services &rarr;</a>
+        <a class="btn" href="https://rapidapi.com/bladesofhammercell/api/sec-edgar-xbrl-normalizer" target="_blank" rel="noopener noreferrer">RapidAPI &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        MIT Licensed &bull; Static JSON:
+        <a href="./data/index.json"><code>index.json</code></a> &bull;
+        <a href="./data/diffs.json"><code>diffs.json</code></a> &bull;
+        Built by <a href="https://github.com/bladesofhammer-cell">bladesofhammer-cell</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const BASE_CDN = 'https://bladesofhammer-cell.github.io/edgar/data/';
+      const TICKER_RE = /^[A-Z0-9.-]{1,12}$/;
+
+      const state = {
+        tickers: [],
+        tickerMeta: {},
+        selectedTicker: '',
+        currentRows: [],
+        selectedRowIdx: 0,
+        diffs: [],
+        diffFilter: 'all'
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeHttpsUrl(raw) {
+        if (!raw || typeof raw !== 'string') return '';
+        try {
+          const u = new URL(raw);
+          return u.protocol === 'https:' ? u.href : '';
+        } catch {
+          return '';
+        }
+      }
+
+      function sanitizeTicker(raw) {
+        const t = String(raw || '').trim().toUpperCase();
+        return TICKER_RE.test(t) ? t : '';
+      }
+
+      function numOrNull(v) {
+        if (v === null || v === undefined || v === '' || typeof v === 'boolean') return null;
+        if (typeof v === 'object') {
+          return numOrNull(v.value ?? v.val ?? v.amount ?? v.current ?? null);
+        }
+        const n = Number(v);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function formatShortDate(raw) {
+        if (!raw) return '\u2014';
+        const s = String(raw).trim();
+        const m = s.match(/^(\d{4}-\d{2}-\d{2})/);
+        return m ? m[1] : s;
+      }
+
+      function fmtCurrency(val) {
+        const n = numOrNull(val);
+        if (n === null) return '<span class="muted-dash">&mdash;</span>';
+        const sign = n < 0 ? '-' : '';
+        const abs = Math.abs(n);
+        let text;
+        if (abs >= 1e12) text = `${sign}$${(abs / 1e12).toFixed(2)}T`;
+        else if (abs >= 1e9) text = `${sign}$${(abs / 1e9).toFixed(2)}B`;
+        else if (abs >= 1e6) text = `${sign}$${(abs / 1e6).toFixed(1)}M`;
+        else if (abs >= 1e3) text = `${sign}$${(abs / 1e3).toFixed(1)}K`;
+        else text = `${sign}$${abs.toFixed(2)}`;
+        const exact = `${sign}$${abs.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+        return `<span title="${escapeHtml(exact)}">${escapeHtml(text)}</span>`;
+      }
+
+      function fmtEps(val) {
+        const n = numOrNull(val);
+        if (n === null) return '<span class="muted-dash">&mdash;</span>';
+        const sign = n < 0 ? '-' : '';
+        return escapeHtml(`${sign}$${Math.abs(n).toFixed(2)}`);
+      }
+
+      function fmtPct(val, showSign) {
+        const n = numOrNull(val);
+        if (n === null) return '<span class="muted-dash">&mdash;</span>';
+        const cls = showSign ? (n > 0 ? 'pos' : (n < 0 ? 'neg' : '')) : '';
+        const prefix = showSign && n > 0 ? '+' : '';
+        return `<span class="${cls}">${escapeHtml(`${prefix}${n.toFixed(1)}%`)}</span>`;
+      }
+
+      function extractMetricValue(row, keys) {
+        for (const k of keys) {
+          if (row && Object.prototype.hasOwnProperty.call(row, k) && row[k] !== null && row[k] !== undefined) {
+            const n = numOrNull(row[k]);
+            if (n !== null) return n;
+          }
+        }
+        return null;
+      }
+
+      function extractMetricObj(row, keys) {
+        for (const k of keys) {
+          if (row && row[k] && typeof row[k] === 'object' && !Array.isArray(row[k])) {
+            return row[k];
+          }
+        }
+        return null;
+      }
+
+      function normalizeDiffList(payload) {
+        if (Array.isArray(payload)) return payload;
+        if (!payload || typeof payload !== 'object') return [];
+        const list = payload.diffs || payload.revisions || payload.restatements || payload.changes || payload.items || payload.entries || [];
+        return Array.isArray(list) ? list : [];
+      }
+
+      function normalizeYearRows(payload) {
+        if (!payload || typeof payload !== 'object') return [];
+
+        let rawList = null;
+        if (Array.isArray(payload)) rawList = payload;
+        else if (Array.isArray(payload.years)) rawList = payload.years;
+        else if (Array.isArray(payload.annual)) rawList = payload.annual;
+        else if (Array.isArray(payload.periods)) rawList = payload.periods;
+        else if (Array.isArray(payload.fiscal_years)) rawList = payload.fiscal_years;
+        else if (Array.isArray(payload.history)) rawList = payload.history;
+        else if (Array.isArray(payload.rows)) rawList = payload.rows;
+        else if (Array.isArray(payload.data)) rawList = payload.data;
+        else if (payload.years && typeof payload.years === 'object') {
+          rawList = Object.entries(payload.years).map(([fy, obj]) => ({ fy, ...(obj && typeof obj === 'object' ? obj : {}) }));
+        } else if (payload.annual && typeof payload.annual === 'object') {
+          rawList = Object.entries(payload.annual).map(([fy, obj]) => ({ fy, ...(obj && typeof obj === 'object' ? obj : {}) }));
+        } else if (Array.isArray(payload.facts)) {
+          rawList = payload.facts;
+        }
+
+        if (!rawList) return [];
+
+        const rows = rawList.map((raw) => {
+          const r = raw && typeof raw === 'object' ? raw : {};
+          const m = (r.metrics && typeof r.metrics === 'object') ? r.metrics : r;
+          const fyRaw = r.fy ?? r.fiscal_year ?? r.year ?? (r.period_end ? String(r.period_end).slice(0, 4) : (r.end ? String(r.end).slice(0, 4) : ''));
+          const fyNum = parseInt(String(fyRaw).replace(/\D/g, ''), 10);
+
+          const revenue = extractMetricValue(m, ['revenue', 'revenues', 'total_revenue']);
+          const operatingIncome = extractMetricValue(m, ['operating_income', 'op_income', 'operating_profit']);
+          const netIncome = extractMetricValue(m, ['net_income', 'net_earnings', 'profit']);
+          const fcf = extractMetricValue(m, ['fcf', 'free_cash_flow']);
+          const dilutedEps = extractMetricValue(m, ['diluted_eps', 'eps_diluted', 'eps']);
+          const explicitYoy = (r.yoy_pct && typeof r.yoy_pct === 'object' ? numOrNull(r.yoy_pct.revenue) : null)
+            ?? extractMetricValue(r, ['revenue_yoy_pct', 'yoy_pct', 'revenue_yoy', 'yoy_growth_pct'])
+            ?? extractMetricValue(m, ['revenue_yoy_pct', 'yoy_pct', 'revenue_yoy']);
+          const explicitMargin = (r.margins && typeof r.margins === 'object' ? numOrNull(r.margins.net_margin_pct) : null)
+            ?? extractMetricValue(r, ['net_margin_pct', 'net_margin', 'margin_pct'])
+            ?? extractMetricValue(m, ['net_margin_pct', 'net_margin', 'margin_pct']);
+
+          const primaryMetricObj = extractMetricObj(m, ['revenue', 'net_income', 'operating_income']);
+          const filed = r.filed || r.filed_date || r.filing_date || r.last_filed
+            || (primaryMetricObj && primaryMetricObj.filed)
+            || '';
+          const form = r.form || (primaryMetricObj && primaryMetricObj.form) || '';
+
+          const provenance = {};
+          const explicitProv = r.provenance || r.tags || r.sources || r.xbrl_tags || null;
+          if (explicitProv && typeof explicitProv === 'object' && !Array.isArray(explicitProv)) {
+            Object.entries(explicitProv).forEach(([k, v]) => {
+              provenance[k] = v;
+            });
+          } else {
+            Object.entries(m).forEach(([k, v]) => {
+              if (v && typeof v === 'object' && !Array.isArray(v)) {
+                provenance[k] = v;
+              }
+            });
+          }
+
+          return {
+            fy: fyRaw ? String(fyRaw) : '\u2014',
+            fyNum: Number.isFinite(fyNum) ? fyNum : null,
+            revenue,
+            yoyPct: explicitYoy,
+            operatingIncome,
+            netIncome,
+            fcf,
+            dilutedEps,
+            netMarginPct: explicitMargin,
+            filed: filed ? String(filed) : '',
+            form: form ? String(form) : '',
+            periodEnd: r.period_end || r.end || r.end_date || '',
+            provenance
+          };
+        });
+
+        // Sort descending by fiscal year for display
+        rows.sort((a, b) => (b.fyNum ?? 0) - (a.fyNum ?? 0));
+
+        // Compute YoY % and Net Margin % deterministically from real fetched figures if absent
+        for (let i = 0; i < rows.length; i++) {
+          const curr = rows[i];
+          const prev = rows[i + 1];
+          if (curr.yoyPct === null && prev && curr.revenue !== null && prev.revenue !== null && prev.revenue !== 0) {
+            curr.yoyPct = ((curr.revenue - prev.revenue) / Math.abs(prev.revenue)) * 100;
+          }
+          if (curr.netMarginPct === null && curr.netIncome !== null && curr.revenue !== null && curr.revenue !== 0) {
+            curr.netMarginPct = (curr.netIncome / curr.revenue) * 100;
+          }
+        }
+
+        return rows;
+      }
+
+      function renderTickerControls() {
+        const pillsEl = document.getElementById('ticker-pills');
+        const selEl = document.getElementById('ticker-select');
+
+        if (!state.tickers.length) {
+          pillsEl.innerHTML = '<span style="color: var(--muted); font-size: 13.5px;">No tickers cached yet.</span>';
+          selEl.innerHTML = '<option value="">None</option>';
+          selEl.disabled = true;
+          return;
+        }
+
+        pillsEl.innerHTML = state.tickers.map((t) => {
+          const active = t === state.selectedTicker ? ' active' : '';
+          return `<button type="button" class="filter-pill${active}" data-ticker="${escapeHtml(t)}">${escapeHtml(t)}</button>`;
+        }).join('');
+
+        selEl.innerHTML = state.tickers.map((t) => {
+          const meta = state.tickerMeta[t];
+          const label = meta && meta.name ? `${t} \u2014 ${meta.name}` : t;
+          const selected = t === state.selectedTicker ? ' selected' : '';
+          return `<option value="${escapeHtml(t)}"${selected}>${escapeHtml(label)}</option>`;
+        }).join('');
+        selEl.disabled = false;
+
+        pillsEl.querySelectorAll('button[data-ticker]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const t = sanitizeTicker(btn.dataset.ticker);
+            if (t && t !== state.selectedTicker) selectTicker(t);
+          });
+        });
+      }
+
+      function updateCurlSnippet(ticker) {
+        const safe = sanitizeTicker(ticker) || 'AAPL';
+        document.getElementById('curl-snippet').textContent = `curl -s "${BASE_CDN}${safe}.json"`;
+      }
+
+      function renderProvenance() {
+        const titleEl = document.getElementById('provenance-title');
+        const badgeEl = document.getElementById('provenance-badge');
+        const contentEl = document.getElementById('provenance-content');
+
+        const row = state.currentRows[state.selectedRowIdx];
+        if (!row) {
+          titleEl.textContent = 'XBRL Provenance Tags';
+          badgeEl.textContent = 'No row selected';
+          contentEl.innerHTML = '<span>No fiscal year data available to inspect.</span>';
+          return;
+        }
+
+        titleEl.textContent = `XBRL Provenance Tags \u2014 ${state.selectedTicker} FY ${row.fy}`;
+        badgeEl.textContent = row.form || (row.filed ? `Filed ${formatShortDate(row.filed)}` : 'Snapshot row');
+
+        const entries = Object.entries(row.provenance || {});
+        if (!entries.length) {
+          const fallbackMeta = [];
+          if (row.periodEnd) fallbackMeta.push(`Period end: <code>${escapeHtml(formatShortDate(row.periodEnd))}</code>`);
+          if (row.filed) fallbackMeta.push(`Filed: <code>${escapeHtml(formatShortDate(row.filed))}</code>`);
+          if (row.form) fallbackMeta.push(`Form: <code>${escapeHtml(row.form)}</code>`);
+          contentEl.innerHTML = fallbackMeta.length
+            ? `<span>No per-metric XBRL tag map present for this row (${fallbackMeta.join(' &bull; ')}).</span>`
+            : '<span>No per-metric XBRL tag metadata included in this snapshot file.</span>';
+          return;
+        }
+
+        contentEl.innerHTML = `<div class="prov-grid">${entries.map(([metric, info]) => {
+          if (typeof info === 'string') {
+            return `
+              <div class="prov-item">
+                <div class="prov-label">${escapeHtml(metric.replace(/_/g, ' '))}</div>
+                <div class="prov-tag">${escapeHtml(info)}</div>
+              </div>
+            `;
+          }
+          const o = (info && typeof info === 'object') ? info : {};
+          const tag = o.tag || o.xbrl_tag || o.concept || o.source_tag || (o.taxonomy ? `${o.taxonomy}:${metric}` : '\u2014');
+          const parts = [];
+          if (o.form) parts.push(`Form ${o.form}`);
+          if (o.filed) parts.push(`Filed ${formatShortDate(o.filed)}`);
+          if (o.end || o.period_end) parts.push(`End ${formatShortDate(o.end || o.period_end)}`);
+          if (o.frame) parts.push(o.frame);
+          if (o.accn) parts.push(`Accn ${o.accn}`);
+          if (o.unit) parts.push(`Unit ${o.unit}`);
+          return `
+            <div class="prov-item">
+              <div class="prov-label">${escapeHtml(metric.replace(/_/g, ' '))}</div>
+              <div class="prov-tag">${escapeHtml(String(tag))}</div>
+              ${parts.length ? `<div class="prov-sub">${escapeHtml(parts.join(' \u2022 '))}</div>` : ''}
+            </div>
+          `;
+        }).join('')}</div>`;
+      }
+
+      function renderEdgarTable() {
+        const tbody = document.getElementById('edgar-tbody');
+        const statusEl = document.getElementById('snapshot-status');
+
+        if (!state.currentRows.length) {
+          statusEl.textContent = `No annual rows found for ${state.selectedTicker}.`;
+          tbody.innerHTML = `<tr><td colspan="9" class="table-state">No normalized annual rows found in <code>./data/${escapeHtml(state.selectedTicker)}.json</code>.</td></tr>`;
+          renderProvenance();
+          return;
+        }
+
+        statusEl.textContent = `Showing ${state.currentRows.length} fiscal year${state.currentRows.length === 1 ? '' : 's'} for ${state.selectedTicker}`;
+
+        tbody.innerHTML = state.currentRows.map((r, idx) => {
+          const sel = idx === state.selectedRowIdx ? ' selected-row' : '';
+          return `
+            <tr class="fy-row${sel}" data-row-idx="${idx}" tabindex="0">
+              <td><strong>${escapeHtml(r.fy)}</strong></td>
+              <td class="num">${fmtCurrency(r.revenue)}</td>
+              <td class="num">${fmtPct(r.yoyPct, true)}</td>
+              <td class="num">${fmtCurrency(r.operatingIncome)}</td>
+              <td class="num">${fmtCurrency(r.netIncome)}</td>
+              <td class="num">${fmtCurrency(r.fcf)}</td>
+              <td class="num">${fmtEps(r.dilutedEps)}</td>
+              <td class="num">${fmtPct(r.netMarginPct, false)}</td>
+              <td>${escapeHtml(formatShortDate(r.filed))}</td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('tr.fy-row').forEach((tr) => {
+          const activate = () => {
+            const idx = Number(tr.dataset.rowIdx);
+            if (!Number.isInteger(idx)) return;
+            state.selectedRowIdx = idx;
+            tbody.querySelectorAll('tr.fy-row').forEach((el) => el.classList.remove('selected-row'));
+            tr.classList.add('selected-row');
+            renderProvenance();
+          };
+          tr.addEventListener('click', activate);
+          tr.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              activate();
+            }
+          });
+        });
+
+        renderProvenance();
+      }
+
+      function renderCompanyHeader(payload, ticker) {
+        const nameEl = document.getElementById('company-name');
+        const metaEl = document.getElementById('company-meta');
+        const idxMeta = state.tickerMeta[ticker] || {};
+
+        const entityName = (payload && (payload.name || payload.entity_name || payload.company_name || payload.company))
+          || idxMeta.name
+          || ticker;
+        const cik = (payload && (payload.cik || payload.entity_cik)) || idxMeta.cik || '';
+        const sic = (payload && payload.sic_description) || idxMeta.sic || '';
+        const updated = (payload && (payload.updated_at || payload.generated_at || payload.fetched_at || payload.as_of)) || idxMeta.updated_at || '';
+        const latestForm = (state.currentRows[0] && state.currentRows[0].form) || '';
+        const rawSecUrl = payload && (payload.sec_url || payload.edgar_url || payload.source_url);
+        const secUrl = safeHttpsUrl(rawSecUrl);
+
+        nameEl.textContent = `${ticker} \u2014 ${entityName}`;
+        const parts = [];
+        if (cik) parts.push(`<span>CIK: <strong>${escapeHtml(String(cik))}</strong></span>`);
+        if (sic) parts.push(`<span>${escapeHtml(String(sic))}</span>`);
+        if (latestForm) parts.push(`<span>Form: <strong>${escapeHtml(latestForm)}</strong></span>`);
+        if (updated) parts.push(`<span>Snapshot: <strong>${escapeHtml(formatShortDate(updated))}</strong></span>`);
+        if (secUrl) parts.push(`<a href="${escapeHtml(secUrl)}" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">SEC Source &nearr;</a>`);
+        metaEl.innerHTML = parts.length ? parts.join('') : `<span>Cached ticker JSON: <code>./data/${escapeHtml(ticker)}.json</code></span>`;
+      }
+
+      function renderDiffTable() {
+        const tbody = document.getElementById('diff-tbody');
+        const countEl = document.getElementById('diff-count');
+        const allBtn = document.getElementById('diff-filter-all');
+        const selBtn = document.getElementById('diff-filter-selected');
+
+        allBtn.classList.toggle('active', state.diffFilter === 'all');
+        selBtn.classList.toggle('active', state.diffFilter === 'selected');
+        selBtn.textContent = state.selectedTicker ? `Only ${state.selectedTicker}` : 'Selected Ticker';
+
+        const filtered = state.diffFilter === 'selected' && state.selectedTicker
+          ? state.diffs.filter((d) => String(d.ticker || '').toUpperCase() === state.selectedTicker)
+          : state.diffs;
+
+        countEl.textContent = `Showing ${filtered.length} of ${state.diffs.length} revision${state.diffs.length === 1 ? '' : 's'}`;
+
+        if (!state.diffs.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="table-state">No SEC-reported revisions or restatements detected yet in <code>./data/diffs.json</code>.</td></tr>';
+          return;
+        }
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="8" class="table-state">No revisions recorded for ${escapeHtml(state.selectedTicker)}.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((d) => {
+          const ticker = sanitizeTicker(d.ticker) || String(d.ticker || '\u2014');
+          const fy = d.fy ?? d.fiscal_year ?? d.period ?? '\u2014';
+          const metric = d.metric ?? d.field ?? '\u2014';
+          const oldVal = d.old_val ?? d.previous_value ?? d.old_value ?? d.prior_value ?? d.before ?? null;
+          const newVal = d.new_val ?? d.new_value ?? d.current_value ?? d.revised_value ?? d.after ?? null;
+          const isEps = String(metric).toLowerCase().includes('eps');
+          const fmtFn = isEps ? fmtEps : fmtCurrency;
+          const changeHtml = (numOrNull(oldVal) !== null || numOrNull(newVal) !== null)
+            ? `<span class="diff-val-change">${fmtFn(oldVal)}<span class="diff-arrow">&rarr;</span>${fmtFn(newVal)}</span>`
+            : `<span class="muted-dash">&mdash;</span>`;
+
+          let pct = numOrNull(d.pct_change ?? d.delta_pct ?? d.change_pct);
+          if (pct === null) {
+            const o = numOrNull(oldVal);
+            const n = numOrNull(newVal);
+            if (o !== null && n !== null && o !== 0) pct = ((n - o) / Math.abs(o)) * 100;
+          }
+
+          const tag = d.tag || d.xbrl_tag || '';
+          const typeLabel = String(d.change_type || d.type || d.kind || d.detection || 'revision');
+          const typeRaw = typeLabel.toLowerCase();
+          const typeClass = typeRaw.includes('restat') ? 'pill-warn' : 'pill-dev';
+          const filed = d.new_filed || d.filed || d.filed_date || d.detected_at || '';
+
+          return `
+            <tr>
+              <td><strong>${escapeHtml(ticker)}</strong></td>
+              <td>${escapeHtml(String(fy))}</td>
+              <td>${escapeHtml(String(metric).replace(/_/g, ' '))}</td>
+              <td>${changeHtml}</td>
+              <td class="num">${fmtPct(pct, true)}</td>
+              <td>${tag ? `<code>${escapeHtml(String(tag))}</code>` : '<span class="muted-dash">&mdash;</span>'}</td>
+              <td><span class="pill ${typeClass}">${escapeHtml(typeLabel)}</span></td>
+              <td>${escapeHtml(formatShortDate(filed))}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      async function selectTicker(ticker) {
+        const safe = sanitizeTicker(ticker);
+        if (!safe) return;
+
+        state.selectedTicker = safe;
+        state.selectedRowIdx = 0;
+        renderTickerControls();
+        updateCurlSnippet(safe);
+        renderDiffTable();
+
+        const tbody = document.getElementById('edgar-tbody');
+        const statusEl = document.getElementById('snapshot-status');
+        statusEl.textContent = `Loading ./data/${safe}.json\u2026`;
+        tbody.innerHTML = `<tr><td colspan="9" class="table-state">Loading <code>./data/${escapeHtml(safe)}.json</code>&hellip;</td></tr>`;
+
+        try {
+          const res = await fetch(`./data/${encodeURIComponent(safe)}.json`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const payload = await res.json();
+          state.currentRows = normalizeYearRows(payload);
+          renderCompanyHeader(payload, safe);
+          renderEdgarTable();
+          if (history.replaceState) {
+            history.replaceState(null, '', `#${safe}`);
+          }
+        } catch (err) {
+          state.currentRows = [];
+          document.getElementById('company-name').textContent = `${safe} \u2014 Unavailable`;
+          document.getElementById('company-meta').innerHTML = `<span>Could not fetch <code>./data/${escapeHtml(safe)}.json</code> (${escapeHtml(err.message)})</span>`;
+          statusEl.textContent = `Failed to load ${safe}`;
+          tbody.innerHTML = `<tr><td colspan="9" class="table-state">Unable to load <code>./data/${escapeHtml(safe)}.json</code> (${escapeHtml(err.message)}). If opening directly from disk, serve over HTTP or view on GitHub Pages.</td></tr>`;
+          renderProvenance();
+        }
+      }
+
+      function parseIndexPayload(data) {
+        const list = Array.isArray(data)
+          ? data
+          : (data.tickers || data.companies || data.items || data.snapshots || []);
+        const tickers = [];
+        const meta = {};
+
+        list.forEach((item) => {
+          if (typeof item === 'string') {
+            const t = sanitizeTicker(item);
+            if (t && !tickers.includes(t)) tickers.push(t);
+          } else if (item && typeof item === 'object') {
+            const t = sanitizeTicker(item.ticker || item.symbol || item.id);
+            if (t && !tickers.includes(t)) {
+              tickers.push(t);
+              meta[t] = {
+                name: item.name || item.company_name || item.entity_name || '',
+                cik: item.cik || '',
+                sic: item.sic_description || item.sector || '',
+                updated_at: item.updated_at || item.latest_filed || item.last_run || ''
+              };
+            }
+          }
+        });
+
+        return { tickers, meta };
+      }
+
+      document.getElementById('ticker-select').addEventListener('change', (e) => {
+        const t = sanitizeTicker(e.target.value);
+        if (t && t !== state.selectedTicker) selectTicker(t);
+      });
+
+      document.getElementById('diff-filter-all').addEventListener('click', () => {
+        state.diffFilter = 'all';
+        renderDiffTable();
+      });
+
+      document.getElementById('diff-filter-selected').addEventListener('click', () => {
+        state.diffFilter = 'selected';
+        renderDiffTable();
+      });
+
+      document.getElementById('copy-curl-btn').addEventListener('click', () => {
+        const btn = document.getElementById('copy-curl-btn');
+        const text = document.getElementById('curl-snippet').textContent;
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        });
+      });
+
+      // Load index.json and diffs.json in parallel
+      const diffsPromise = fetch('./data/diffs.json', { cache: 'no-store' })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          state.diffs = normalizeDiffList(data);
+          const total = (!Array.isArray(data) && numOrNull(data.total_revisions_detected ?? data.total_diffs ?? data.total_revisions ?? data.count)) ?? state.diffs.length;
+          document.getElementById('kpi-diffs').textContent = String(total);
+          document.getElementById('kpi-diffs-sub').textContent = total === 0 ? 'Baseline clean' : 'SEC-reported revisions';
+          const updated = !Array.isArray(data) && (data.generated_at || data.updated_at || data.run_at);
+          if (updated) {
+            document.getElementById('diff-updated').textContent = `Updated: ${formatShortDate(updated)}`;
+          }
+          renderDiffTable();
+        })
+        .catch((err) => {
+          document.getElementById('kpi-diffs').textContent = '\u2014';
+          document.getElementById('kpi-diffs-sub').textContent = 'diffs.json unavailable';
+          document.getElementById('diff-count').textContent = 'Could not load ./data/diffs.json';
+          document.getElementById('diff-tbody').innerHTML =
+            `<tr><td colspan="8" class="table-state">Unable to load <code>./data/diffs.json</code> (${escapeHtml(err.message)}).</td></tr>`;
+        });
+
+      const indexPromise = fetch('./data/index.json', { cache: 'no-store' })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          const { tickers, meta } = parseIndexPayload(data);
+          state.tickers = tickers;
+          state.tickerMeta = meta;
+
+          document.getElementById('kpi-tickers').textContent = String(tickers.length);
+          document.getElementById('kpi-tickers-sub').textContent = tickers.length ? 'Flagship public sample' : 'No cached tickers yet';
+
+          const updated = !Array.isArray(data) && (data.generated_at || data.updated_at || data.last_run || data.run_at);
+          if (updated) {
+            document.getElementById('kpi-updated').textContent = formatShortDate(updated);
+          } else {
+            document.getElementById('kpi-updated').textContent = '\u2014';
+          }
+
+          renderTickerControls();
+
+          if (!tickers.length) {
+            document.getElementById('company-name').textContent = 'No snapshots cached yet';
+            document.getElementById('company-meta').innerHTML = '<span><code>./data/index.json</code> contains no tickers yet.</span>';
+            document.getElementById('snapshot-status').textContent = 'Empty index';
+            document.getElementById('edgar-tbody').innerHTML =
+              '<tr><td colspan="9" class="table-state">No tickers available in <code>./data/index.json</code> yet.</td></tr>';
+            renderProvenance();
+            return;
+          }
+
+          const hashTicker = sanitizeTicker((location.hash || '').replace(/^#/, ''));
+          const initial = (hashTicker && tickers.includes(hashTicker))
+            ? hashTicker
+            : (tickers.includes('AAPL') ? 'AAPL' : tickers[0]);
+          return selectTicker(initial);
+        })
+        .catch((err) => {
+          document.getElementById('kpi-tickers').textContent = '\u2014';
+          document.getElementById('kpi-tickers-sub').textContent = 'index.json unavailable';
+          document.getElementById('kpi-updated').textContent = '\u2014';
+          document.getElementById('ticker-pills').innerHTML = '<span style="color: var(--muted); font-size: 13.5px;">Snapshot index unavailable.</span>';
+          document.getElementById('company-name').textContent = 'Snapshot feed unavailable';
+          document.getElementById('company-meta').innerHTML = `<span>Could not load <code>./data/index.json</code> (${escapeHtml(err.message)})</span>`;
+          document.getElementById('snapshot-status').textContent = 'Could not load ./data/index.json';
+          document.getElementById('edgar-tbody').innerHTML =
+            `<tr><td colspan="9" class="table-state">Unable to load <code>./data/index.json</code> (${escapeHtml(err.message)}). If opening this file directly from disk, serve it over HTTP or view on GitHub Pages.</td></tr>`;
+          renderProvenance();
+        });
+
+      Promise.allSettled([indexPromise, diffsPromise]);
+    })();
+  </script>
+</body>
+</html>

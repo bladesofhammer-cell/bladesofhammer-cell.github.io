@@ -1,0 +1,660 @@
+{
+  "symbol": "JPM",
+  "name": "JPMorgan Chase & Co.",
+  "entity_name_sec": "JPMORGAN CHASE & CO",
+  "cik": "0000019617",
+  "tier": "preview",
+  "generated_at": "2026-12-26T14:00:48Z",
+  "source": "SEC EDGAR companyfacts JSON",
+  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+  "periods": [
+    {
+      "fy": 2025,
+      "end": "2025-12-31",
+      "metrics": {
+        "revenue": {
+          "val": 182447000000,
+          "unit": "USD",
+          "end": "2025-12-31",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "RevenuesNetOfInterestExpense"
+        },
+        "gross_profit": null,
+        "operating_income": null,
+        "net_income": {
+          "val": 57048000000,
+          "unit": "USD",
+          "end": "2025-12-31",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "NetIncomeLoss"
+        },
+        "diluted_eps": {
+          "val": 20.02,
+          "unit": "USD/shares",
+          "end": "2025-12-31",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "EarningsPerShareDiluted"
+        },
+        "total_assets": {
+          "val": 4424900000000,
+          "unit": "USD",
+          "end": "2025-12-31",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "Assets"
+        },
+        "total_liabilities": {
+          "val": 4062462000000,
+          "unit": "USD",
+          "end": "2025-12-31",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "Liabilities"
+        },
+        "stockholders_equity": {
+          "val": 362438000000,
+          "unit": "USD",
+          "end": "2025-12-31",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "StockholdersEquity"
+        },
+        "cash_and_equivalents": {
+          "val": 21742000000,
+          "unit": "USD",
+          "end": "2025-12-31",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "CashAndDueFromBanks"
+        },
+        "operating_cash_flow": {
+          "val": -147782000000,
+          "unit": "USD",
+          "end": "2025-12-31",
+          "fy": 2025,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "NetCashProvidedByUsedInOperatingActivities"
+        },
+        "capex": null,
+        "free_cash_flow": null
+      },
+      "yoy_pct": {
+        "revenue": 2.75,
+        "gross_profit": null,
+        "operating_income": null,
+        "net_income": -2.43,
+        "diluted_eps": 1.37,
+        "total_assets": 10.54,
+        "total_liabilities": 11.06,
+        "stockholders_equity": 5.13,
+        "cash_and_equivalents": -6.97,
+        "operating_cash_flow": -251.76,
+        "capex": null,
+        "free_cash_flow": null
+      },
+      "margins": {
+        "operating_margin_pct": null,
+        "net_margin_pct": 31.27
+      }
+    },
+    {
+      "fy": 2024,
+      "end": "2024-12-31",
+      "metrics": {
+        "revenue": {
+          "val": 177556000000,
+          "unit": "USD",
+          "end": "2024-12-31",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "RevenuesNetOfInterestExpense"
+        },
+        "gross_profit": null,
+        "operating_income": null,
+        "net_income": {
+          "val": 58471000000,
+          "unit": "USD",
+          "end": "2024-12-31",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "NetIncomeLoss"
+        },
+        "diluted_eps": {
+          "val": 19.75,
+          "unit": "USD/shares",
+          "end": "2024-12-31",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "EarningsPerShareDiluted"
+        },
+        "total_assets": {
+          "val": 4002814000000,
+          "unit": "USD",
+          "end": "2024-12-31",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "Assets"
+        },
+        "total_liabilities": {
+          "val": 3658056000000,
+          "unit": "USD",
+          "end": "2024-12-31",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "Liabilities"
+        },
+        "stockholders_equity": {
+          "val": 344758000000,
+          "unit": "USD",
+          "end": "2024-12-31",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "StockholdersEquity"
+        },
+        "cash_and_equivalents": {
+          "val": 23372000000,
+          "unit": "USD",
+          "end": "2024-12-31",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "CashAndDueFromBanks"
+        },
+        "operating_cash_flow": {
+          "val": -42012000000,
+          "unit": "USD",
+          "end": "2024-12-31",
+          "fy": 2024,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "NetCashProvidedByUsedInOperatingActivities"
+        },
+        "capex": null,
+        "free_cash_flow": null
+      },
+      "yoy_pct": {
+        "revenue": 12.3,
+        "gross_profit": null,
+        "operating_income": null,
+        "net_income": 18.0,
+        "diluted_eps": 21.69,
+        "total_assets": 3.29,
+        "total_liabilities": 3.12,
+        "stockholders_equity": 5.15,
+        "cash_and_equivalents": -19.59,
+        "operating_cash_flow": -423.82,
+        "capex": null,
+        "free_cash_flow": null
+      },
+      "margins": {
+        "operating_margin_pct": null,
+        "net_margin_pct": 32.93
+      }
+    },
+    {
+      "fy": 2023,
+      "end": "2023-12-31",
+      "metrics": {
+        "revenue": {
+          "val": 158104000000,
+          "unit": "USD",
+          "end": "2023-12-31",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "RevenuesNetOfInterestExpense"
+        },
+        "gross_profit": null,
+        "operating_income": null,
+        "net_income": {
+          "val": 49552000000,
+          "unit": "USD",
+          "end": "2023-12-31",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "NetIncomeLoss"
+        },
+        "diluted_eps": {
+          "val": 16.23,
+          "unit": "USD/shares",
+          "end": "2023-12-31",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "EarningsPerShareDiluted"
+        },
+        "total_assets": {
+          "val": 3875393000000,
+          "unit": "USD",
+          "end": "2023-12-31",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "Assets"
+        },
+        "total_liabilities": {
+          "val": 3547515000000,
+          "unit": "USD",
+          "end": "2023-12-31",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2025-02-14",
+          "accn": "0000019617-25-000270",
+          "tag": "Liabilities"
+        },
+        "stockholders_equity": {
+          "val": 327878000000,
+          "unit": "USD",
+          "end": "2023-12-31",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "StockholdersEquity"
+        },
+        "cash_and_equivalents": {
+          "val": 29066000000,
+          "unit": "USD",
+          "end": "2023-12-31",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2025-02-14",
+          "accn": "0000019617-25-000270",
+          "tag": "CashAndDueFromBanks"
+        },
+        "operating_cash_flow": {
+          "val": 12974000000,
+          "unit": "USD",
+          "end": "2023-12-31",
+          "fy": 2023,
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accn": "0001628280-26-008131",
+          "tag": "NetCashProvidedByUsedInOperatingActivities"
+        },
+        "capex": null,
+        "free_cash_flow": null
+      },
+      "yoy_pct": {
+        "revenue": 22.85,
+        "gross_profit": null,
+        "operating_income": null,
+        "net_income": 31.52,
+        "diluted_eps": 34.24,
+        "total_assets": 5.72,
+        "total_liabilities": 5.16,
+        "stockholders_equity": 12.16,
+        "cash_and_equivalents": 4.94,
+        "operating_cash_flow": -87.89,
+        "capex": null,
+        "free_cash_flow": null
+      },
+      "margins": {
+        "operating_margin_pct": null,
+        "net_margin_pct": 31.34
+      }
+    },
+    {
+      "fy": 2022,
+      "end": "2022-12-31",
+      "metrics": {
+        "revenue": {
+          "val": 128695000000,
+          "unit": "USD",
+          "end": "2022-12-31",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2025-02-14",
+          "accn": "0000019617-25-000270",
+          "tag": "RevenuesNetOfInterestExpense"
+        },
+        "gross_profit": null,
+        "operating_income": null,
+        "net_income": {
+          "val": 37676000000,
+          "unit": "USD",
+          "end": "2022-12-31",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2025-02-14",
+          "accn": "0000019617-25-000270",
+          "tag": "NetIncomeLoss"
+        },
+        "diluted_eps": {
+          "val": 12.09,
+          "unit": "USD/shares",
+          "end": "2022-12-31",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2025-02-14",
+          "accn": "0000019617-25-000270",
+          "tag": "EarningsPerShareDiluted"
+        },
+        "total_assets": {
+          "val": 3665743000000,
+          "unit": "USD",
+          "end": "2022-12-31",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2025-02-14",
+          "accn": "0000019617-25-000270",
+          "tag": "Assets"
+        },
+        "total_liabilities": {
+          "val": 3373411000000,
+          "unit": "USD",
+          "end": "2022-12-31",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2024-02-16",
+          "accn": "0000019617-24-000225",
+          "tag": "Liabilities"
+        },
+        "stockholders_equity": {
+          "val": 292332000000,
+          "unit": "USD",
+          "end": "2022-12-31",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2025-02-14",
+          "accn": "0000019617-25-000270",
+          "tag": "StockholdersEquity"
+        },
+        "cash_and_equivalents": {
+          "val": 27697000000,
+          "unit": "USD",
+          "end": "2022-12-31",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2024-02-16",
+          "accn": "0000019617-24-000225",
+          "tag": "CashAndDueFromBanks"
+        },
+        "operating_cash_flow": {
+          "val": 107119000000,
+          "unit": "USD",
+          "end": "2022-12-31",
+          "fy": 2022,
+          "form": "10-K",
+          "filed": "2025-02-14",
+          "accn": "0000019617-25-000270",
+          "tag": "NetCashProvidedByUsedInOperatingActivities"
+        },
+        "capex": null,
+        "free_cash_flow": null
+      },
+      "yoy_pct": {
+        "revenue": 5.79,
+        "gross_profit": null,
+        "operating_income": null,
+        "net_income": -22.05,
+        "diluted_eps": -21.29,
+        "total_assets": -2.08,
+        "total_liabilities": -2.2,
+        "stockholders_equity": -0.61,
+        "cash_and_equivalents": 4.76,
+        "operating_cash_flow": 37.18,
+        "capex": null,
+        "free_cash_flow": null
+      },
+      "margins": {
+        "operating_margin_pct": null,
+        "net_margin_pct": 29.28
+      }
+    },
+    {
+      "fy": 2021,
+      "end": "2021-12-31",
+      "metrics": {
+        "revenue": {
+          "val": 121649000000,
+          "unit": "USD",
+          "end": "2021-12-31",
+          "fy": 2021,
+          "form": "10-K",
+          "filed": "2024-02-16",
+          "accn": "0000019617-24-000225",
+          "tag": "RevenuesNetOfInterestExpense"
+        },
+        "gross_profit": null,
+        "operating_income": null,
+        "net_income": {
+          "val": 48334000000,
+          "unit": "USD",
+          "end": "2021-12-31",
+          "fy": 2021,
+          "form": "10-K",
+          "filed": "2024-02-16",
+          "accn": "0000019617-24-000225",
+          "tag": "NetIncomeLoss"
+        },
+        "diluted_eps": {
+          "val": 15.36,
+          "unit": "USD/shares",
+          "end": "2021-12-31",
+          "fy": 2021,
+          "form": "10-K",
+          "filed": "2024-02-16",
+          "accn": "0000019617-24-000225",
+          "tag": "EarningsPerShareDiluted"
+        },
+        "total_assets": {
+          "val": 3743567000000,
+          "unit": "USD",
+          "end": "2021-12-31",
+          "fy": 2021,
+          "form": "10-K",
+          "filed": "2024-02-16",
+          "accn": "0000019617-24-000225",
+          "tag": "Assets"
+        },
+        "total_liabilities": {
+          "val": 3449440000000,
+          "unit": "USD",
+          "end": "2021-12-31",
+          "fy": 2021,
+          "form": "10-K",
+          "filed": "2023-02-21",
+          "accn": "0000019617-23-000231",
+          "tag": "Liabilities"
+        },
+        "stockholders_equity": {
+          "val": 294127000000,
+          "unit": "USD",
+          "end": "2021-12-31",
+          "fy": 2021,
+          "form": "10-K",
+          "filed": "2024-02-16",
+          "accn": "0000019617-24-000225",
+          "tag": "StockholdersEquity"
+        },
+        "cash_and_equivalents": {
+          "val": 26438000000,
+          "unit": "USD",
+          "end": "2021-12-31",
+          "fy": 2021,
+          "form": "10-K",
+          "filed": "2023-02-21",
+          "accn": "0000019617-23-000231",
+          "tag": "CashAndDueFromBanks"
+        },
+        "operating_cash_flow": {
+          "val": 78084000000,
+          "unit": "USD",
+          "end": "2021-12-31",
+          "fy": 2021,
+          "form": "10-K",
+          "filed": "2024-02-16",
+          "accn": "0000019617-24-000225",
+          "tag": "NetCashProvidedByUsedInOperatingActivities"
+        },
+        "capex": null,
+        "free_cash_flow": null
+      },
+      "yoy_pct": {
+        "revenue": 1.42,
+        "gross_profit": null,
+        "operating_income": null,
+        "net_income": 65.92,
+        "diluted_eps": 72.97,
+        "total_assets": 10.6,
+        "total_liabilities": 11.08,
+        "stockholders_equity": 5.29,
+        "cash_and_equivalents": 6.29,
+        "operating_cash_flow": 197.71,
+        "capex": null,
+        "free_cash_flow": null
+      },
+      "margins": {
+        "operating_margin_pct": null,
+        "net_margin_pct": 39.73
+      }
+    }
+  ],
+  "revision_count": 7,
+  "revisions": [
+    {
+      "ticker": "JPM",
+      "metric": "total_liabilities",
+      "fy": 2020,
+      "end": "2020-12-31",
+      "old_val": 3106717000000,
+      "new_val": 3105403000000,
+      "delta_pct": -0.04,
+      "old_filed": "2021-02-23",
+      "new_filed": "2022-02-22",
+      "old_accn": "0000019617-21-000236",
+      "new_accn": "0000019617-22-000272",
+      "tag": "Liabilities",
+      "detection": "sec_history"
+    },
+    {
+      "ticker": "JPM",
+      "metric": "total_assets",
+      "fy": 2020,
+      "end": "2020-12-31",
+      "old_val": 3386071000000,
+      "new_val": 3384757000000,
+      "delta_pct": -0.04,
+      "old_filed": "2021-02-23",
+      "new_filed": "2022-02-22",
+      "old_accn": "0000019617-21-000236",
+      "new_accn": "0000019617-22-000272",
+      "tag": "Assets",
+      "detection": "sec_history"
+    },
+    {
+      "ticker": "JPM",
+      "metric": "revenue",
+      "fy": 2020,
+      "end": "2020-12-31",
+      "old_val": 119543000000,
+      "new_val": 119951000000,
+      "delta_pct": 0.34,
+      "old_filed": "2021-02-23",
+      "new_filed": "2022-02-22",
+      "old_accn": "0000019617-21-000236",
+      "new_accn": "0000019617-22-000272",
+      "tag": "RevenuesNetOfInterestExpense",
+      "detection": "sec_history"
+    },
+    {
+      "ticker": "JPM",
+      "metric": "total_assets",
+      "fy": 2019,
+      "end": "2019-12-31",
+      "old_val": 2687379000000,
+      "new_val": 2686477000000,
+      "delta_pct": -0.03,
+      "old_filed": "2021-02-23",
+      "new_filed": "2022-02-22",
+      "old_accn": "0000019617-21-000236",
+      "new_accn": "0000019617-22-000272",
+      "tag": "Assets",
+      "detection": "sec_history"
+    },
+    {
+      "ticker": "JPM",
+      "metric": "revenue",
+      "fy": 2019,
+      "end": "2019-12-31",
+      "old_val": 115399000000,
+      "new_val": 115720000000,
+      "delta_pct": 0.28,
+      "old_filed": "2021-02-23",
+      "new_filed": "2022-02-22",
+      "old_accn": "0000019617-21-000236",
+      "new_accn": "0000019617-22-000272",
+      "tag": "RevenuesNetOfInterestExpense",
+      "detection": "sec_history"
+    },
+    {
+      "ticker": "JPM",
+      "metric": "revenue",
+      "fy": 2019,
+      "end": "2019-12-31",
+      "old_val": 115627000000,
+      "new_val": 115399000000,
+      "delta_pct": -0.2,
+      "old_filed": "2020-02-25",
+      "new_filed": "2021-02-23",
+      "old_accn": "0000019617-20-000257",
+      "new_accn": "0000019617-21-000236",
+      "tag": "RevenuesNetOfInterestExpense",
+      "detection": "sec_history"
+    },
+    {
+      "ticker": "JPM",
+      "metric": "operating_cash_flow",
+      "fy": 2019,
+      "end": "2019-12-31",
+      "old_val": 6046000000,
+      "new_val": 4092000000,
+      "delta_pct": -32.32,
+      "old_filed": "2020-02-25",
+      "new_filed": "2021-02-23",
+      "old_accn": "0000019617-20-000257",
+      "new_accn": "0000019617-21-000236",
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "detection": "sec_history"
+    }
+  ]
+}
